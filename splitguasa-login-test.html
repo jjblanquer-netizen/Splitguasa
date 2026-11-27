@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SplitGuasa · Acceso (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --acc:#5eead4; --acc2:#fbbf24; --acc3:#fb7185; --viol:#a78bfa;
+    --bg:#0a0b0f; --s1:#12141a; --s2:#171a22; --s3:#1e222c; --border:#242832;
+    --txt:#f1f3f7; --txt2:#c9cedb; --muted:#7c8497; --muted2:#5a6274;
+    --ff-head:'Outfit',sans-serif; --ff-body:'Inter',sans-serif; --rs:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--txt); font-family:var(--ff-body);
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 18px calc(24px + env(safe-area-inset-bottom));
+    background-image:radial-gradient(900px 420px at 50% -160px,rgba(94,234,212,.08),transparent);
+  }
+  .card{
+    width:100%; max-width:410px; background:var(--s1);
+    border:1px solid var(--border); border-radius:20px;
+    padding:28px 24px 24px; box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+
+  .brand{text-align:center; margin-bottom:22px}
+  .logo{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 12px;
+    background:linear-gradient(145deg,#5eead4,#34d399 55%,#a78bfa);
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+    box-shadow:0 8px 24px rgba(94,234,212,.25);
+  }
+  .brand h1{font-family:var(--ff-head);font-weight:800;font-size:23px;letter-spacing:-.3px}
+  .brand p{color:var(--muted);font-size:13px;margin-top:3px}
+
+  .seg{display:flex;gap:4px;background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:4px;margin-bottom:18px}
+  .seg button{
+    flex:1;background:none;border:none;color:var(--muted);font-family:var(--ff-head);
+    font-weight:700;font-size:13.5px;padding:9px;border-radius:8px;cursor:pointer;transition:.15s;
+  }
+  .seg button.on{background:var(--s3);color:var(--txt)}
+
+  .gbtn{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:#fff;color:#1f1f1f;border:none;border-radius:11px;
+    font-family:var(--ff-head);font-weight:700;font-size:15px;padding:12px;cursor:pointer;
+    transition:.15s;
+  }
+  .gbtn:active{transform:scale(.99)}
+  .gbtn svg{width:19px;height:19px}
+
+  .divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted2);font-size:12px}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px;padding-left:2px}
+  .field input{
+    width:100%;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);
+    padding:12px 14px;border-radius:11px;font-size:16px;font-family:var(--ff-body);outline:none;transition:.15s;
+  }
+  .field input:focus{border-color:var(--acc);background:var(--s3)}
+  .field.hide{display:none}
+
+  .btn-primary{
+    width:100%;background:var(--acc);color:#06231f;border:none;border-radius:11px;
+    font-family:var(--ff-head);font-weight:800;font-size:15px;padding:13px;cursor:pointer;
+    margin-top:4px;transition:.15s;
+  }
+  .btn-primary:active{transform:scale(.99)}
+  .btn-primary:disabled{opacity:.55;cursor:default}
+
+  .msg{margin-top:14px;font-size:13px;text-align:center;min-height:18px;line-height:1.45}
+  .msg.err{color:var(--acc3)}
+  .msg.ok{color:var(--acc)}
+
+  /* ── Estado conectado ── */
+  .me{text-align:center}
+  .avatar{
+    width:66px;height:66px;border-radius:50%;margin:0 auto 12px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--ff-head);font-weight:800;font-size:24px;color:#0a0b0f;
+  }
+  .me h2{font-family:var(--ff-head);font-weight:700;font-size:20px}
+  .me .email{color:var(--muted);font-size:13px;margin-top:2px}
+
+  .panel{
+    background:var(--s2);border:1px solid var(--border);border-radius:13px;
+    padding:14px 15px;margin:18px 0;text-align:left;
+  }
+  .panel-h{font-family:var(--ff-head);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--txt2);padding:4px 0}
+  .check b{color:var(--acc);font-family:var(--ff-head)}
+  .dot-ok{width:18px;height:18px;border-radius:50%;background:rgba(94,234,212,.15);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+  .dot-wait{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--acc);flex:none;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  pre{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:11.5px;color:var(--txt2);overflow-x:auto;margin-top:8px;font-family:ui-monospace,monospace;line-height:1.5}
+
+  .btn-ghost{
+    width:100%;background:none;border:1px solid var(--border);color:var(--txt2);
+    border-radius:11px;font-family:var(--ff-head);font-weight:600;font-size:14px;padding:11px;cursor:pointer;
+  }
+  .foot{text-align:center;color:var(--muted2);font-size:11px;margin-top:18px}
+  .hide{display:none !important}
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="brand">
+      <div class="logo">💸</div>
+      <h1>SplitGuasa</h1>
+      <p id="brand-sub">Entra para gestionar tus gastos</p>
+    </div>
+
+    <!-- ══ LOGIN ══ -->
+    <div id="view-login">
+      <div class="seg">
+        <button id="tab-in" class="on" type="button">Entrar</button>
+        <button id="tab-up" type="button">Crear cuenta</button>
+      </div>
+
+      <button class="gbtn" id="btn-google" type="button">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.22V7.04H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.04l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+        Continuar con Google
+      </button>
+
+      <div class="divider">o con tu correo</div>
+
+      <div class="field hide" id="f-name">
+        <label>Tu nombre</label>
+        <input id="in-name" type="text" autocomplete="name" placeholder="Jota" autocapitalize="words">
+      </div>
+      <div class="field">
+        <label>Correo</label>
+        <input id="in-email" type="email" autocomplete="email" placeholder="tu@correo.com" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input id="in-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+
+      <button class="btn-primary" id="btn-email" type="button">Entrar</button>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <!-- ══ CONECTADO ══ -->
+    <div id="view-me" class="hide">
+      <div class="me">
+        <div class="avatar" id="me-avatar">J</div>
+        <h2 id="me-name">—</h2>
+        <div class="email" id="me-email">—</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h">Comprobación del circuito</div>
+        <div class="check"><span class="dot-ok">✓</span><span>Autenticado con <b id="chk-method">—</b></span></div>
+        <div class="check" id="chk-fs-row"><span class="dot-wait" id="chk-fs-dot"></span><span id="chk-fs-txt">Guardando tu perfil en Firestore…</span></div>
+        <pre id="me-json" class="hide"></pre>
+      </div>
+
+      <button class="btn-ghost" id="btn-out" type="button">Cerrar sesión</button>
+    </div>
+
+    <div class="foot">SplitGuasa v2 · prueba de acceso · Un Lannister siempre paga sus deudas</div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup,
+    signInWithEmailAndPassword, createUserWithEmailAndPassword,
+    updateProfile, onAuthStateChanged, signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ── Config de tu proyecto ──
+  const firebaseConfig = {
+    apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
+    authDomain: "splitguasa.firebaseapp.com",
+    databaseURL: "https://splitguasa-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "splitguasa",
+    storageBucket: "splitguasa.firebasestorage.app",
+    messagingSenderId: "221952823515",
+    appId: "1:221952823515:web:36222a410fbcf99b67bcfe"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  useDeviceLanguage(auth);
+  const db = getFirestore(app);
+
+  // ── Util ──
+  const $ = id => document.getElementById(id);
+  const PALETTE = ['#5eead4','#fbbf24','#fb7185','#a78bfa','#34d399','#60a5fa','#f472b6','#f59e0b'];
+  function colorFor(key){
+    let h = 0; for (const c of String(key)) h = (h*31 + c.charCodeAt(0)) >>> 0;
+    return PALETTE[h % PALETTE.length];
+  }
+  function ini(name){
+    const p = String(name||'?').trim().split(/\s+/);
+    return ((p[0]?.[0]||'') + (p[1]?.[0]||'')).toUpperCase() || '?';
+  }
+  function err(code){
+    const m = {
+      'auth/invalid-credential':'Correo o contraseña incorrectos.',
+      'auth/wrong-password':'Contraseña incorrecta.',
+      'auth/user-not-found':'No existe una cuenta con ese correo.',
+      'auth/email-already-in-use':'Ese correo ya tiene cuenta. Pulsa "Entrar".',
+      'auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
+      'auth/invalid-email':'Ese correo no es válido.',
+      'auth/popup-closed-by-user':'Cerraste la ventana de Google antes de terminar.',
+      'auth/popup-blocked':'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes.',
+      'auth/unauthorized-domain':'Este dominio no está autorizado en Firebase. Añádelo en Authentication → Configuración → Dominios autorizados.',
+      'auth/network-request-failed':'Fallo de red. Revisa la conexión.'
+    };
+    return m[code] || ('Error: ' + code);
+  }
+
+  // ── Estado del formulario (entrar / crear) ──
+  let mode = 'in';   // 'in' = entrar, 'up' = crear cuenta
+  function setMode(m){
+    mode = m;
+    $('tab-in').classList.toggle('on', m==='in');
+    $('tab-up').classList.toggle('on', m==='up');
+    $('f-name').classList.toggle('hide', m!=='up');
+    $('btn-email').textContent = m==='up' ? 'Crear cuenta' : 'Entrar';
+    $('in-pass').autocomplete = m==='up' ? 'new-password' : 'current-password';
+    $('msg').textContent = '';
+  }
+  $('tab-in').onclick = () => setMode('in');
+  $('tab-up').onclick = () => setMode('up');
+
+  // ── Crea el perfil users/{uid} si no existe, y lo devuelve ──
+  async function ensureUserDoc(user, fallbackName){
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    if (!snap.exists()){
+      await setDoc(ref, {
+        uid:         user.uid,
+        displayName: user.displayName || fallbackName || (user.email||'').split('@')[0] || 'Usuario',
+        email:       user.email || null,
+        photoColor:  colorFor(user.uid),
+        createdAt:   serverTimestamp()
+      });
+    }
+    const fresh = await getDoc(ref);
+    return fresh.data();
+  }
+
+  // ── Acciones ──
+  $('btn-google').onclick = async () => {
+    $('msg').textContent = '';
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch(e){ $('msg').className='msg err'; $('msg').textContent = err(e.code); }
+  };
+
+  $('btn-email').onclick = async () => {
+    const email = $('in-email').value.trim();
+    const pass  = $('in-pass').value;
+    const name  = $('in-name').value.trim();
+    if (!email || !pass){ $('msg').className='msg err'; $('msg').textContent='Rellena correo y contraseña.'; return; }
+    $('btn-email').disabled = true;
+    $('msg').className='msg'; $('msg').textContent='Un momento…';
+    try {
+      if (mode==='up'){
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        if (name) await updateProfile(cred.user, { displayName: name });
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+    } catch(e){
+      $('msg').className='msg err'; $('msg').textContent = err(e.code);
+    } finally {
+      $('btn-email').disabled = false;
+    }
+  };
+
+  $('btn-out').onclick = () => signOut(auth);
+
+  // ── Reacciona a entrar / salir ──
+  onAuthStateChanged(auth, async (user) => {
+    if (!user){
+      $('view-me').classList.add('hide');
+      $('view-login').classList.remove('hide');
+      $('brand-sub').textContent = 'Entra para gestionar tus gastos';
+      $('in-pass').value = '';
+      $('msg').textContent = '';
+      return;
+    }
+
+    // Vista conectado
+    $('view-login').classList.add('hide');
+    $('view-me').classList.remove('hide');
+    $('brand-sub').textContent = 'Sesión iniciada';
+
+    const method = user.providerData[0]?.providerId === 'google.com' ? 'Google' : 'correo y contraseña';
+    $('chk-method').textContent = method;
+
+    // Reinicia el indicador de Firestore
+    $('chk-fs-dot').className = 'dot-wait';
+    $('chk-fs-txt').textContent = 'Guardando tu perfil en Firestore…';
+    $('me-json').classList.add('hide');
+
+    try {
+      const name = $('in-name').value.trim();
+      const data = await ensureUserDoc(user, name);
+
+      $('me-name').textContent  = data.displayName || 'Usuario';
+      $('me-email').textContent = data.email || '(sin correo)';
+      const col = data.photoColor || colorFor(user.uid);
+      $('me-avatar').style.background = col;
+      $('me-avatar').textContent = ini(data.displayName);
+
+      $('chk-fs-dot').outerHTML = '<span class="dot-ok" id="chk-fs-dot">✓</span>';
+      $('chk-fs-txt').innerHTML = 'Perfil leído y escrito en <b>Firestore</b> ✓';
+      const show = { ...data, createdAt: data.createdAt ? 'servidor ✓' : null };
+      $('me-json').textContent = JSON.stringify(show, null, 2);
+      $('me-json').classList.remove('hide');
+    } catch(e){
+      $('chk-fs-dot').outerHTML = '<span class="dot-ok" id="chk-fs-dot" style="background:rgba(251,113,133,.15);color:var(--acc3)">✕</span>';
+      $('chk-fs-txt').innerHTML = '<span style="color:var(--acc3)">Firestore rechazó la operación: ' + (e.code||e.message) + '</span>';
+      if ((e.code||'').includes('permission'))
+        $('chk-fs-txt').innerHTML += '<br><span style="color:var(--muted);font-size:12px">→ Falta publicar las Security Rules en la consola.</span>';
+    }
+  });
+</script>
+</body>
+</html>
