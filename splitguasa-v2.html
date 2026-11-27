@@ -141,6 +141,15 @@
   .rp-track{height:8px;background:var(--s2);border-radius:5px;overflow:hidden}
   .rp-fill{height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
   .rp-medal{font-size:15px;flex:none}
+  .rp-donut{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:6px}
+  .rp-chart{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px 14px 10px}
+  .rp-chart .cfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+  .rp-gcard{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px}
+  .rp-gcard .ge{width:40px;height:40px;border-radius:11px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;background-size:cover;background-position:center}
+  .rp-gcard .gm{flex:1;min-width:0}
+  .rp-gcard .gm b{font-family:var(--ff-head);font-size:14.5px;display:block}
+  .rp-gcard .gm span{font-size:12px;color:var(--muted)}
+  .rp-gcard .gv{font-family:var(--ff-head);font-weight:800;font-size:14px;text-align:right}
 
   /* MODALES */
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:50}
@@ -199,6 +208,7 @@
       <div class="av" id="me-av">J</div>
       <div class="who"><b id="me-name">—</b><span id="me-email">—</span></div>
     </div>
+    <div class="bal-hero hide" id="home-bal" style="margin-bottom:6px"><div class="lbl" id="home-bal-lbl">Tu balance</div><div class="num" id="home-bal-num">—</div></div>
     <div class="sec-lbl">Mis grupos</div>
     <div class="glist" id="groups-list"></div>
     <div class="empty hide" id="groups-empty"><div class="big">🫙</div>Aún no tienes grupos.<br>Crea uno o únete con un código.</div>
@@ -228,23 +238,43 @@
     </div>
     <div class="empty hide" id="gr-empty"><div class="big">📊</div>Sin gastos en ningún grupo todavía.</div>
     <div id="gr-body" class="hide">
-      <div class="sec-lbl">En qué se va el dinero</div>
+      <div class="sec-lbl">Gasto por grupo</div>
+      <div id="gr-donut"></div>
+      <div id="gr-groups-list"></div>
+      <div class="sec-lbl" style="margin-top:20px">En qué se va el dinero</div>
       <div id="gr-cats"></div>
     </div>
   </div>
 
   <!-- AJUSTES -->
   <div id="scr-ajustes" class="hide">
-    <div class="sec-lbl">Ajustes</div>
+    <div class="sec-lbl">Tu perfil</div>
     <div class="topbar" style="position:static;padding-top:2px">
       <div class="av" id="set-av">J</div>
       <div class="who"><b id="set-name">—</b><span id="set-email">—</span></div>
     </div>
     <div class="mn-actions" style="margin-top:6px">
-      <button class="mn-item" id="set-editname" type="button"><span>✏️</span> Cambiar mi nombre</button>
+      <button class="mn-item" id="set-editname" type="button"><span>✏️</span> Cambiar mi nombre <i>en todos los grupos</i></button>
+    </div>
+    <div class="sec-lbl" style="margin-top:18px">Tu color</div>
+    <div class="chips" id="set-colors" style="gap:10px"></div>
+
+    <div class="sec-lbl" style="margin-top:20px">Aplicación</div>
+    <div class="mn-actions">
+      <button class="mn-item" id="set-share" type="button"><span>📤</span> Compartir SplitGuasa <i>enviar enlace</i></button>
+      <button class="mn-item" id="set-install" type="button"><span>📲</span> Instalar como app <i>iOS · Android</i></button>
+    </div>
+
+    <div class="sec-lbl" style="margin-top:20px">Información</div>
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:13px;color:var(--txt2);line-height:1.65">
+      SplitGuasa v2 · build 281120260024<br>
+      Tus datos viven en tu cuenta. Solo tú y la gente de tus grupos veis sus gastos.
+    </div>
+
+    <div class="mn-actions" style="margin-top:16px">
       <button class="mn-item danger" id="set-logout" type="button"><span>🚪</span> Cerrar sesión</button>
     </div>
-    <div class="foot">SplitGuasa v2 · build 281120260002<br>Un Lannister siempre paga sus deudas</div>
+    <div class="foot">Un Lannister siempre paga sus deudas</div>
   </div>
 
   <nav class="bnav" id="main-nav">
@@ -302,10 +332,12 @@
     </div>
     <div class="empty hide" id="rp-empty"><div class="big">📊</div>Sin gastos que analizar todavía.</div>
     <div id="rp-body" class="hide">
-      <div class="sec-lbl">Por categoría</div>
-      <div id="rp-cats"></div>
-      <div class="sec-lbl" style="margin-top:20px">Quién ha pagado</div>
+      <div id="rp-chart-wrap" class="hide"><div class="sec-lbl" id="rp-chart-lbl">Gastos por día</div><div class="rp-chart"><div id="rp-chart"></div><div class="cfoot"><span id="rp-chart-range"></span><span id="rp-chart-tot"></span></div></div></div>
+      <div class="sec-lbl" style="margin-top:20px">Cuánto ha pagado cada uno</div>
+      <div id="rp-donut"></div>
       <div id="rp-payers"></div>
+      <div class="sec-lbl" style="margin-top:20px">En qué se va el dinero</div>
+      <div id="rp-cats"></div>
     </div>
   </div>
 
@@ -390,6 +422,17 @@
   <div class="msg" id="xp-msg"></div>
   <button class="btn-ghost btn-del hide" id="xp-del" type="button">Eliminar gasto</button>
   <button class="btn-ghost" data-close="m-exp" type="button">Cancelar</button>
+</div></div>
+
+<!-- Modal instalar -->
+<div class="modal" id="m-install"><div class="sheet"><div class="handle"></div><h3>📲 Instalar SplitGuasa</h3>
+  <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:10px;font-size:13.5px;color:var(--txt2);line-height:1.6">
+    <b style="color:var(--txt)">iPhone / iPad (Safari)</b><br>Pulsa <b>Compartir</b> ⬆️ y luego <b>"Añadir a pantalla de inicio"</b>.
+  </div>
+  <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:13px 14px;font-size:13.5px;color:var(--txt2);line-height:1.6">
+    <b style="color:var(--txt)">Android (Chrome)</b><br>Pulsa el menú <b>⋮</b> y luego <b>"Instalar aplicación"</b>.
+  </div>
+  <button class="btn-ghost" data-close="m-install" type="button">Cerrar</button>
 </div></div>
 
 <!-- Modal cambiar nombre -->
@@ -524,6 +567,8 @@
     document.querySelectorAll('#main-nav button').forEach(b=>b.classList.toggle('on',b.dataset.scr===s));
     if(s==='actividad')renderGlobalActivity();
     if(s==='informe')renderGlobalReport();
+    if(s==='ajustes')renderColors();
+    if(s==='inicio')renderHomeBalance();
   }
   document.querySelectorAll('#main-nav button').forEach(b=>b.onclick=()=>showScreen(b.dataset.scr));
 
@@ -542,9 +587,35 @@
     finally{$('en-save').disabled=false;}
   };
 
+  // Tu color (se propaga a todos tus grupos)
+  function renderColors(){
+    $('set-colors').innerHTML=PALETTE.map(c=>`<span class="colsw${c===me.photoColor?' sel':''}" data-c="${c}" style="width:34px;height:34px;border-radius:50%;background:${c};cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:3px solid ${c===me.photoColor?'var(--txt)':'transparent'}">${c===me.photoColor?'<span style="color:#0a0b0f;font-weight:800">✓</span>':''}</span>`).join('');
+    $('set-colors').querySelectorAll('.colsw').forEach(s=>s.onclick=()=>setMyColor(s.dataset.c));
+  }
+  async function setMyColor(col){
+    if(!me||col===me.photoColor)return;
+    const prev=me.photoColor; me.photoColor=col; renderColors(); paintMe();
+    try{
+      await updateDoc(doc(db,'users',me.uid),{photoColor:col});
+      const mine=Object.values(myGroups).filter(g=>(g.memberUids||[]).includes(me.uid));
+      await Promise.all(mine.map(g=>updateDoc(doc(db,'groups',g.id),{['members.'+me.uid+'.color']:col}).catch(()=>{})));
+    }catch(e){ me.photoColor=prev; renderColors(); paintMe(); alert('No se pudo cambiar el color: '+(e.code||e.message)); }
+  }
+
+  // Compartir / instalar
+  $('set-share').onclick=async()=>{
+    const url=location.origin+location.pathname;
+    const data={title:'SplitGuasa',text:'Llevamos las cuentas del grupo en SplitGuasa 💸',url};
+    try{ if(navigator.share){ await navigator.share(data); } else { await navigator.clipboard.writeText(url); const b=$('set-share'); const o=b.innerHTML; b.innerHTML='<span>✅</span> Enlace copiado'; setTimeout(()=>b.innerHTML=o,1600); } }catch(e){}
+  };
+  $('set-install').onclick=()=>openModal('m-install');
+
   // ── Datos de todos los grupos (bajo demanda) para Actividad/Informe global ──
   function keyName(g,key){ const members=g.members||{}; if(key&&key.indexOf('lnk:')===0){const id=key.slice(4);const l=(g.links||[]).find(x=>x.id===id);return l?l.name:'Vínculo';} const uid=(key||'').slice(4); return members[uid]?.name||'¿?'; }
+  let _allCache=null,_allCacheT=0;
+  function invalidateAll(){ _allCacheT=0; }
   async function loadAllData(){
+    if(_allCache&&Date.now()-_allCacheT<15000) return _allCache;
     const gids=Object.keys(myGroups); const out=[];
     await Promise.all(gids.map(async gid=>{
       const g=myGroups[gid];
@@ -553,7 +624,20 @@
         out.push({group:g, exps:es.docs.map(d=>({id:d.id,...d.data()})), settles:ss.docs.map(d=>({id:d.id,...d.data()})) });
       }catch(e){ console.error('loadAllData',gid,e); }
     }));
-    return out;
+    _allCache=out; _allCacheT=Date.now(); return out;
+  }
+
+  // Balance global en Inicio
+  async function renderHomeBalance(){
+    if(!me)return;
+    if(!Object.keys(myGroups).length){ $('home-bal').classList.add('hide'); return; }
+    const all=await loadAllData(); let net=0;
+    all.forEach(({group,exps,settles})=>{ const b=computeUnitBals((group.memberUids||[]).slice(),group.links||[],exps,settles).find(x=>(x.memberUids||[]).includes(me.uid)); if(b)net+=b.net; });
+    net=Math.round(net*100)/100; const z=Math.abs(net)<0.005;
+    $('home-bal').classList.remove('hide');
+    $('home-bal-lbl').textContent=z?'Estás al día':(net>0?'En total, te deben':'En total, debes');
+    $('home-bal-num').className='num '+(z?'zero':(net>0?'pos':'neg'));
+    $('home-bal-num').textContent=z?'🎉':fmt(Math.abs(net));
   }
 
   // ── Actividad global ──
@@ -580,12 +664,14 @@
     $('gr-body').classList.add('hide'); $('gr-empty').classList.add('hide');
     $('gr-total').textContent='…';$('gr-bal').textContent='…';$('gr-groups').textContent=Object.keys(myGroups).length;
     const all=await loadAllData();
-    let total=0, myNet=0; const byCat={};
+    let total=0, myNet=0; const byCat={}; const perGroup=[];
     all.forEach(({group,exps,settles})=>{
       const valid=exps.filter(gastoValido);
+      const gtot=valid.reduce((a,e)=>a+e.amount,0);
       valid.forEach(e=>{ total+=e.amount; const c=e.category||'otros'; byCat[c]=(byCat[c]||0)+e.amount; });
       const bals=computeUnitBals((group.memberUids||[]).slice(), group.links||[], exps, settles);
-      const mine=bals.find(b=>(b.memberUids||[]).includes(me.uid)); if(mine)myNet+=mine.net;
+      const mine=bals.find(b=>(b.memberUids||[]).includes(me.uid)); const gnet=mine?mine.net:0; if(mine)myNet+=mine.net;
+      perGroup.push({group,gtot,gnet,n:valid.length});
     });
     myNet=Math.round(myNet*100)/100;
     $('gr-total').textContent=fmt(total);
@@ -594,6 +680,11 @@
     $('gr-groups').textContent=all.length;
     if(total<=0){ $('gr-empty').classList.remove('hide'); return; }
     $('gr-body').classList.remove('hide');
+    // donut por grupo
+    $('gr-donut').innerHTML=donutSVG(perGroup.map(p=>({label:(p.group.emoji?p.group.emoji+' ':'')+p.group.name,value:p.gtot,color:colorFor(p.group.id)})),'Total');
+    // lista por grupo (total + tu saldo)
+    $('gr-groups-list').innerHTML=perGroup.slice().sort((a,b)=>b.gtot-a.gtot).map(p=>{const g=p.group;const bg=g.bg?`background-image:linear-gradient(rgba(10,11,15,.45),rgba(10,11,15,.65)),url(${bgUrl(g.bg)})`:'';const nc=Math.abs(p.gnet)<0.005?'zero':(p.gnet>0?'pos':'neg');const ns=Math.abs(p.gnet)<0.005?'al día':(p.gnet>0?'te deben '+fmt(p.gnet):'debes '+fmt(Math.abs(p.gnet)));return `<div class="rp-gcard"><div class="ge" style="${bg}">${g.bg?'':esc(g.emoji||'💸')}</div><div class="gm"><b>${esc(g.name)}</b><span>${p.n} gasto${p.n===1?'':'s'} · <span class="${nc}">${ns}</span></span></div><div class="gv">${fmt(p.gtot)}</div></div>`;}).join('');
+    // por categoría
     const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]); const maxCat=cats[0][1]||1;
     $('gr-cats').innerHTML=cats.map(([c,v])=>{const pct=Math.round(v/total*100);const bw=Math.max(4,Math.round(v/maxCat*100));const L=CATS.find(x=>x[0]===c)||CATS[CATS.length-1];return `<div class="rp-bar"><div class="rp-bh"><span class="lb">${L[1]} ${esc(L[2])}</span><b>${fmt(v)}<span class="pc">${pct}%</span></b></div><div class="rp-track"><div class="rp-fill" style="width:${bw}%"></div></div></div>`;}).join('');
   }
@@ -602,7 +693,7 @@
   function watchGroups(){
     if(unsubGroups) unsubGroups();
     const q=query(collection(db,'groups'),where('memberUids','array-contains',me.uid));
-    unsubGroups=onSnapshot(q,(snap)=>{ myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()}); renderGroups(); if(curGroup&&myGroups[curGroup.id]){curGroup=myGroups[curGroup.id];renderGroupHeader();renderBalances();refreshDerived();} },(e)=>console.error(e));
+    unsubGroups=onSnapshot(q,(snap)=>{ myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()}); invalidateAll(); renderGroups(); if(curGroup&&myGroups[curGroup.id]){curGroup=myGroups[curGroup.id];renderGroupHeader();renderBalances();refreshDerived();} if(!$('scr-inicio').classList.contains('hide')&&$('view-main').classList.contains('hide')===false)renderHomeBalance(); },(e)=>console.error(e));
   }
   function groupCard(g){
     const members=g.members||{};
@@ -648,16 +739,16 @@
     unsubExp=onSnapshot(collection(db,'groups',id,'expenses'),(snap)=>{
       curExps=snap.docs.map(d=>({id:d.id,...d.data()}));
       curExps.sort((a,b)=>{const fd=String(b.date||'').localeCompare(String(a.date||''));if(fd)return fd;const ta=a.addedAt?.toMillis?.()||0,tb=b.addedAt?.toMillis?.()||0;return tb-ta;});
-      renderExps(); renderBalances(); refreshDerived();
+      invalidateAll(); renderExps(); renderBalances(); refreshDerived();
     },(e)=>console.error(e));
     if(unsubSettle) unsubSettle();
     curSettles=[];
     unsubSettle=onSnapshot(collection(db,'groups',id,'settlements'),(snap)=>{
       curSettles=snap.docs.map(d=>({id:d.id,...d.data()}));
-      renderBalances(); refreshDerived();
+      invalidateAll(); renderBalances(); refreshDerived();
     },(e)=>console.error(e));
   }
-  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} curGroup=null; showView('main'); };
+  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} curGroup=null; invalidateAll(); showView('main'); renderHomeBalance(); };
   function renderGroupHeader(){ const g=curGroup; const n=(g.memberUids||[]).length; $('g-name').textContent=(g.emoji?g.emoji+' ':'')+g.name; $('g-sub').textContent=n+' miembro'+(n===1?'':'s'); }
 
   const TABS=['gastos','saldos','actividad','informe'];
@@ -698,7 +789,39 @@
     }).join('');
   }
 
-  // ── Informe ──
+  // ── Helpers de gráficos ──
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function donutSVG(items,totalLabel){
+    items=items.filter(i=>i.value>0.005).sort((a,b)=>b.value-a.value);
+    if(!items.length)return'';
+    const total=items.reduce((s,i)=>s+i.value,0); if(total<=0)return'';
+    const r=58,cx=84,cy=84,sw=26,C=2*Math.PI*r; let off=0,arcs='';
+    items.forEach(i=>{const len=i.value/total*C;arcs+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${i.color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=len;});
+    const svg=`<svg viewBox="0 0 168 168" style="width:148px;height:148px;flex:none">${arcs}<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(totalLabel||'Total')}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--txt)" font-family="Outfit,sans-serif">${fmt(total)}</text></svg>`;
+    const legend='<div style="flex:1;min-width:150px">'+items.map(i=>{const pct=Math.round(i.value/total*100);return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span style="width:10px;height:10px;border-radius:3px;background:${i.color};flex:none"></span><span class="lb" style="flex:1;min-width:0;font-size:13px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.label)}</span><span style="font-size:11.5px;color:var(--muted);flex:none">${pct}%</span><span style="font-family:var(--ff-head);font-weight:700;font-size:13px;flex:none;min-width:56px;text-align:right">${fmt(i.value)}</span></div>`;}).join('')+'</div>';
+    return `<div class="rp-donut">${svg}${legend}</div>`;
+  }
+  function periodBuckets(exps){
+    const valid=exps.filter(e=>gastoValido(e)&&e.date);
+    if(!valid.length)return null;
+    const ds=valid.map(e=>e.date).sort(), from=ds[0], to=ds[ds.length-1];
+    const d0=new Date(from+'T00:00'), d1=new Date(to+'T00:00');
+    const days=Math.round((d1-d0)/86400000)+1, monthly=days>45;
+    const map={}; valid.forEach(e=>{const k=monthly?e.date.slice(0,7):e.date;map[k]=(map[k]||0)+e.amount;});
+    let keys=[];
+    if(monthly){let y=d0.getFullYear(),m=d0.getMonth();const ey=d1.getFullYear(),em=d1.getMonth();while(y<ey||(y===ey&&m<=em)){keys.push(y+'-'+String(m+1).padStart(2,'0'));m++;if(m>11){m=0;y++;}}}
+    else{let cur=new Date(d0);while(cur<=d1){keys.push(ymd(cur));cur.setDate(cur.getDate()+1);}}
+    return {monthly,keys,values:keys.map(k=>map[k]||0),from,to};
+  }
+  function barChartSVG(b){
+    if(!b||!b.values.some(v=>v>0))return'';
+    const n=b.values.length, max=Math.max(...b.values,1), W=320, H=118, pad=4, bw=(W-pad*2)/n;
+    let bars=''; b.values.forEach((v,i)=>{const h=Math.round(v/max*(H-26));const x=pad+i*bw+bw*0.15;const y=H-20-h;bars+=`<rect x="${x.toFixed(1)}" y="${y}" width="${Math.max(2,bw*0.7).toFixed(1)}" height="${h}" rx="2" fill="var(--acc)"/>`;});
+    const lab=k=>b.monthly?(k.slice(5)+'/'+k.slice(2,4)):(k.slice(8)+'/'+k.slice(5,7));
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px">${bars}<text x="${pad}" y="${H-5}" font-size="9" fill="var(--muted)">${lab(b.keys[0])}</text><text x="${W-pad}" y="${H-5}" text-anchor="end" font-size="9" fill="var(--muted)">${lab(b.keys[n-1])}</text></svg>`;
+  }
+
+  // ── Informe (grupo) ──
   function renderReport(){
     if(!curGroup)return;
     const g=curGroup, members=g.members||{}, uids=g.memberUids||[];
@@ -706,7 +829,20 @@
     const total=valid.reduce((a,e)=>a+e.amount,0);
     $('rp-total').textContent=fmt(total); $('rp-media').textContent=fmt(total/(uids.length||1)); $('rp-num').textContent=valid.length;
     $('rp-empty').classList.toggle('hide',valid.length>0); $('rp-body').classList.toggle('hide',valid.length===0);
-    if(!valid.length){ $('rp-cats').innerHTML=''; $('rp-payers').innerHTML=''; return; }
+    if(!valid.length){ $('rp-cats').innerHTML=''; $('rp-payers').innerHTML=''; $('rp-donut').innerHTML=''; $('rp-chart-wrap').classList.add('hide'); return; }
+    // gráfico por día/mes
+    const buckets=periodBuckets(valid);
+    if(buckets&&buckets.values.some(v=>v>0)){
+      $('rp-chart-wrap').classList.remove('hide');
+      $('rp-chart-lbl').textContent='Gastos por '+(buckets.monthly?'mes':'día');
+      $('rp-chart').innerHTML=barChartSVG(buckets);
+      const niceD=s=>{const d=new Date(s+'T00:00');return d.toLocaleDateString('es-ES',{day:'numeric',month:'short'});};
+      $('rp-chart-range').textContent=niceD(buckets.from)+' → '+niceD(buckets.to);
+      $('rp-chart-tot').innerHTML='Total: <b style="color:var(--acc)">'+fmt(total)+'</b>';
+    } else $('rp-chart-wrap').classList.add('hide');
+    // donut: cuánto ha pagado cada uno
+    const paidByU={}; uids.forEach(u=>paidByU[u]=0); valid.forEach(e=>{paidByU[e.paidByUid]=(paidByU[e.paidByUid]||0)+e.amount;});
+    $('rp-donut').innerHTML=donutSVG(Object.entries(paidByU).map(([u,v])=>({label:members[u]?.name||'¿?',value:v,color:members[u]?.color||colorFor(u)})),'Pagado');
     // por categoría
     const byCat={}; valid.forEach(e=>{const c=e.category||'otros';byCat[c]=(byCat[c]||0)+e.amount;});
     const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]); const maxCat=cats[0][1]||1;
