@@ -108,6 +108,18 @@
   .uavs{display:flex;flex:none}
   .uav{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a0b0f;border:2px solid var(--s1)}
   .uav:not(:first-child){margin-left:-9px}
+  .gcard.has-bg{color:#fff;border-color:transparent}
+  .gcard.has-bg .gmeta span{color:rgba(255,255,255,.8)}
+  .gcard.has-bg .gemoji{background:rgba(255,255,255,.15)}
+  .bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bg-opt{aspect-ratio:16/10;border-radius:10px;border:2px solid var(--border);background-size:cover;background-position:center;cursor:pointer;display:flex;align-items:flex-end;padding:6px;font-size:10.5px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  .bg-opt.sel{border-color:var(--acc)}
+  .bg-opt.none{background:var(--s2);color:var(--muted);align-items:center;justify-content:center;text-shadow:none}
+  .mn-actions{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .mn-item{display:flex;align-items:center;gap:12px;width:100%;background:var(--s2);border:1px solid var(--border);color:var(--txt);border-radius:12px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;text-align:left}
+  .mn-item span{font-size:19px;flex:none}
+  .mn-item i{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
+  .mn-item.danger{color:var(--acc3)}
   .pos{color:var(--acc)} .neg{color:var(--acc3)} .zero{color:var(--muted2)}
   .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
 
@@ -169,6 +181,10 @@
   <div class="sec-lbl">Mis grupos</div>
   <div class="glist" id="groups-list"></div>
   <div class="empty hide" id="groups-empty"><div class="big">🫙</div>Aún no tienes grupos.<br>Crea uno o únete con un código.</div>
+  <div id="hidden-wrap" class="hide" style="margin-top:14px">
+    <button class="icon-btn" id="hidden-toggle" style="width:100%;padding:11px">🙈 Grupos ocultos (<span id="hidden-count">0</span>)</button>
+    <div class="glist hide" id="hidden-list" style="margin-top:10px"></div>
+  </div>
   <div class="actions">
     <div class="act pri" id="act-create"><div class="ai">➕</div><b>Crear grupo</b></div>
     <div class="act" id="act-join"><div class="ai">🔑</div><b>Unirse con código</b></div>
@@ -181,8 +197,7 @@
   <div class="g-top">
     <button class="g-back" id="g-back" type="button">‹</button>
     <div class="g-title"><b id="g-name">Grupo</b><span id="g-sub">—</span></div>
-    <button class="icon-btn" id="g-links" title="Vínculos">🔗</button>
-    <button class="icon-btn" id="g-invite">Invitar</button>
+    <button class="icon-btn" id="g-manage" title="Gestionar">⚙️</button>
   </div>
   <div class="tabs"><button id="t-gastos" class="on" type="button">Gastos</button><button id="t-saldos" type="button">Saldos</button></div>
 
@@ -234,6 +249,29 @@
   <button class="btn-ghost" data-close="m-invite" type="button">Cerrar</button>
 </div></div>
 
+<!-- Modal gestionar grupo -->
+<div class="modal" id="m-manage"><div class="sheet"><div class="handle"></div><h3>Gestionar grupo</h3>
+  <div class="mn-actions">
+    <button class="mn-item" id="mn-edit" type="button"><span>✏️</span> Editar grupo <i>nombre · icono · fondo</i></button>
+    <button class="mn-item" id="mn-links" type="button"><span>🔗</span> Vínculos <i>compartir cartera</i></button>
+    <button class="mn-item" id="mn-invite" type="button"><span>🎟️</span> Invitar <i>código</i></button>
+    <button class="mn-item" id="mn-hide" type="button"><span>🙈</span> <span id="mn-hide-txt" style="font-size:14.5px">Ocultar de mi inicio</span></button>
+    <button class="mn-item danger" id="mn-leave" type="button"><span>🚪</span> Salir del grupo</button>
+    <button class="mn-item danger hide" id="mn-delete" type="button"><span>🗑️</span> Eliminar grupo</button>
+  </div>
+  <button class="btn-ghost" data-close="m-manage" type="button">Cerrar</button>
+</div></div>
+
+<!-- Modal editar grupo -->
+<div class="modal" id="m-editgroup"><div class="sheet"><div class="handle"></div><h3>Editar grupo</h3>
+  <div class="field"><label>Nombre</label><input id="eg-name" type="text" autocapitalize="words" maxlength="40"></div>
+  <div class="field"><label>Icono</label><div class="emoji-grid" id="eg-emojis"></div></div>
+  <div class="field"><label>Fondo de la tarjeta</label><div class="bg-grid" id="eg-bgs"></div></div>
+  <button class="btn-primary" id="eg-save" type="button">Guardar</button>
+  <div class="msg" id="eg-msg"></div>
+  <button class="btn-ghost" data-close="m-editgroup" type="button">Cancelar</button>
+</div></div>
+
 <!-- Modal vínculos -->
 <div class="modal" id="m-links"><div class="sheet"><div class="handle"></div><h3>🔗 Vínculos</h3>
   <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Personas que comparten cartera en este grupo. Entre ellas no hay deudas: liquidan como una sola.</p>
@@ -269,7 +307,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
@@ -292,8 +330,18 @@
   const fmt = x => (x<0?'−':'')+Math.abs(x).toFixed(2).replace('.',',')+' €';
   const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const genCode=()=>Array.from({length:6},()=>ALPHABET[Math.floor(Math.random()*ALPHABET.length)]).join('');
-  const CATS=[['comida','🍽️','Comida'],['bebidas','🍺','Bebidas'],['hotel','🏨','Hotel'],['transporte','🚗','Transporte'],['compras','🛒','Compras'],['ocio','🎉','Ocio'],['super','🧺','Súper'],['otros','💸','Otros']];
-  const catEmoji=k=>(CATS.find(c=>c[0]===k)||CATS[7])[1];
+  const CATS=[
+    ['comida','🍽️','Comida'],['bebidas','🍺','Bebidas'],['restaurante','🍴','Restaurante'],['cafe','☕','Café'],
+    ['super','🧺','Súper'],['compras','🛒','Compras'],['hotel','🏨','Hotel'],['transporte','🚗','Transporte'],
+    ['gasolina','⛽','Gasolina'],['taxi','🚕','Taxi'],['viaje','✈️','Viaje'],['ocio','🎉','Ocio'],
+    ['cultura','🎭','Cultura'],['deporte','⚽','Deporte'],['salud','💊','Salud'],['regalo','🎁','Regalo'],
+    ['casa','🏠','Casa'],['ropa','👕','Ropa'],['fiesta','🥳','Fiesta'],['otros','💸','Otros']
+  ];
+  const catEmoji=k=>(CATS.find(c=>c[0]===k)||CATS[CATS.length-1])[1];
+  const BG=[['','Ninguno'],['playa','Playa'],['montana','Montaña'],['ciudad','Ciudad'],['esqui','Esquí'],['invierno','Invierno'],['verano','Verano'],['islas','Islas'],['tropical','Tropical']];
+  const bgUrl=id=>id?('backgrounds/'+id+'.webp'):'';
+  function getHidden(){ try{ return new Set(JSON.parse(localStorage.getItem('sg_hidden_'+(me&&me.uid))||'[]')); }catch(e){ return new Set(); } }
+  function setHidden(s){ try{ localStorage.setItem('sg_hidden_'+me.uid, JSON.stringify([...s])); }catch(e){} }
 
   function errMsg(code){const m={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ese correo ya tiene cuenta. Pulsa "Entrar".','auth/weak-password':'La contraseña debe tener 6+ caracteres.','auth/invalid-email':'Correo no válido.','auth/popup-closed-by-user':'Cerraste la ventana de Google.','auth/popup-blocked':'El navegador bloqueó la ventana.','auth/unauthorized-domain':'Dominio no autorizado en Firebase.','auth/network-request-failed':'Fallo de red.'};return m[code]||('Error: '+code);}
 
@@ -373,12 +421,24 @@
     const q=query(collection(db,'groups'),where('memberUids','array-contains',me.uid));
     unsubGroups=onSnapshot(q,(snap)=>{ myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()}); renderGroups(); if(curGroup&&myGroups[curGroup.id]){curGroup=myGroups[curGroup.id];renderGroupHeader();renderBalances();} },(e)=>console.error(e));
   }
-  function renderGroups(){
-    const arr=Object.values(myGroups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-    $('groups-empty').classList.toggle('hide',arr.length>0);
-    $('groups-list').innerHTML=arr.map(g=>{const members=g.members||{};const avs=Object.keys(members).slice(0,3).map(u=>`<i style="background:${members[u].color||colorFor(u)}">${esc(ini(members[u].name))}</i>`).join('');const n=(g.memberUids||[]).length;return `<div class="gcard" data-g="${g.id}"><div class="gemoji">${esc(g.emoji||'💸')}</div><div class="gmeta"><b>${esc(g.name)}</b><span>${n} miembro${n===1?'':'s'}</span></div><div class="gave">${avs}</div></div>`;}).join('');
-    $('groups-list').querySelectorAll('.gcard').forEach(c=>c.onclick=()=>enterGroup(c.dataset.g));
+  function groupCard(g){
+    const members=g.members||{};
+    const avs=Object.keys(members).slice(0,3).map(u=>`<i style="background:${members[u].color||colorFor(u)}">${esc(ini(members[u].name))}</i>`).join('');
+    const n=(g.memberUids||[]).length;
+    const bg=g.bg?`background-image:linear-gradient(rgba(10,11,15,.5),rgba(10,11,15,.72)),url(${bgUrl(g.bg)});background-size:cover;background-position:center;`:'';
+    return `<div class="gcard${g.bg?' has-bg':''}" data-g="${g.id}" style="${bg}"><div class="gemoji">${esc(g.emoji||'💸')}</div><div class="gmeta"><b>${esc(g.name)}</b><span>${n} miembro${n===1?'':'s'}</span></div><div class="gave">${avs}</div></div>`;
   }
+  function renderGroups(){
+    const hidden=getHidden();
+    const all=Object.values(myGroups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    const vis=all.filter(g=>!hidden.has(g.id)), hid=all.filter(g=>hidden.has(g.id));
+    $('groups-empty').classList.toggle('hide',all.length>0);
+    $('groups-list').innerHTML=vis.map(groupCard).join('');
+    if(hid.length){ $('hidden-wrap').classList.remove('hide'); $('hidden-count').textContent=hid.length; $('hidden-list').innerHTML=hid.map(groupCard).join(''); }
+    else { $('hidden-wrap').classList.add('hide'); }
+    document.querySelectorAll('#groups-list .gcard, #hidden-list .gcard').forEach(c=>c.onclick=()=>enterGroup(c.dataset.g));
+  }
+  $('hidden-toggle').onclick=()=>$('hidden-list').classList.toggle('hide');
 
   // ── Modales util ──
   function openModal(id){$(id).classList.add('on');}
@@ -483,7 +543,19 @@
 
   // ── Vínculos (gestión) ──
   let leEditId=null, leSel=[];
-  $('g-links').onclick=()=>{ renderLinksList(); openModal('m-links'); };
+  $('mn-links').onclick=()=>{ closeModal('m-manage'); renderLinksList(); openModal('m-links'); };
+
+  // ── Gestionar grupo (editar / ocultar / salir / eliminar) ──
+  let egEmoji='', egBg='';
+  $('g-manage').onclick=()=>{ if(!curGroup)return; const owner=curGroup.ownerUid===me.uid; $('mn-delete').classList.toggle('hide',!owner); $('mn-leave').classList.toggle('hide',owner); const h=getHidden(); $('mn-hide-txt').textContent=h.has(curGroup.id)?'Mostrar en mi inicio':'Ocultar de mi inicio'; openModal('m-manage'); };
+  $('mn-hide').onclick=()=>{ const s=getHidden(); if(s.has(curGroup.id))s.delete(curGroup.id); else s.add(curGroup.id); setHidden(s); renderGroups(); closeModal('m-manage'); };
+  $('mn-edit').onclick=()=>{ closeModal('m-manage'); openEditGroup(); };
+  function openEditGroup(){ const g=curGroup; $('eg-name').value=g.name||''; egEmoji=g.emoji||EMOJIS[0]; egBg=g.bg||''; $('eg-msg').textContent=''; renderEgEmojis(); renderEgBgs(); openModal('m-editgroup'); }
+  function renderEgEmojis(){ $('eg-emojis').innerHTML=EMOJIS.map(e=>`<div class="emoji-opt${e===egEmoji?' sel':''}" data-e="${e}">${e}</div>`).join(''); $('eg-emojis').querySelectorAll('.emoji-opt').forEach(o=>o.onclick=()=>{egEmoji=o.dataset.e;renderEgEmojis();}); }
+  function renderEgBgs(){ $('eg-bgs').innerHTML=BG.map(([id,label])=>{ const sel=id===egBg?' sel':''; return id?`<div class="bg-opt${sel}" data-bg="${id}" style="background-image:url(${bgUrl(id)})">${label}</div>`:`<div class="bg-opt none${sel}" data-bg="">Ninguno</div>`; }).join(''); $('eg-bgs').querySelectorAll('.bg-opt').forEach(o=>o.onclick=()=>{egBg=o.dataset.bg;renderEgBgs();}); }
+  $('eg-save').onclick=async()=>{ const g=curGroup; const name=$('eg-name').value.trim(); if(!name){$('eg-msg').className='msg err';$('eg-msg').textContent='Ponle un nombre.';return;} $('eg-save').disabled=true;$('eg-msg').className='msg';$('eg-msg').textContent='Guardando…'; try{ await updateDoc(doc(db,'groups',g.id),{name,emoji:egEmoji,bg:egBg}); closeModal('m-editgroup'); }catch(e){$('eg-msg').className='msg err';$('eg-msg').textContent='No se pudo: '+(e.code||e.message);} finally{$('eg-save').disabled=false;} };
+  $('mn-leave').onclick=async()=>{ if(!curGroup)return; if(!confirm('¿Salir de este grupo? Dejarás de verlo.'))return; try{ await updateDoc(doc(db,'groups',curGroup.id),{ memberUids:arrayRemove(me.uid), ['members.'+me.uid]:deleteField() }); closeModal('m-manage'); $('g-back').click(); }catch(e){ alert('No se pudo salir: '+(e.code||e.message)); } };
+  $('mn-delete').onclick=async()=>{ if(!curGroup)return; if(!confirm('¿Eliminar el grupo para todos? No se puede deshacer.'))return; try{ await deleteDoc(doc(db,'groups',curGroup.id)); closeModal('m-manage'); $('g-back').click(); }catch(e){ alert('No se pudo eliminar: '+(e.code||e.message)); } };
   function renderLinksList(){
     const g=curGroup, members=g.members||{}, links=g.links||[];
     if(!links.length){ $('lk-list').innerHTML='<div class="empty" style="padding:18px">Sin vínculos. Cada uno liquida por su cuenta.</div>'; return; }
@@ -531,7 +603,7 @@
   };
 
   // ── Invitar ──
-  $('g-invite').onclick=async()=>{ if(!curGroup)return; $('iv-code').textContent='…'; openModal('m-invite'); try{const code=genCode();await setDoc(doc(db,'invites',code),{code,groupId:curGroup.id,groupName:curGroup.name,createdBy:me.uid,createdAt:serverTimestamp()});$('iv-code').textContent=code;}catch(e){$('iv-code').textContent='error';alert('No se pudo generar: '+(e.code||e.message));} };
+  $('mn-invite').onclick=async()=>{ if(!curGroup)return; closeModal('m-manage'); $('iv-code').textContent='…'; openModal('m-invite'); try{const code=genCode();await setDoc(doc(db,'invites',code),{code,groupId:curGroup.id,groupName:curGroup.name,createdBy:me.uid,createdAt:serverTimestamp()});$('iv-code').textContent=code;}catch(e){$('iv-code').textContent='error';alert('No se pudo generar: '+(e.code||e.message));} };
   $('iv-copy').onclick=async()=>{const code=$('iv-code').textContent;const txt=`Únete a "${curGroup.name}" en SplitGuasa con el código: ${code}`;try{await navigator.clipboard.writeText(txt);$('iv-copy').textContent='¡Copiado! ✓';setTimeout(()=>$('iv-copy').textContent='Copiar invitación',1500);}catch{$('iv-copy').textContent=txt;}};
 
   // ── Añadir / editar gasto ──
