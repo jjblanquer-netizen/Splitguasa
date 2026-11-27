@@ -79,7 +79,7 @@
   .g-title b{font-family:var(--ff-head);font-weight:800;font-size:19px;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .g-title span{font-size:12px;color:var(--muted)}
   .tabs{display:flex;gap:4px;background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:16px}
-  .tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--ff-head);font-weight:700;font-size:13.5px;padding:10px;border-radius:9px;cursor:pointer}
+  .tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--ff-head);font-weight:700;font-size:12px;padding:10px 4px;border-radius:9px;cursor:pointer}
   .tabs button.on{background:var(--s3);color:var(--txt)}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
   .stat{background:var(--s1);border:1px solid var(--border);border-radius:13px;padding:12px 10px;text-align:center}
@@ -121,10 +121,11 @@
   .mn-item i{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted);font-weight:500}
   .mn-item.danger{color:var(--acc3)}
   .pos{color:var(--acc)} .neg{color:var(--acc3)} .zero{color:var(--muted2)}
-  .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
+  .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
 
-  /* BARRA INFERIOR */
-  #view-group{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  /* BARRA INFERIOR GLOBAL */
+  #view-main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .gbadge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--muted);background:var(--s3);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
   .bnav{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;display:flex;background:rgba(18,20,26,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
   .bnav button{flex:1;background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--ff-head);font-weight:700;font-size:10.5px;padding:6px 2px;cursor:pointer;border-radius:10px}
   .bnav button .bi{font-size:21px;line-height:1;filter:grayscale(.4) opacity(.75)}
@@ -189,25 +190,69 @@
   </div>
 </div>
 
-<!-- HOME -->
-<div class="app hide" id="view-app">
-  <div class="topbar">
-    <div class="av" id="me-av">J</div>
-    <div class="who"><b id="me-name">—</b><span id="me-email">—</span></div>
-    <button class="icon-btn" id="btn-out">Salir</button>
+<!-- APP PRINCIPAL (menú global) -->
+<div class="app hide" id="view-main">
+
+  <!-- INICIO -->
+  <div id="scr-inicio">
+    <div class="topbar">
+      <div class="av" id="me-av">J</div>
+      <div class="who"><b id="me-name">—</b><span id="me-email">—</span></div>
+    </div>
+    <div class="sec-lbl">Mis grupos</div>
+    <div class="glist" id="groups-list"></div>
+    <div class="empty hide" id="groups-empty"><div class="big">🫙</div>Aún no tienes grupos.<br>Crea uno o únete con un código.</div>
+    <div id="hidden-wrap" class="hide" style="margin-top:14px">
+      <button class="icon-btn" id="hidden-toggle" style="width:100%;padding:11px">🙈 Grupos ocultos (<span id="hidden-count">0</span>)</button>
+      <div class="glist hide" id="hidden-list" style="margin-top:10px"></div>
+    </div>
+    <div class="actions">
+      <div class="act pri" id="act-create"><div class="ai">➕</div><b>Crear grupo</b></div>
+      <div class="act" id="act-join"><div class="ai">🔑</div><b>Unirse con código</b></div>
+    </div>
   </div>
-  <div class="sec-lbl">Mis grupos</div>
-  <div class="glist" id="groups-list"></div>
-  <div class="empty hide" id="groups-empty"><div class="big">🫙</div>Aún no tienes grupos.<br>Crea uno o únete con un código.</div>
-  <div id="hidden-wrap" class="hide" style="margin-top:14px">
-    <button class="icon-btn" id="hidden-toggle" style="width:100%;padding:11px">🙈 Grupos ocultos (<span id="hidden-count">0</span>)</button>
-    <div class="glist hide" id="hidden-list" style="margin-top:10px"></div>
+
+  <!-- ACTIVIDAD GLOBAL -->
+  <div id="scr-actividad" class="hide">
+    <div class="sec-lbl">Actividad · todos tus grupos</div>
+    <div id="ga-list"></div>
   </div>
-  <div class="actions">
-    <div class="act pri" id="act-create"><div class="ai">➕</div><b>Crear grupo</b></div>
-    <div class="act" id="act-join"><div class="ai">🔑</div><b>Unirse con código</b></div>
+
+  <!-- INFORME GLOBAL -->
+  <div id="scr-informe" class="hide">
+    <div class="sec-lbl">Resumen global</div>
+    <div class="stats">
+      <div class="stat"><b id="gr-total">0 €</b><span>Gastado</span></div>
+      <div class="stat"><b id="gr-bal">—</b><span>Tu balance</span></div>
+      <div class="stat"><b id="gr-groups">0</b><span>Grupos</span></div>
+    </div>
+    <div class="empty hide" id="gr-empty"><div class="big">📊</div>Sin gastos en ningún grupo todavía.</div>
+    <div id="gr-body" class="hide">
+      <div class="sec-lbl">En qué se va el dinero</div>
+      <div id="gr-cats"></div>
+    </div>
   </div>
-  <div class="foot">SplitGuasa v2 · build 281120260002<br>Un Lannister siempre paga sus deudas</div>
+
+  <!-- AJUSTES -->
+  <div id="scr-ajustes" class="hide">
+    <div class="sec-lbl">Ajustes</div>
+    <div class="topbar" style="position:static;padding-top:2px">
+      <div class="av" id="set-av">J</div>
+      <div class="who"><b id="set-name">—</b><span id="set-email">—</span></div>
+    </div>
+    <div class="mn-actions" style="margin-top:6px">
+      <button class="mn-item" id="set-editname" type="button"><span>✏️</span> Cambiar mi nombre</button>
+      <button class="mn-item danger" id="set-logout" type="button"><span>🚪</span> Cerrar sesión</button>
+    </div>
+    <div class="foot">SplitGuasa v2 · build 281120260002<br>Un Lannister siempre paga sus deudas</div>
+  </div>
+
+  <nav class="bnav" id="main-nav">
+    <button data-scr="inicio" class="on" type="button"><span class="bi">🏠</span>Inicio</button>
+    <button data-scr="actividad" type="button"><span class="bi">🕑</span>Actividad</button>
+    <button data-scr="informe" type="button"><span class="bi">📊</span>Informe</button>
+    <button data-scr="ajustes" type="button"><span class="bi">⚙️</span>Ajustes</button>
+  </nav>
 </div>
 
 <!-- GROUP -->
@@ -216,6 +261,12 @@
     <button class="g-back" id="g-back" type="button">‹</button>
     <div class="g-title"><b id="g-name">Grupo</b><span id="g-sub">—</span></div>
     <button class="icon-btn" id="g-manage" title="Gestionar">⚙️</button>
+  </div>
+  <div class="tabs" id="g-tabs">
+    <button data-gtab="gastos" class="on" type="button">Gastos</button>
+    <button data-gtab="saldos" type="button">Saldos</button>
+    <button data-gtab="actividad" type="button">Actividad</button>
+    <button data-gtab="informe" type="button">Informe</button>
   </div>
 
   <div id="pane-gastos">
@@ -259,12 +310,6 @@
   </div>
 
   <button class="fab" id="fab-add" type="button">＋ Añadir gasto</button>
-  <nav class="bnav" id="g-nav">
-    <button data-tab="gastos" class="on" type="button"><span class="bi">🧾</span>Gastos</button>
-    <button data-tab="saldos" type="button"><span class="bi">⚖️</span>Saldos</button>
-    <button data-tab="actividad" type="button"><span class="bi">🕑</span>Actividad</button>
-    <button data-tab="informe" type="button"><span class="bi">📊</span>Informe</button>
-  </nav>
 </div>
 
 <!-- Modal crear grupo -->
@@ -347,10 +392,19 @@
   <button class="btn-ghost" data-close="m-exp" type="button">Cancelar</button>
 </div></div>
 
+<!-- Modal cambiar nombre -->
+<div class="modal" id="m-editname"><div class="sheet"><div class="handle"></div><h3>Tu nombre</h3>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Se actualizará en todos tus grupos.</p>
+  <div class="field"><label>Nombre</label><input id="en-name" type="text" autocapitalize="words" maxlength="40" placeholder="Jota"></div>
+  <button class="btn-primary" id="en-save" type="button">Guardar</button>
+  <div class="msg" id="en-msg"></div>
+  <button class="btn-ghost" data-close="m-editname" type="button">Cancelar</button>
+</div></div>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
@@ -447,16 +501,102 @@
   async function ensureUserDoc(user,fb){const ref=doc(db,'users',user.uid);const s=await getDoc(ref);if(!s.exists())await setDoc(ref,{uid:user.uid,displayName:user.displayName||fb||(user.email||'').split('@')[0]||'Usuario',email:user.email||null,photoColor:colorFor(user.uid),createdAt:serverTimestamp()});return (await getDoc(ref)).data();}
 
   onAuthStateChanged(auth,async(user)=>{
-    if(!user){ if(unsubGroups){unsubGroups();unsubGroups=null;} if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} me=null; showView('view-login'); $('in-pass').value=''; $('msg').textContent=''; return; }
+    if(!user){ if(unsubGroups){unsubGroups();unsubGroups=null;} if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} me=null; showView('login'); $('in-pass').value=''; $('msg').textContent=''; return; }
     const data=await ensureUserDoc(user,$('in-name').value.trim());
     me={uid:user.uid,displayName:data.displayName,photoColor:data.photoColor||colorFor(user.uid),email:data.email};
+    paintMe();
+    showView('main'); showScreen('inicio'); watchGroups();
+  });
+  function paintMe(){
     $('me-av').style.background=me.photoColor; $('me-av').textContent=ini(me.displayName);
     $('me-name').textContent=me.displayName; $('me-email').textContent=me.email||'';
-    showView('view-app'); watchGroups();
-  });
-  $('btn-out').onclick=()=>signOut(auth);
+    $('set-av').style.background=me.photoColor; $('set-av').textContent=ini(me.displayName);
+    $('set-name').textContent=me.displayName; $('set-email').textContent=me.email||'';
+  }
+  $('set-logout').onclick=()=>signOut(auth);
 
-  function showView(id){ ['view-login','view-app','view-group'].forEach(v=>$(v).classList.toggle('hide',v!==id)); $('fab-add').classList.toggle('hide',id!=='view-group'); }
+  function showView(v){ $('view-login').classList.toggle('hide',v!=='login'); $('view-main').classList.toggle('hide',v!=='main'); $('view-group').classList.toggle('hide',v!=='group'); }
+
+  // ── Menú global ──
+  const SCREENS=['inicio','actividad','informe','ajustes'];
+  function showScreen(s){
+    SCREENS.forEach(x=>$('scr-'+x).classList.toggle('hide',x!==s));
+    document.querySelectorAll('#main-nav button').forEach(b=>b.classList.toggle('on',b.dataset.scr===s));
+    if(s==='actividad')renderGlobalActivity();
+    if(s==='informe')renderGlobalReport();
+  }
+  document.querySelectorAll('#main-nav button').forEach(b=>b.onclick=()=>showScreen(b.dataset.scr));
+
+  // Cambiar mi nombre (se propaga a todos mis grupos)
+  $('set-editname').onclick=()=>{ $('en-name').value=me.displayName; $('en-msg').textContent=''; openModal('m-editname'); };
+  $('en-save').onclick=async()=>{
+    const nm=$('en-name').value.trim(); if(!nm){$('en-msg').className='msg err';$('en-msg').textContent='Ponte un nombre.';return;}
+    $('en-save').disabled=true;$('en-msg').className='msg';$('en-msg').textContent='Guardando…';
+    try{
+      await updateDoc(doc(db,'users',me.uid),{displayName:nm});
+      try{ if(auth.currentUser) await updateProfile(auth.currentUser,{displayName:nm}); }catch(e){}
+      const mine=Object.values(myGroups).filter(g=>(g.memberUids||[]).includes(me.uid));
+      await Promise.all(mine.map(g=>updateDoc(doc(db,'groups',g.id),{['members.'+me.uid+'.name']:nm}).catch(()=>{})));
+      me.displayName=nm; paintMe(); closeModal('m-editname');
+    }catch(e){$('en-msg').className='msg err';$('en-msg').textContent='No se pudo: '+(e.code||e.message);}
+    finally{$('en-save').disabled=false;}
+  };
+
+  // ── Datos de todos los grupos (bajo demanda) para Actividad/Informe global ──
+  function keyName(g,key){ const members=g.members||{}; if(key&&key.indexOf('lnk:')===0){const id=key.slice(4);const l=(g.links||[]).find(x=>x.id===id);return l?l.name:'Vínculo';} const uid=(key||'').slice(4); return members[uid]?.name||'¿?'; }
+  async function loadAllData(){
+    const gids=Object.keys(myGroups); const out=[];
+    await Promise.all(gids.map(async gid=>{
+      const g=myGroups[gid];
+      try{
+        const [es,ss]=await Promise.all([ getDocs(collection(db,'groups',gid,'expenses')), getDocs(collection(db,'groups',gid,'settlements')) ]);
+        out.push({group:g, exps:es.docs.map(d=>({id:d.id,...d.data()})), settles:ss.docs.map(d=>({id:d.id,...d.data()})) });
+      }catch(e){ console.error('loadAllData',gid,e); }
+    }));
+    return out;
+  }
+
+  // ── Actividad global ──
+  async function renderGlobalActivity(){
+    if(!me)return;
+    $('ga-list').innerHTML='<div class="empty" style="padding:26px">Cargando…</div>';
+    const all=await loadAllData(); const items=[];
+    all.forEach(({group,exps,settles})=>{
+      exps.forEach(e=>{ if(!gastoValido(e))return; const t=e.addedAt?.toMillis?.()||Date.parse((e.date||'')+'T12:00:00')||0; items.push({t,kind:'exp',e,group}); });
+      settles.forEach(s=>{ const t=s.addedAt?.toMillis?.()||Date.parse((s.date||'')+'T12:00:00')||0; const fk=s.fromKey||'per:'+s.fromUid, tk=s.toKey||'per:'+s.toUid; items.push({t,kind:'pay',s,fk,tk,group}); });
+    });
+    items.sort((a,b)=>b.t-a.t);
+    if(!items.length){ $('ga-list').innerHTML='<div class="empty" style="padding:30px"><div class="big">🕑</div>Todavía no hay actividad.</div>'; return; }
+    $('ga-list').innerHTML=items.slice(0,120).map(it=>{
+      const badge=`<span class="gbadge">${esc((it.group.emoji?it.group.emoji+' ':'')+it.group.name)}</span>`;
+      if(it.kind==='exp'){ const e=it.e, payer=(it.group.members||{})[e.paidByUid]?.name||'¿?'; return `<div class="exp"><div class="exp-ic">${catEmoji(e.category)}</div><div class="exp-m"><b>${esc(e.desc||'Gasto')}${badge}</b><span>${esc(payer)} pagó · ${relTime(it.t)}</span></div><div class="exp-amt">${fmt(e.amount)}</div></div>`; }
+      return `<div class="exp"><div class="exp-ic">🤝</div><div class="exp-m"><b>${esc(keyName(it.group,it.fk))} → ${esc(keyName(it.group,it.tk))}${badge}</b><span>Pago · ${relTime(it.t)}</span></div><div class="exp-amt pos">${fmt(it.s.amount)}</div></div>`;
+    }).join('');
+  }
+
+  // ── Informe global ──
+  async function renderGlobalReport(){
+    if(!me)return;
+    $('gr-body').classList.add('hide'); $('gr-empty').classList.add('hide');
+    $('gr-total').textContent='…';$('gr-bal').textContent='…';$('gr-groups').textContent=Object.keys(myGroups).length;
+    const all=await loadAllData();
+    let total=0, myNet=0; const byCat={};
+    all.forEach(({group,exps,settles})=>{
+      const valid=exps.filter(gastoValido);
+      valid.forEach(e=>{ total+=e.amount; const c=e.category||'otros'; byCat[c]=(byCat[c]||0)+e.amount; });
+      const bals=computeUnitBals((group.memberUids||[]).slice(), group.links||[], exps, settles);
+      const mine=bals.find(b=>(b.memberUids||[]).includes(me.uid)); if(mine)myNet+=mine.net;
+    });
+    myNet=Math.round(myNet*100)/100;
+    $('gr-total').textContent=fmt(total);
+    $('gr-bal').textContent=Math.abs(myNet)<0.005?'🎉':fmt(myNet);
+    $('gr-bal').className='';$('gr-bal').style.color=Math.abs(myNet)<0.005?'var(--muted2)':(myNet>0?'var(--acc)':'var(--acc3)');
+    $('gr-groups').textContent=all.length;
+    if(total<=0){ $('gr-empty').classList.remove('hide'); return; }
+    $('gr-body').classList.remove('hide');
+    const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]); const maxCat=cats[0][1]||1;
+    $('gr-cats').innerHTML=cats.map(([c,v])=>{const pct=Math.round(v/total*100);const bw=Math.max(4,Math.round(v/maxCat*100));const L=CATS.find(x=>x[0]===c)||CATS[CATS.length-1];return `<div class="rp-bar"><div class="rp-bh"><span class="lb">${L[1]} ${esc(L[2])}</span><b>${fmt(v)}<span class="pc">${pct}%</span></b></div><div class="rp-track"><div class="rp-fill" style="width:${bw}%"></div></div></div>`;}).join('');
+  }
 
   // ── Mis grupos ──
   function watchGroups(){
@@ -502,7 +642,7 @@
   // ── Entrar en un grupo ──
   function enterGroup(id){
     curGroup=myGroups[id]; if(!curGroup) return;
-    showTab('gastos'); renderGroupHeader(); showView('view-group');
+    showTab('gastos'); renderGroupHeader(); showView('group');
     if(unsubExp) unsubExp();
     curExps=[];
     unsubExp=onSnapshot(collection(db,'groups',id,'expenses'),(snap)=>{
@@ -517,18 +657,18 @@
       renderBalances(); refreshDerived();
     },(e)=>console.error(e));
   }
-  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} curGroup=null; showView('view-app'); };
+  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} curGroup=null; showView('main'); };
   function renderGroupHeader(){ const g=curGroup; const n=(g.memberUids||[]).length; $('g-name').textContent=(g.emoji?g.emoji+' ':'')+g.name; $('g-sub').textContent=n+' miembro'+(n===1?'':'s'); }
 
   const TABS=['gastos','saldos','actividad','informe'];
   function showTab(t){
     TABS.forEach(x=>$('pane-'+x).classList.toggle('hide',x!==t));
-    document.querySelectorAll('#g-nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+    document.querySelectorAll('#g-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.gtab===t));
     $('fab-add').classList.toggle('hide',t!=='gastos');
     if(t==='actividad')renderActivity();
     if(t==='informe')renderReport();
   }
-  document.querySelectorAll('#g-nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  document.querySelectorAll('#g-tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.gtab));
   function activeTab(){ return TABS.find(x=>!$('pane-'+x).classList.contains('hide'))||'gastos'; }
   function refreshDerived(){ if(!curGroup)return; const t=activeTab(); if(t==='actividad')renderActivity(); if(t==='informe')renderReport(); }
 
