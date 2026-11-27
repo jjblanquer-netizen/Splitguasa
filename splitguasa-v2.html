@@ -12,19 +12,15 @@
     --acc:#5eead4; --acc2:#fbbf24; --acc3:#fb7185; --viol:#a78bfa;
     --bg:#0a0b0f; --s1:#12141a; --s2:#171a22; --s3:#1e222c; --border:#242832;
     --txt:#f1f3f7; --txt2:#c9cedb; --muted:#7c8497; --muted2:#5a6274;
-    --ff-head:'Outfit',sans-serif; --ff-body:'Inter',sans-serif; --rs:14px;
+    --ff-head:'Outfit',sans-serif; --ff-body:'Inter',sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--txt); font-family:var(--ff-body);
-    -webkit-font-smoothing:antialiased; line-height:1.5; min-height:100vh;
-    padding-bottom:env(safe-area-inset-bottom);
-    background-image:radial-gradient(900px 420px at 50% -200px,rgba(94,234,212,.06),transparent);
-  }
+  body{background:var(--bg);color:var(--txt);font-family:var(--ff-body);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);background-image:radial-gradient(900px 420px at 50% -200px,rgba(94,234,212,.06),transparent)}
   button{font-family:inherit}
+  input{font-family:inherit}
   .hide{display:none !important}
 
-  /* ══ LOGIN ══ */
+  /* LOGIN */
   .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px}
   .card{width:100%;max-width:410px;background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:28px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
   .brand{text-align:center;margin-bottom:22px}
@@ -47,7 +43,7 @@
   .msg{margin-top:14px;font-size:13px;text-align:center;min-height:18px}
   .msg.err{color:var(--acc3)} .msg.ok{color:var(--acc)}
 
-  /* ══ APP ══ */
+  /* APP shell */
   .app{max-width:560px;margin:0 auto;padding:0 16px 40px}
   .topbar{display:flex;align-items:center;gap:12px;padding:18px 2px 20px;position:sticky;top:0;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);z-index:5}
   .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-head);font-weight:800;font-size:16px;color:#0a0b0f;flex:none}
@@ -55,10 +51,9 @@
   .who b{font-family:var(--ff-head);font-size:16px;display:block;line-height:1.2}
   .who span{font-size:12px;color:var(--muted)}
   .icon-btn{background:var(--s2);border:1px solid var(--border);color:var(--txt2);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
-
   .sec-lbl{font-family:var(--ff-head);font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:10px 2px 12px}
   .glist{display:flex;flex-direction:column;gap:11px}
-  .gcard{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:15px 16px;cursor:pointer;transition:.15s}
+  .gcard{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:15px 16px;cursor:pointer}
   .gcard:active{transform:scale(.99)}
   .gemoji{width:46px;height:46px;border-radius:13px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
   .gmeta{flex:1;min-width:0}
@@ -67,56 +62,88 @@
   .gave{display:flex}
   .gave i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0a0b0f;border:2px solid var(--s1);font-style:normal}
   .gave i:not(:first-child){margin-left:-9px}
-
   .empty{text-align:center;padding:34px 20px;color:var(--muted);background:var(--s1);border:1px dashed var(--border);border-radius:16px}
   .empty .big{font-size:34px;margin-bottom:10px}
-
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
-  .act{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center;cursor:pointer;transition:.15s}
+  .act{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center;cursor:pointer}
   .act:active{transform:scale(.99)}
   .act .ai{font-size:22px;margin-bottom:6px}
   .act b{font-family:var(--ff-head);font-size:14px;display:block}
   .act.pri{border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.06)}
+  .foot{text-align:center;color:var(--muted2);font-size:11px;margin-top:28px}
 
-  /* ══ MODALES ══ */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+  /* GROUP VIEW */
+  .g-top{display:flex;align-items:center;gap:12px;padding:16px 2px}
+  .g-back{background:var(--s2);border:1px solid var(--border);color:var(--txt);border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer;flex:none}
+  .g-title{flex:1;min-width:0}
+  .g-title b{font-family:var(--ff-head);font-weight:800;font-size:19px;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g-title span{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;gap:4px;background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:16px}
+  .tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--ff-head);font-weight:700;font-size:13.5px;padding:10px;border-radius:9px;cursor:pointer}
+  .tabs button.on{background:var(--s3);color:var(--txt)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+  .stat{background:var(--s1);border:1px solid var(--border);border-radius:13px;padding:12px 10px;text-align:center}
+  .stat b{font-family:var(--ff-head);font-weight:800;font-size:17px;display:block}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .exp{display:flex;align-items:center;gap:13px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+  .exp-ic{width:42px;height:42px;border-radius:11px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .exp-m{flex:1;min-width:0}
+  .exp-m b{font-family:var(--ff-head);font-size:15px;display:block}
+  .exp-m span{font-size:12px;color:var(--muted)}
+  .exp-amt{font-family:var(--ff-head);font-weight:800;font-size:15px;text-align:right}
+  .exp-amt small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+  .bal-hero{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;margin-bottom:14px}
+  .bal-hero .lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .bal-hero .num{font-family:var(--ff-head);font-weight:800;font-size:24px;margin-top:3px}
+  .brow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+  .brow:last-child{border-bottom:none}
+  .brow .nm{flex:1;font-size:14px}
+  .brow .vl{font-family:var(--ff-head);font-weight:700;font-size:14px}
+  .debt{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:13.5px}
+  .debt .ar{color:var(--muted)}
+  .debt .amt{margin-left:auto;font-family:var(--ff-head);font-weight:800;color:var(--acc3)}
+  .pos{color:var(--acc)} .neg{color:var(--acc3)} .zero{color:var(--muted2)}
+  .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
+
+  /* MODALES */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:50}
   .modal.on{display:flex}
-  .sheet{width:100%;max-width:560px;background:var(--s1);border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom));animation:up .2s ease}
+  .sheet{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--s1);border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom));animation:up .2s ease}
   @keyframes up{from{transform:translateY(30px);opacity:.5}}
   .handle{width:38px;height:4px;background:var(--border);border-radius:3px;margin:4px auto 16px}
   .sheet h3{font-family:var(--ff-head);font-weight:800;font-size:19px;margin-bottom:16px}
-  .emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+  .emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   .emoji-opt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--s2);border:1.5px solid var(--border);border-radius:11px;cursor:pointer}
   .emoji-opt.sel{border-color:var(--acc);background:var(--s3)}
   .code-box{font-family:var(--ff-head);font-weight:800;font-size:30px;letter-spacing:6px;text-align:center;color:var(--acc);background:var(--s2);border:1px dashed rgba(94,234,212,.35);border-radius:13px;padding:16px;margin:4px 0 12px}
   .btn-ghost{width:100%;background:none;border:1px solid var(--border);color:var(--txt2);border-radius:11px;font-family:var(--ff-head);font-weight:600;font-size:14px;padding:12px;cursor:pointer;margin-top:9px}
+  .btn-del{color:var(--acc3);border-color:rgba(251,113,133,.3)}
   .mlist{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
   .mrow{display:flex;align-items:center;gap:11px}
   .mrow .av{width:34px;height:34px;font-size:13px}
   .mrow b{font-size:14px}
   .mrow .tag{margin-left:auto;font-size:10.5px;font-family:var(--ff-head);font-weight:700;color:var(--acc2);background:rgba(251,191,36,.1);padding:3px 8px;border-radius:7px}
-
-  .foot{text-align:center;color:var(--muted2);font-size:11px;margin-top:28px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1.5px solid var(--border);color:var(--txt2);border-radius:20px;padding:7px 12px;font-size:13px;cursor:pointer}
+  .chip.on{border-color:var(--acc);background:rgba(94,234,212,.08);color:var(--txt)}
+  .chip .d{width:16px;height:16px;border-radius:50%;font-size:8px;display:flex;align-items:center;justify-content:center;color:#0a0b0f;font-weight:700}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .cat{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--s2);border:1.5px solid var(--border);border-radius:11px;padding:9px 4px;cursor:pointer;font-size:10.5px;color:var(--muted)}
+  .cat.on{border-color:var(--acc);background:var(--s3);color:var(--txt)}
+  .cat .ce{font-size:19px}
+  .shint{font-size:11.5px;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
 
-<!-- ══════════ LOGIN ══════════ -->
+<!-- LOGIN -->
 <div class="login-wrap" id="view-login">
   <div class="card">
-    <div class="brand">
-      <div class="logo">💸</div>
-      <h1>SplitGuasa</h1>
-      <p id="brand-sub">Entra para gestionar tus gastos</p>
-    </div>
-    <div class="seg">
-      <button id="tab-in" class="on" type="button">Entrar</button>
-      <button id="tab-up" type="button">Crear cuenta</button>
-    </div>
+    <div class="brand"><div class="logo">💸</div><h1>SplitGuasa</h1><p id="brand-sub">Entra para gestionar tus gastos</p></div>
+    <div class="seg"><button id="tab-in" class="on" type="button">Entrar</button><button id="tab-up" type="button">Crear cuenta</button></div>
     <button class="gbtn" id="btn-google" type="button">
       <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.22V7.04H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.04l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
-      Continuar con Google
-    </button>
+      Continuar con Google</button>
     <div class="divider">o con tu correo</div>
     <div class="field hide" id="f-name"><label>Tu nombre</label><input id="in-name" type="text" autocomplete="name" placeholder="Jota" autocapitalize="words"></div>
     <div class="field"><label>Correo</label><input id="in-email" type="email" autocomplete="email" placeholder="tu@correo.com" autocapitalize="off" spellcheck="false"></div>
@@ -126,75 +153,96 @@
   </div>
 </div>
 
-<!-- ══════════ APP ══════════ -->
+<!-- HOME -->
 <div class="app hide" id="view-app">
   <div class="topbar">
     <div class="av" id="me-av">J</div>
     <div class="who"><b id="me-name">—</b><span id="me-email">—</span></div>
     <button class="icon-btn" id="btn-out">Salir</button>
   </div>
-
   <div class="sec-lbl">Mis grupos</div>
   <div class="glist" id="groups-list"></div>
-  <div class="empty hide" id="groups-empty">
-    <div class="big">🫙</div>
-    Aún no tienes grupos.<br>Crea uno o únete con un código.
-  </div>
-
+  <div class="empty hide" id="groups-empty"><div class="big">🫙</div>Aún no tienes grupos.<br>Crea uno o únete con un código.</div>
   <div class="actions">
     <div class="act pri" id="act-create"><div class="ai">➕</div><b>Crear grupo</b></div>
     <div class="act" id="act-join"><div class="ai">🔑</div><b>Unirse con código</b></div>
   </div>
-
   <div class="foot">SplitGuasa v2 · Un Lannister siempre paga sus deudas</div>
 </div>
 
-<!-- Modal crear -->
-<div class="modal" id="m-create">
-  <div class="sheet">
-    <div class="handle"></div>
-    <h3>Nuevo grupo</h3>
-    <div class="field"><label>Nombre</label><input id="ng-name" type="text" placeholder="Viaje Asturias, Piso…" autocapitalize="words"></div>
-    <div class="field"><label>Icono</label><div class="emoji-grid" id="ng-emojis"></div></div>
-    <button class="btn-primary" id="ng-save" type="button">Crear grupo</button>
-    <div class="msg" id="ng-msg"></div>
-    <button class="btn-ghost" data-close="m-create" type="button">Cancelar</button>
+<!-- GROUP -->
+<div class="app hide" id="view-group">
+  <div class="g-top">
+    <button class="g-back" id="g-back" type="button">‹</button>
+    <div class="g-title"><b id="g-name">Grupo</b><span id="g-sub">—</span></div>
+    <button class="icon-btn" id="g-invite">Invitar</button>
   </div>
+  <div class="tabs"><button id="t-gastos" class="on" type="button">Gastos</button><button id="t-saldos" type="button">Saldos</button></div>
+
+  <div id="pane-gastos">
+    <div class="stats">
+      <div class="stat"><b id="st-total">0 €</b><span>Total</span></div>
+      <div class="stat"><b id="st-media">0 €</b><span>Media</span></div>
+      <div class="stat"><b id="st-num">0</b><span>Gastos</span></div>
+    </div>
+    <div id="exp-list"></div>
+    <div class="empty hide" id="exp-empty"><div class="big">🧾</div>Sin gastos todavía.</div>
+  </div>
+
+  <div id="pane-saldos" class="hide">
+    <div class="bal-hero"><div class="lbl" id="bh-lbl">Tu saldo</div><div class="num" id="bh-num">—</div></div>
+    <div class="sec-lbl">Saldo de cada uno</div>
+    <div id="bal-list"></div>
+    <div class="sec-lbl" style="margin-top:18px">Quién paga a quién</div>
+    <div id="debt-list"></div>
+  </div>
+
+  <button class="fab" id="fab-add" type="button">＋ Añadir gasto</button>
 </div>
+
+<!-- Modal crear grupo -->
+<div class="modal" id="m-create"><div class="sheet"><div class="handle"></div><h3>Nuevo grupo</h3>
+  <div class="field"><label>Nombre</label><input id="ng-name" type="text" placeholder="Viaje Asturias, Piso…" autocapitalize="words"></div>
+  <div class="field"><label>Icono</label><div class="emoji-grid" id="ng-emojis"></div></div>
+  <button class="btn-primary" id="ng-save" type="button">Crear grupo</button>
+  <div class="msg" id="ng-msg"></div>
+  <button class="btn-ghost" data-close="m-create" type="button">Cancelar</button>
+</div></div>
 
 <!-- Modal unirse -->
-<div class="modal" id="m-join">
-  <div class="sheet">
-    <div class="handle"></div>
-    <h3>Unirse a un grupo</h3>
-    <div class="field"><label>Código de invitación</label><input id="jn-code" type="text" placeholder="ABC123" autocapitalize="characters" autocomplete="off" maxlength="6" style="text-transform:uppercase;letter-spacing:3px;font-family:var(--ff-head);font-weight:700"></div>
-    <button class="btn-primary" id="jn-go" type="button">Unirse</button>
-    <div class="msg" id="jn-msg"></div>
-    <button class="btn-ghost" data-close="m-join" type="button">Cancelar</button>
-  </div>
-</div>
+<div class="modal" id="m-join"><div class="sheet"><div class="handle"></div><h3>Unirse a un grupo</h3>
+  <div class="field"><label>Código de invitación</label><input id="jn-code" type="text" placeholder="ABC123" autocapitalize="characters" autocomplete="off" maxlength="6" style="text-transform:uppercase;letter-spacing:3px;font-family:var(--ff-head);font-weight:700"></div>
+  <button class="btn-primary" id="jn-go" type="button">Unirse</button>
+  <div class="msg" id="jn-msg"></div>
+  <button class="btn-ghost" data-close="m-join" type="button">Cancelar</button>
+</div></div>
 
-<!-- Modal grupo -->
-<div class="modal" id="m-group">
-  <div class="sheet">
-    <div class="handle"></div>
-    <h3 id="gd-title">Grupo</h3>
-    <div class="sec-lbl" style="margin:0 0 10px">Miembros</div>
-    <div class="mlist" id="gd-members"></div>
-    <button class="btn-primary" id="gd-invite" type="button" style="margin-top:14px">Invitar a alguien</button>
-    <div id="gd-invite-box" class="hide">
-      <div class="sec-lbl" style="margin:16px 0 6px">Comparte este código</div>
-      <div class="code-box" id="gd-code">——————</div>
-      <button class="btn-ghost" id="gd-copy" type="button">Copiar invitación</button>
-    </div>
-    <button class="btn-ghost" data-close="m-group" type="button">Cerrar</button>
-  </div>
-</div>
+<!-- Modal invitar -->
+<div class="modal" id="m-invite"><div class="sheet"><div class="handle"></div><h3>Invitar a alguien</h3>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Comparte este código. Quien lo meta en "Unirse con código" entrará al grupo.</p>
+  <div class="code-box" id="iv-code">——————</div>
+  <button class="btn-ghost" id="iv-copy" type="button">Copiar invitación</button>
+  <button class="btn-ghost" data-close="m-invite" type="button">Cerrar</button>
+</div></div>
+
+<!-- Modal añadir gasto -->
+<div class="modal" id="m-exp"><div class="sheet"><div class="handle"></div><h3 id="xp-title">Nuevo gasto</h3>
+  <div class="field"><label>Importe (€)</label><input id="xp-amt" type="text" inputmode="decimal" placeholder="0,00"></div>
+  <div class="field"><label>Concepto</label><input id="xp-desc" type="text" placeholder="Cena, hotel…" autocapitalize="sentences"></div>
+  <div class="field"><label>Categoría</label><div class="cat-grid" id="xp-cats"></div></div>
+  <div class="field"><label>Pagó</label><div class="chips" id="xp-payer"></div></div>
+  <div class="field"><label>Se reparte entre</label><div class="chips" id="xp-split"></div><div class="shint" id="xp-shint"></div></div>
+  <div class="field"><label>Fecha</label><input id="xp-date" type="date"></div>
+  <button class="btn-primary" id="xp-save" type="button">Guardar gasto</button>
+  <div class="msg" id="xp-msg"></div>
+  <button class="btn-ghost btn-del hide" id="xp-del" type="button">Eliminar gasto</button>
+  <button class="btn-ghost" data-close="m-exp" type="button">Cancelar</button>
+</div></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
@@ -214,165 +262,193 @@
   const colorFor = k => { let h=0; for(const c of String(k)) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; };
   const ini = n => { const p=String(n||'?').trim().split(/\s+/); return ((p[0]?.[0]||'')+(p[1]?.[0]||'')).toUpperCase()||'?'; };
   const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin O/0/I/1
-  const genCode = () => Array.from({length:6},()=>ALPHABET[Math.floor(Math.random()*ALPHABET.length)]).join('');
+  const fmt = x => (x<0?'−':'')+Math.abs(x).toFixed(2).replace('.',',')+' €';
+  const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const genCode=()=>Array.from({length:6},()=>ALPHABET[Math.floor(Math.random()*ALPHABET.length)]).join('');
+  const CATS=[['comida','🍽️','Comida'],['bebidas','🍺','Bebidas'],['hotel','🏨','Hotel'],['transporte','🚗','Transporte'],['compras','🛒','Compras'],['ocio','🎉','Ocio'],['super','🧺','Súper'],['otros','💸','Otros']];
+  const catEmoji=k=>(CATS.find(c=>c[0]===k)||CATS[7])[1];
 
-  function errMsg(code){
-    const m={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ese correo ya tiene cuenta. Pulsa "Entrar".','auth/weak-password':'La contraseña debe tener 6+ caracteres.','auth/invalid-email':'Correo no válido.','auth/popup-closed-by-user':'Cerraste la ventana de Google.','auth/popup-blocked':'El navegador bloqueó la ventana. Permite emergentes.','auth/unauthorized-domain':'Dominio no autorizado en Firebase (Authentication → Dominios autorizados).','auth/network-request-failed':'Fallo de red.'};
-    return m[code]||('Error: '+code);
+  function errMsg(code){const m={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ese correo ya tiene cuenta. Pulsa "Entrar".','auth/weak-password':'La contraseña debe tener 6+ caracteres.','auth/invalid-email':'Correo no válido.','auth/popup-closed-by-user':'Cerraste la ventana de Google.','auth/popup-blocked':'El navegador bloqueó la ventana.','auth/unauthorized-domain':'Dominio no autorizado en Firebase.','auth/network-request-failed':'Fallo de red.'};return m[code]||('Error: '+code);}
+
+  // ══ MOTOR DE CÁLCULO (portado y probado) ══
+  function gastoValido(e){ return e && typeof e.amount==='number' && isFinite(e.amount) && !!e.paidByUid; }
+  function computeBalsRaw(members, expenses){
+    const paid={}, owes={};
+    members.forEach(u=>{paid[u]=0;owes[u]=0;});
+    expenses.forEach(e=>{
+      if(!gastoValido(e)) return;
+      const sa=Array.isArray(e.splitAmongUids)?e.splitAmongUids:[];
+      const vivos=sa.filter(u=>members.includes(u));
+      const among=vivos.length?vivos:members;
+      if(!(e.paidByUid in paid)){paid[e.paidByUid]=0;owes[e.paidByUid]=0;}
+      paid[e.paidByUid]+=e.amount;
+      const share=e.amount/(among.length||1);
+      among.forEach(u=>{ if(!(u in owes)){paid[u]=paid[u]||0;owes[u]=0;} owes[u]+=share; });
+    });
+    const all=new Set([...members,...Object.keys(paid)]);
+    return [...all].map(u=>({uid:u,paid:paid[u]||0,owes:owes[u]||0,net:(paid[u]||0)-(owes[u]||0)}));
   }
-
-  // ── Estado ──
-  let me = null;            // { uid, displayName, photoColor, email }
-  let unsubGroups = null;
-
-  // ── Login form ──
-  let mode='in';
-  function setMode(m){ mode=m; $('tab-in').classList.toggle('on',m==='in'); $('tab-up').classList.toggle('on',m==='up'); $('f-name').classList.toggle('hide',m!=='up'); $('btn-email').textContent=m==='up'?'Crear cuenta':'Entrar'; $('msg').textContent=''; }
-  $('tab-in').onclick=()=>setMode('in'); $('tab-up').onclick=()=>setMode('up');
-  $('btn-google').onclick=async()=>{ $('msg').textContent=''; try{ await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ $('msg').className='msg err'; $('msg').textContent=errMsg(e.code);} };
-  $('btn-email').onclick=async()=>{
-    const email=$('in-email').value.trim(), pass=$('in-pass').value, name=$('in-name').value.trim();
-    if(!email||!pass){ $('msg').className='msg err'; $('msg').textContent='Rellena correo y contraseña.'; return; }
-    $('btn-email').disabled=true; $('msg').className='msg'; $('msg').textContent='Un momento…';
-    try{
-      if(mode==='up'){ const c=await createUserWithEmailAndPassword(auth,email,pass); if(name) await updateProfile(c.user,{displayName:name}); }
-      else await signInWithEmailAndPassword(auth,email,pass);
-    }catch(e){ $('msg').className='msg err'; $('msg').textContent=errMsg(e.code); }
-    finally{ $('btn-email').disabled=false; }
-  };
-
-  async function ensureUserDoc(user,fallbackName){
-    const ref=doc(db,'users',user.uid); const snap=await getDoc(ref);
-    if(!snap.exists()) await setDoc(ref,{ uid:user.uid, displayName:user.displayName||fallbackName||(user.email||'').split('@')[0]||'Usuario', email:user.email||null, photoColor:colorFor(user.uid), createdAt:serverTimestamp() });
-    return (await getDoc(ref)).data();
+  function redondearCentimos(bals){
+    if(!bals.length) return bals;
+    const cent=bals.map(b=>b.net*100), base=cent.map(Math.floor), rest=cent.map((c,i)=>c-base[i]);
+    let falta=Math.round(-base.reduce((a,c)=>a+c,0));
+    const orden=rest.map((r,i)=>({i,r})).sort((a,b)=>b.r-a.r);
+    for(let k=0;k<falta&&orden.length;k++) base[orden[k%orden.length].i]+=1;
+    bals.forEach((b,i)=>b.net=base[i]/100);
+    return bals;
   }
-
-  // ── Sesión ──
-  onAuthStateChanged(auth, async(user)=>{
-    if(!user){
-      if(unsubGroups){ unsubGroups(); unsubGroups=null; }
-      me=null;
-      $('view-app').classList.add('hide'); $('view-login').classList.remove('hide');
-      $('in-pass').value=''; $('msg').textContent='';
-      return;
+  function computeBals(members, expenses){ return redondearCentimos(computeBalsRaw(members,expenses)); }
+  function computeDebts(bals){
+    const cred=bals.filter(b=>b.net>0.005).map(b=>({uid:b.uid,amt:b.net})).sort((a,b)=>b.amt-a.amt);
+    const deb =bals.filter(b=>b.net<-0.005).map(b=>({uid:b.uid,amt:-b.net})).sort((a,b)=>b.amt-a.amt);
+    const out=[]; let i=0,j=0;
+    while(i<deb.length&&j<cred.length){
+      const pay=Math.min(deb[i].amt,cred[j].amt);
+      out.push({from:deb[i].uid,to:cred[j].uid,amount:Math.round(pay*100)/100});
+      deb[i].amt-=pay; cred[j].amt-=pay;
+      if(deb[i].amt<0.005)i++; if(cred[j].amt<0.005)j++;
     }
+    return out;
+  }
+  window.__engine={gastoValido,computeBalsRaw,redondearCentimos,computeBals,computeDebts}; // para pruebas
+
+  // ══ Estado ══
+  let me=null, unsubGroups=null, unsubExp=null;
+  let myGroups={}, curGroup=null, curExps=[];
+
+  // ── Login ──
+  let mode='in';
+  function setMode(m){mode=m;$('tab-in').classList.toggle('on',m==='in');$('tab-up').classList.toggle('on',m==='up');$('f-name').classList.toggle('hide',m!=='up');$('btn-email').textContent=m==='up'?'Crear cuenta':'Entrar';$('msg').textContent='';}
+  $('tab-in').onclick=()=>setMode('in'); $('tab-up').onclick=()=>setMode('up');
+  $('btn-google').onclick=async()=>{$('msg').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){$('msg').className='msg err';$('msg').textContent=errMsg(e.code);}};
+  $('btn-email').onclick=async()=>{const email=$('in-email').value.trim(),pass=$('in-pass').value,name=$('in-name').value.trim();if(!email||!pass){$('msg').className='msg err';$('msg').textContent='Rellena correo y contraseña.';return;}$('btn-email').disabled=true;$('msg').className='msg';$('msg').textContent='Un momento…';try{if(mode==='up'){const c=await createUserWithEmailAndPassword(auth,email,pass);if(name)await updateProfile(c.user,{displayName:name});}else await signInWithEmailAndPassword(auth,email,pass);}catch(e){$('msg').className='msg err';$('msg').textContent=errMsg(e.code);}finally{$('btn-email').disabled=false;}};
+  async function ensureUserDoc(user,fb){const ref=doc(db,'users',user.uid);const s=await getDoc(ref);if(!s.exists())await setDoc(ref,{uid:user.uid,displayName:user.displayName||fb||(user.email||'').split('@')[0]||'Usuario',email:user.email||null,photoColor:colorFor(user.uid),createdAt:serverTimestamp()});return (await getDoc(ref)).data();}
+
+  onAuthStateChanged(auth,async(user)=>{
+    if(!user){ if(unsubGroups){unsubGroups();unsubGroups=null;} if(unsubExp){unsubExp();unsubExp=null;} me=null; showView('view-login'); $('in-pass').value=''; $('msg').textContent=''; return; }
     const data=await ensureUserDoc(user,$('in-name').value.trim());
-    me={ uid:user.uid, displayName:data.displayName, photoColor:data.photoColor||colorFor(user.uid), email:data.email };
-    // Cabecera
+    me={uid:user.uid,displayName:data.displayName,photoColor:data.photoColor||colorFor(user.uid),email:data.email};
     $('me-av').style.background=me.photoColor; $('me-av').textContent=ini(me.displayName);
     $('me-name').textContent=me.displayName; $('me-email').textContent=me.email||'';
-    $('view-login').classList.add('hide'); $('view-app').classList.remove('hide');
-    watchGroups();
+    showView('view-app'); watchGroups();
   });
   $('btn-out').onclick=()=>signOut(auth);
 
-  // ── Mis grupos (en vivo) ──
-  let myGroups={};   // id -> data
+  function showView(id){ ['view-login','view-app','view-group'].forEach(v=>$(v).classList.toggle('hide',v!==id)); $('fab-add').classList.toggle('hide',id!=='view-group'); }
+
+  // ── Mis grupos ──
   function watchGroups(){
     if(unsubGroups) unsubGroups();
-    const q=query(collection(db,'groups'), where('memberUids','array-contains',me.uid));
-    unsubGroups=onSnapshot(q,(snap)=>{
-      myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()});
-      renderGroups();
-    },(err)=>{ console.error(err); });
+    const q=query(collection(db,'groups'),where('memberUids','array-contains',me.uid));
+    unsubGroups=onSnapshot(q,(snap)=>{ myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()}); renderGroups(); if(curGroup&&myGroups[curGroup.id]){curGroup=myGroups[curGroup.id];renderGroupHeader();renderBalances();} },(e)=>console.error(e));
   }
   function renderGroups(){
-    const list=$('groups-list'); const arr=Object.values(myGroups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    const arr=Object.values(myGroups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
     $('groups-empty').classList.toggle('hide',arr.length>0);
-    list.innerHTML=arr.map(g=>{
-      const members=g.members||{}; const avs=Object.keys(members).slice(0,3).map(uid=>{
-        const m=members[uid]; return `<i style="background:${m.color||colorFor(uid)}">${esc(ini(m.name))}</i>`;
-      }).join('');
-      const n=(g.memberUids||[]).length;
-      return `<div class="gcard" data-g="${g.id}">
-        <div class="gemoji">${esc(g.emoji||'💸')}</div>
-        <div class="gmeta"><b>${esc(g.name)}</b><span>${n} miembro${n===1?'':'s'}</span></div>
-        <div class="gave">${avs}</div></div>`;
-    }).join('');
-    list.querySelectorAll('.gcard').forEach(c=>c.onclick=()=>openGroup(c.dataset.g));
+    $('groups-list').innerHTML=arr.map(g=>{const members=g.members||{};const avs=Object.keys(members).slice(0,3).map(u=>`<i style="background:${members[u].color||colorFor(u)}">${esc(ini(members[u].name))}</i>`).join('');const n=(g.memberUids||[]).length;return `<div class="gcard" data-g="${g.id}"><div class="gemoji">${esc(g.emoji||'💸')}</div><div class="gmeta"><b>${esc(g.name)}</b><span>${n} miembro${n===1?'':'s'}</span></div><div class="gave">${avs}</div></div>`;}).join('');
+    $('groups-list').querySelectorAll('.gcard').forEach(c=>c.onclick=()=>enterGroup(c.dataset.g));
   }
 
   // ── Modales util ──
-  function openModal(id){ $(id).classList.add('on'); }
-  function closeModal(id){ $(id).classList.remove('on'); }
+  function openModal(id){$(id).classList.add('on');}
+  function closeModal(id){$(id).classList.remove('on');}
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); }));
+  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
 
   // ── Crear grupo ──
-  const EMOJIS=['🏖️','⛷️','🏔️','🍺','🏕️','🚗','🍕','🎉','🏠','✈️'];
-  let ngEmoji=EMOJIS[0];
-  function renderEmojis(){ $('ng-emojis').innerHTML=EMOJIS.map(e=>`<div class="emoji-opt${e===ngEmoji?' sel':''}" data-e="${e}">${e}</div>`).join('');
-    $('ng-emojis').querySelectorAll('.emoji-opt').forEach(o=>o.onclick=()=>{ ngEmoji=o.dataset.e; renderEmojis(); }); }
-  $('act-create').onclick=()=>{ $('ng-name').value=''; ngEmoji=EMOJIS[0]; renderEmojis(); $('ng-msg').textContent=''; openModal('m-create'); };
-  $('ng-save').onclick=async()=>{
-    const name=$('ng-name').value.trim();
-    if(!name){ $('ng-msg').className='msg err'; $('ng-msg').textContent='Ponle un nombre.'; return; }
-    $('ng-save').disabled=true; $('ng-msg').className='msg'; $('ng-msg').textContent='Creando…';
-    try{
-      await addDoc(collection(db,'groups'),{
-        name, emoji:ngEmoji, ownerUid:me.uid,
-        memberUids:[me.uid],
-        members:{ [me.uid]:{ name:me.displayName, color:me.photoColor } },
-        createdAt:serverTimestamp()
-      });
-      closeModal('m-create');
-    }catch(e){ $('ng-msg').className='msg err'; $('ng-msg').textContent='No se pudo crear: '+(e.code||e.message); }
-    finally{ $('ng-save').disabled=false; }
-  };
+  const EMOJIS=['🏖️','⛷️','🏔️','🍺','🏕️','🚗','🍕','🎉','🏠','✈️']; let ngEmoji=EMOJIS[0];
+  function renderEmojis(){$('ng-emojis').innerHTML=EMOJIS.map(e=>`<div class="emoji-opt${e===ngEmoji?' sel':''}" data-e="${e}">${e}</div>`).join('');$('ng-emojis').querySelectorAll('.emoji-opt').forEach(o=>o.onclick=()=>{ngEmoji=o.dataset.e;renderEmojis();});}
+  $('act-create').onclick=()=>{$('ng-name').value='';ngEmoji=EMOJIS[0];renderEmojis();$('ng-msg').textContent='';openModal('m-create');};
+  $('ng-save').onclick=async()=>{const name=$('ng-name').value.trim();if(!name){$('ng-msg').className='msg err';$('ng-msg').textContent='Ponle un nombre.';return;}$('ng-save').disabled=true;$('ng-msg').className='msg';$('ng-msg').textContent='Creando…';try{await addDoc(collection(db,'groups'),{name,emoji:ngEmoji,ownerUid:me.uid,memberUids:[me.uid],members:{[me.uid]:{name:me.displayName,color:me.photoColor}},createdAt:serverTimestamp()});closeModal('m-create');}catch(e){$('ng-msg').className='msg err';$('ng-msg').textContent='No se pudo crear: '+(e.code||e.message);}finally{$('ng-save').disabled=false;}};
 
-  // ── Unirse con código ──
-  $('act-join').onclick=()=>{ $('jn-code').value=''; $('jn-msg').textContent=''; openModal('m-join'); };
-  $('jn-go').onclick=async()=>{
-    const code=$('jn-code').value.trim().toUpperCase();
-    if(code.length<6){ $('jn-msg').className='msg err'; $('jn-msg').textContent='El código tiene 6 caracteres.'; return; }
-    $('jn-go').disabled=true; $('jn-msg').className='msg'; $('jn-msg').textContent='Buscando…';
-    try{
-      const inv=await getDoc(doc(db,'invites',code));
-      if(!inv.exists()){ $('jn-msg').className='msg err'; $('jn-msg').textContent='Código no válido.'; $('jn-go').disabled=false; return; }
-      const { groupId }=inv.data();
-      if(myGroups[groupId]){ $('jn-msg').className='msg ok'; $('jn-msg').textContent='Ya estás en ese grupo.'; $('jn-go').disabled=false; return; }
-      await updateDoc(doc(db,'groups',groupId),{
-        joinCode:code,
-        memberUids:arrayUnion(me.uid),
-        ['members.'+me.uid]:{ name:me.displayName, color:me.photoColor }
-      });
-      $('jn-msg').className='msg ok'; $('jn-msg').textContent='¡Dentro! 🎉';
-      setTimeout(()=>closeModal('m-join'),700);
-    }catch(e){ $('jn-msg').className='msg err'; $('jn-msg').textContent='No se pudo unir: '+(e.code||e.message); }
-    finally{ $('jn-go').disabled=false; }
-  };
+  // ── Unirse ──
+  $('act-join').onclick=()=>{$('jn-code').value='';$('jn-msg').textContent='';openModal('m-join');};
+  $('jn-go').onclick=async()=>{const code=$('jn-code').value.trim().toUpperCase();if(code.length<6){$('jn-msg').className='msg err';$('jn-msg').textContent='El código tiene 6 caracteres.';return;}$('jn-go').disabled=true;$('jn-msg').className='msg';$('jn-msg').textContent='Buscando…';try{const inv=await getDoc(doc(db,'invites',code));if(!inv.exists()){$('jn-msg').className='msg err';$('jn-msg').textContent='Código no válido.';$('jn-go').disabled=false;return;}const{groupId}=inv.data();if(myGroups[groupId]){$('jn-msg').className='msg ok';$('jn-msg').textContent='Ya estás en ese grupo.';$('jn-go').disabled=false;return;}await updateDoc(doc(db,'groups',groupId),{joinCode:code,memberUids:arrayUnion(me.uid),['members.'+me.uid]:{name:me.displayName,color:me.photoColor}});$('jn-msg').className='msg ok';$('jn-msg').textContent='¡Dentro! 🎉';setTimeout(()=>closeModal('m-join'),700);}catch(e){$('jn-msg').className='msg err';$('jn-msg').textContent='No se pudo unir: '+(e.code||e.message);}finally{$('jn-go').disabled=false;}};
 
-  // ── Detalle de grupo + invitar ──
-  let curGroup=null;
-  function openGroup(id){
-    const g=myGroups[id]; if(!g) return; curGroup=g;
-    $('gd-title').textContent=(g.emoji?g.emoji+' ':'')+g.name;
-    const members=g.members||{};
-    $('gd-members').innerHTML=Object.keys(members).map(uid=>{
-      const m=members[uid]; const owner=uid===g.ownerUid;
-      return `<div class="mrow"><div class="av" style="background:${m.color||colorFor(uid)}">${esc(ini(m.name))}</div><b>${esc(m.name)}</b>${owner?'<span class="tag">Creador</span>':''}</div>`;
-    }).join('');
-    $('gd-invite-box').classList.add('hide');
-    openModal('m-group');
+  // ── Entrar en un grupo ──
+  function enterGroup(id){
+    curGroup=myGroups[id]; if(!curGroup) return;
+    showTab('gastos'); renderGroupHeader(); showView('view-group');
+    if(unsubExp) unsubExp();
+    curExps=[];
+    unsubExp=onSnapshot(collection(db,'groups',id,'expenses'),(snap)=>{
+      curExps=snap.docs.map(d=>({id:d.id,...d.data()}));
+      curExps.sort((a,b)=>{const fd=String(b.date||'').localeCompare(String(a.date||''));if(fd)return fd;const ta=a.addedAt?.toMillis?.()||0,tb=b.addedAt?.toMillis?.()||0;return tb-ta;});
+      renderExps(); renderBalances();
+    },(e)=>console.error(e));
   }
-  $('gd-invite').onclick=async()=>{
+  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} curGroup=null; showView('view-app'); };
+  function renderGroupHeader(){ const g=curGroup; const n=(g.memberUids||[]).length; $('g-name').textContent=(g.emoji?g.emoji+' ':'')+g.name; $('g-sub').textContent=n+' miembro'+(n===1?'':'s'); }
+
+  function showTab(t){ $('t-gastos').classList.toggle('on',t==='gastos');$('t-saldos').classList.toggle('on',t==='saldos');$('pane-gastos').classList.toggle('hide',t!=='gastos');$('pane-saldos').classList.toggle('hide',t!=='saldos');$('fab-add').classList.toggle('hide',t!=='gastos'); }
+  $('t-gastos').onclick=()=>showTab('gastos'); $('t-saldos').onclick=()=>showTab('saldos');
+
+  // ── Gastos ──
+  function renderExps(){
+    const g=curGroup, members=g.members||{};
+    const total=curExps.reduce((a,e)=>a+(gastoValido(e)?e.amount:0),0);
+    const nm=(g.memberUids||[]).length||1;
+    $('st-total').textContent=fmt(total); $('st-media').textContent=fmt(total/nm); $('st-num').textContent=curExps.length;
+    $('exp-empty').classList.toggle('hide',curExps.length>0);
+    $('exp-list').innerHTML=curExps.map(e=>{
+      const payer=members[e.paidByUid]?.name||'¿?';
+      const among=(e.splitAmongUids||[]).filter(u=>(g.memberUids||[]).includes(u));
+      const per=among.length?e.amount/among.length:0;
+      return `<div class="exp" data-e="${e.id}"><div class="exp-ic">${catEmoji(e.category)}</div><div class="exp-m"><b>${esc(e.desc||'Gasto')}</b><span>Pagó ${esc(payer)} · ${among.length} pers.</span></div><div class="exp-amt">${fmt(e.amount)}<small>${fmt(per)}/p</small></div></div>`;
+    }).join('');
+    $('exp-list').querySelectorAll('.exp').forEach(el=>el.onclick=()=>openExp(el.dataset.e));
+  }
+
+  // ── Saldos ──
+  function renderBalances(){
     if(!curGroup) return;
-    $('gd-invite').disabled=true;
+    const g=curGroup, members=g.members||{}, uids=g.memberUids||[];
+    const bals=computeBals(uids.slice(), curExps);
+    const byUid={}; bals.forEach(b=>byUid[b.uid]=b);
+    const mine=byUid[me.uid]?.net||0;
+    const col=Math.abs(mine)<0.005?'zero':(mine>0?'pos':'neg');
+    $('bh-lbl').textContent=Math.abs(mine)<0.005?'Estás al día':(mine>0?'Te deben':'Debes');
+    $('bh-num').className='num '+col; $('bh-num').textContent=Math.abs(mine)<0.005?'🎉':fmt(Math.abs(mine));
+    // lista por persona (solo miembros actuales, orden por saldo)
+    const rows=uids.map(u=>byUid[u]||{uid:u,net:0}).sort((a,b)=>b.net-a.net);
+    $('bal-list').innerHTML=rows.map(b=>{const m=members[b.uid]||{};const c=Math.abs(b.net)<0.005?'zero':(b.net>0?'pos':'neg');const txt=Math.abs(b.net)<0.005?'al día':(b.net>0?'le deben '+fmt(b.net):'debe '+fmt(Math.abs(b.net)));return `<div class="brow"><div class="av" style="background:${m.color||colorFor(b.uid)}">${esc(ini(m.name))}</div><div class="nm">${esc(m.name||'¿?')}${b.uid===me.uid?' <span style="color:var(--muted2);font-size:11px">(tú)</span>':''}</div><div class="vl ${c}">${txt}</div></div>`;}).join('');
+    // deudas
+    const debts=computeDebts(bals.filter(b=>uids.includes(b.uid)));
+    $('debt-list').innerHTML=debts.length?debts.map(t=>`<div class="debt"><div class="av" style="width:28px;height:28px;font-size:11px;background:${members[t.from]?.color||colorFor(t.from)}">${esc(ini(members[t.from]?.name))}</div><span>${esc(members[t.from]?.name||'¿?')}</span><span class="ar">→</span><span>${esc(members[t.to]?.name||'¿?')}</span><span class="amt">${fmt(t.amount)}</span></div>`).join(''):'<div class="empty" style="padding:20px">🎉 Todo saldado</div>';
+  }
+
+  // ── Invitar ──
+  $('g-invite').onclick=async()=>{ if(!curGroup)return; $('iv-code').textContent='…'; openModal('m-invite'); try{const code=genCode();await setDoc(doc(db,'invites',code),{code,groupId:curGroup.id,groupName:curGroup.name,createdBy:me.uid,createdAt:serverTimestamp()});$('iv-code').textContent=code;}catch(e){$('iv-code').textContent='error';alert('No se pudo generar: '+(e.code||e.message));} };
+  $('iv-copy').onclick=async()=>{const code=$('iv-code').textContent;const txt=`Únete a "${curGroup.name}" en SplitGuasa con el código: ${code}`;try{await navigator.clipboard.writeText(txt);$('iv-copy').textContent='¡Copiado! ✓';setTimeout(()=>$('iv-copy').textContent='Copiar invitación',1500);}catch{$('iv-copy').textContent=txt;}};
+
+  // ── Añadir / editar gasto ──
+  let xpCat='comida', xpPayer=null, xpSplit={}, xpEditId=null;
+  function renderCats(){$('xp-cats').innerHTML=CATS.map(c=>`<div class="cat${c[0]===xpCat?' on':''}" data-c="${c[0]}"><span class="ce">${c[1]}</span>${c[2]}</div>`).join('');$('xp-cats').querySelectorAll('.cat').forEach(o=>o.onclick=()=>{xpCat=o.dataset.c;renderCats();});}
+  function renderPayer(){const members=curGroup.members||{};$('xp-payer').innerHTML=(curGroup.memberUids||[]).map(u=>`<div class="chip${u===xpPayer?' on':''}" data-u="${u}"><span class="d" style="background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</span>${esc(members[u]?.name||'¿?')}</div>`).join('');$('xp-payer').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{xpPayer=c.dataset.u;renderPayer();});}
+  function renderSplit(){const members=curGroup.members||{};$('xp-split').innerHTML=(curGroup.memberUids||[]).map(u=>`<div class="chip${xpSplit[u]?' on':''}" data-u="${u}"><span class="d" style="background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</span>${esc(members[u]?.name||'¿?')}</div>`).join('');$('xp-split').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{xpSplit[c.dataset.u]=!xpSplit[c.dataset.u];renderSplit();});updSplitHint();}
+  function updSplitHint(){const amt=parseFloat(($('xp-amt').value||'').replace(',','.'))||0;const n=Object.values(xpSplit).filter(Boolean).length;$('xp-shint').textContent=n?`${fmt(amt/n)} cada uno · ${n} persona${n===1?'':'s'}`:'Marca al menos a una persona.';}
+  $('xp-amt').oninput=updSplitHint;
+
+  function openExpNew(){ xpEditId=null; $('xp-title').textContent='Nuevo gasto'; $('xp-del').classList.add('hide'); $('xp-amt').value='';$('xp-desc').value='';xpCat='comida';xpPayer=me.uid;xpSplit={};(curGroup.memberUids||[]).forEach(u=>xpSplit[u]=true);$('xp-date').value=new Date().toISOString().slice(0,10);$('xp-msg').textContent='';renderCats();renderPayer();renderSplit();openModal('m-exp'); }
+  function openExp(id){ const e=curExps.find(x=>x.id===id); if(!e)return; xpEditId=id; $('xp-title').textContent='Editar gasto'; $('xp-del').classList.remove('hide'); $('xp-amt').value=String(e.amount).replace('.',',');$('xp-desc').value=e.desc||'';xpCat=e.category||'otros';xpPayer=e.paidByUid;xpSplit={};(e.splitAmongUids||[]).forEach(u=>xpSplit[u]=true);$('xp-date').value=e.date||new Date().toISOString().slice(0,10);$('xp-msg').textContent='';renderCats();renderPayer();renderSplit();openModal('m-exp'); }
+  $('fab-add').onclick=()=>openExpNew();
+
+  $('xp-save').onclick=async()=>{
+    const amt=parseFloat(($('xp-amt').value||'').replace(',','.'));
+    const among=Object.keys(xpSplit).filter(u=>xpSplit[u]);
+    if(!amt||amt<=0){$('xp-msg').className='msg err';$('xp-msg').textContent='Importe no válido.';return;}
+    if(!xpPayer){$('xp-msg').className='msg err';$('xp-msg').textContent='¿Quién pagó?';return;}
+    if(!among.length){$('xp-msg').className='msg err';$('xp-msg').textContent='Marca entre quién se reparte.';return;}
+    $('xp-save').disabled=true;$('xp-msg').className='msg';$('xp-msg').textContent='Guardando…';
+    const data={amount:Math.round(amt*100)/100,desc:$('xp-desc').value.trim()||'Gasto',category:xpCat,paidByUid:xpPayer,splitAmongUids:among,date:$('xp-date').value||new Date().toISOString().slice(0,10)};
     try{
-      const code=genCode();
-      await setDoc(doc(db,'invites',code),{ code, groupId:curGroup.id, groupName:curGroup.name, createdBy:me.uid, createdAt:serverTimestamp() });
-      $('gd-code').textContent=code;
-      $('gd-invite-box').classList.remove('hide');
-    }catch(e){ alert('No se pudo generar: '+(e.code||e.message)); }
-    finally{ $('gd-invite').disabled=false; }
+      if(xpEditId){ await updateDoc(doc(db,'groups',curGroup.id,'expenses',xpEditId),data); }
+      else { await addDoc(collection(db,'groups',curGroup.id,'expenses'),{...data,addedAt:serverTimestamp(),createdByUid:me.uid}); }
+      closeModal('m-exp');
+    }catch(e){$('xp-msg').className='msg err';$('xp-msg').textContent='No se pudo guardar: '+(e.code||e.message);}
+    finally{$('xp-save').disabled=false;}
   };
-  $('gd-copy').onclick=async()=>{
-    const code=$('gd-code').textContent;
-    const txt=`Únete a "${curGroup.name}" en SplitGuasa con el código: ${code}`;
-    try{ await navigator.clipboard.writeText(txt); $('gd-copy').textContent='¡Copiado! ✓'; setTimeout(()=>$('gd-copy').textContent='Copiar invitación',1500); }
-    catch{ $('gd-copy').textContent=txt; }
-  };
+  $('xp-del').onclick=async()=>{ if(!xpEditId)return; if(!confirm('¿Eliminar este gasto?'))return; try{await deleteDoc(doc(db,'groups',curGroup.id,'expenses',xpEditId));closeModal('m-exp');}catch(e){alert('No se pudo eliminar: '+(e.code||e.message));} };
 </script>
 </body>
 </html>
