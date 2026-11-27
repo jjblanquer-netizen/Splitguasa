@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SplitGuasa v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --acc:#5eead4; --acc2:#fbbf24; --acc3:#fb7185; --viol:#a78bfa;
+    --bg:#0a0b0f; --s1:#12141a; --s2:#171a22; --s3:#1e222c; --border:#242832;
+    --txt:#f1f3f7; --txt2:#c9cedb; --muted:#7c8497; --muted2:#5a6274;
+    --ff-head:'Outfit',sans-serif; --ff-body:'Inter',sans-serif; --rs:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt); font-family:var(--ff-body);
+    -webkit-font-smoothing:antialiased; line-height:1.5; min-height:100vh;
+    padding-bottom:env(safe-area-inset-bottom);
+    background-image:radial-gradient(900px 420px at 50% -200px,rgba(94,234,212,.06),transparent);
+  }
+  button{font-family:inherit}
+  .hide{display:none !important}
+
+  /* ══ LOGIN ══ */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px}
+  .card{width:100%;max-width:410px;background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:28px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .brand{text-align:center;margin-bottom:22px}
+  .logo{width:64px;height:64px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(145deg,#5eead4,#34d399 55%,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 24px rgba(94,234,212,.25)}
+  .brand h1{font-family:var(--ff-head);font-weight:800;font-size:23px;letter-spacing:-.3px}
+  .brand p{color:var(--muted);font-size:13px;margin-top:3px}
+  .seg{display:flex;gap:4px;background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:4px;margin-bottom:18px}
+  .seg button{flex:1;background:none;border:none;color:var(--muted);font-family:var(--ff-head);font-weight:700;font-size:13.5px;padding:9px;border-radius:8px;cursor:pointer}
+  .seg button.on{background:var(--s3);color:var(--txt)}
+  .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:none;border-radius:11px;font-family:var(--ff-head);font-weight:700;font-size:15px;padding:12px;cursor:pointer}
+  .gbtn svg{width:19px;height:19px}
+  .divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted2);font-size:12px}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px;padding-left:2px}
+  .field input{width:100%;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);padding:12px 14px;border-radius:11px;font-size:16px;outline:none}
+  .field input:focus{border-color:var(--acc);background:var(--s3)}
+  .btn-primary{width:100%;background:var(--acc);color:#06231f;border:none;border-radius:11px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:13px;cursor:pointer;margin-top:4px}
+  .btn-primary:disabled{opacity:.55}
+  .msg{margin-top:14px;font-size:13px;text-align:center;min-height:18px}
+  .msg.err{color:var(--acc3)} .msg.ok{color:var(--acc)}
+
+  /* ══ APP ══ */
+  .app{max-width:560px;margin:0 auto;padding:0 16px 40px}
+  .topbar{display:flex;align-items:center;gap:12px;padding:18px 2px 20px;position:sticky;top:0;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);z-index:5}
+  .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-head);font-weight:800;font-size:16px;color:#0a0b0f;flex:none}
+  .who{flex:1;min-width:0}
+  .who b{font-family:var(--ff-head);font-size:16px;display:block;line-height:1.2}
+  .who span{font-size:12px;color:var(--muted)}
+  .icon-btn{background:var(--s2);border:1px solid var(--border);color:var(--txt2);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+
+  .sec-lbl{font-family:var(--ff-head);font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:10px 2px 12px}
+  .glist{display:flex;flex-direction:column;gap:11px}
+  .gcard{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:15px 16px;cursor:pointer;transition:.15s}
+  .gcard:active{transform:scale(.99)}
+  .gemoji{width:46px;height:46px;border-radius:13px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+  .gmeta{flex:1;min-width:0}
+  .gmeta b{font-family:var(--ff-head);font-size:16px;display:block}
+  .gmeta span{font-size:12.5px;color:var(--muted)}
+  .gave{display:flex}
+  .gave i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#0a0b0f;border:2px solid var(--s1);font-style:normal}
+  .gave i:not(:first-child){margin-left:-9px}
+
+  .empty{text-align:center;padding:34px 20px;color:var(--muted);background:var(--s1);border:1px dashed var(--border);border-radius:16px}
+  .empty .big{font-size:34px;margin-bottom:10px}
+
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+  .act{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center;cursor:pointer;transition:.15s}
+  .act:active{transform:scale(.99)}
+  .act .ai{font-size:22px;margin-bottom:6px}
+  .act b{font-family:var(--ff-head);font-size:14px;display:block}
+  .act.pri{border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.06)}
+
+  /* ══ MODALES ══ */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+  .modal.on{display:flex}
+  .sheet{width:100%;max-width:560px;background:var(--s1);border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom));animation:up .2s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.5}}
+  .handle{width:38px;height:4px;background:var(--border);border-radius:3px;margin:4px auto 16px}
+  .sheet h3{font-family:var(--ff-head);font-weight:800;font-size:19px;margin-bottom:16px}
+  .emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+  .emoji-opt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--s2);border:1.5px solid var(--border);border-radius:11px;cursor:pointer}
+  .emoji-opt.sel{border-color:var(--acc);background:var(--s3)}
+  .code-box{font-family:var(--ff-head);font-weight:800;font-size:30px;letter-spacing:6px;text-align:center;color:var(--acc);background:var(--s2);border:1px dashed rgba(94,234,212,.35);border-radius:13px;padding:16px;margin:4px 0 12px}
+  .btn-ghost{width:100%;background:none;border:1px solid var(--border);color:var(--txt2);border-radius:11px;font-family:var(--ff-head);font-weight:600;font-size:14px;padding:12px;cursor:pointer;margin-top:9px}
+  .mlist{display:flex;flex-direction:column;gap:9px;margin:6px 0 4px}
+  .mrow{display:flex;align-items:center;gap:11px}
+  .mrow .av{width:34px;height:34px;font-size:13px}
+  .mrow b{font-size:14px}
+  .mrow .tag{margin-left:auto;font-size:10.5px;font-family:var(--ff-head);font-weight:700;color:var(--acc2);background:rgba(251,191,36,.1);padding:3px 8px;border-radius:7px}
+
+  .foot{text-align:center;color:var(--muted2);font-size:11px;margin-top:28px}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div class="login-wrap" id="view-login">
+  <div class="card">
+    <div class="brand">
+      <div class="logo">💸</div>
+      <h1>SplitGuasa</h1>
+      <p id="brand-sub">Entra para gestionar tus gastos</p>
+    </div>
+    <div class="seg">
+      <button id="tab-in" class="on" type="button">Entrar</button>
+      <button id="tab-up" type="button">Crear cuenta</button>
+    </div>
+    <button class="gbtn" id="btn-google" type="button">
+      <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.22V7.04H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.04l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+      Continuar con Google
+    </button>
+    <div class="divider">o con tu correo</div>
+    <div class="field hide" id="f-name"><label>Tu nombre</label><input id="in-name" type="text" autocomplete="name" placeholder="Jota" autocapitalize="words"></div>
+    <div class="field"><label>Correo</label><input id="in-email" type="email" autocomplete="email" placeholder="tu@correo.com" autocapitalize="off" spellcheck="false"></div>
+    <div class="field"><label>Contraseña</label><input id="in-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn-primary" id="btn-email" type="button">Entrar</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div class="app hide" id="view-app">
+  <div class="topbar">
+    <div class="av" id="me-av">J</div>
+    <div class="who"><b id="me-name">—</b><span id="me-email">—</span></div>
+    <button class="icon-btn" id="btn-out">Salir</button>
+  </div>
+
+  <div class="sec-lbl">Mis grupos</div>
+  <div class="glist" id="groups-list"></div>
+  <div class="empty hide" id="groups-empty">
+    <div class="big">🫙</div>
+    Aún no tienes grupos.<br>Crea uno o únete con un código.
+  </div>
+
+  <div class="actions">
+    <div class="act pri" id="act-create"><div class="ai">➕</div><b>Crear grupo</b></div>
+    <div class="act" id="act-join"><div class="ai">🔑</div><b>Unirse con código</b></div>
+  </div>
+
+  <div class="foot">SplitGuasa v2 · Un Lannister siempre paga sus deudas</div>
+</div>
+
+<!-- Modal crear -->
+<div class="modal" id="m-create">
+  <div class="sheet">
+    <div class="handle"></div>
+    <h3>Nuevo grupo</h3>
+    <div class="field"><label>Nombre</label><input id="ng-name" type="text" placeholder="Viaje Asturias, Piso…" autocapitalize="words"></div>
+    <div class="field"><label>Icono</label><div class="emoji-grid" id="ng-emojis"></div></div>
+    <button class="btn-primary" id="ng-save" type="button">Crear grupo</button>
+    <div class="msg" id="ng-msg"></div>
+    <button class="btn-ghost" data-close="m-create" type="button">Cancelar</button>
+  </div>
+</div>
+
+<!-- Modal unirse -->
+<div class="modal" id="m-join">
+  <div class="sheet">
+    <div class="handle"></div>
+    <h3>Unirse a un grupo</h3>
+    <div class="field"><label>Código de invitación</label><input id="jn-code" type="text" placeholder="ABC123" autocapitalize="characters" autocomplete="off" maxlength="6" style="text-transform:uppercase;letter-spacing:3px;font-family:var(--ff-head);font-weight:700"></div>
+    <button class="btn-primary" id="jn-go" type="button">Unirse</button>
+    <div class="msg" id="jn-msg"></div>
+    <button class="btn-ghost" data-close="m-join" type="button">Cancelar</button>
+  </div>
+</div>
+
+<!-- Modal grupo -->
+<div class="modal" id="m-group">
+  <div class="sheet">
+    <div class="handle"></div>
+    <h3 id="gd-title">Grupo</h3>
+    <div class="sec-lbl" style="margin:0 0 10px">Miembros</div>
+    <div class="mlist" id="gd-members"></div>
+    <button class="btn-primary" id="gd-invite" type="button" style="margin-top:14px">Invitar a alguien</button>
+    <div id="gd-invite-box" class="hide">
+      <div class="sec-lbl" style="margin:16px 0 6px">Comparte este código</div>
+      <div class="code-box" id="gd-code">——————</div>
+      <button class="btn-ghost" id="gd-copy" type="button">Copiar invitación</button>
+    </div>
+    <button class="btn-ghost" data-close="m-group" type="button">Cerrar</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
+    authDomain: "splitguasa.firebaseapp.com",
+    databaseURL: "https://splitguasa-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "splitguasa",
+    storageBucket: "splitguasa.firebasestorage.app",
+    messagingSenderId: "221952823515",
+    appId: "1:221952823515:web:36222a410fbcf99b67bcfe"
+  };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app); useDeviceLanguage(auth);
+  const db = getFirestore(app);
+
+  const $ = id => document.getElementById(id);
+  const PALETTE = ['#5eead4','#fbbf24','#fb7185','#a78bfa','#34d399','#60a5fa','#f472b6','#f59e0b'];
+  const colorFor = k => { let h=0; for(const c of String(k)) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; };
+  const ini = n => { const p=String(n||'?').trim().split(/\s+/); return ((p[0]?.[0]||'')+(p[1]?.[0]||'')).toUpperCase()||'?'; };
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin O/0/I/1
+  const genCode = () => Array.from({length:6},()=>ALPHABET[Math.floor(Math.random()*ALPHABET.length)]).join('');
+
+  function errMsg(code){
+    const m={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ese correo ya tiene cuenta. Pulsa "Entrar".','auth/weak-password':'La contraseña debe tener 6+ caracteres.','auth/invalid-email':'Correo no válido.','auth/popup-closed-by-user':'Cerraste la ventana de Google.','auth/popup-blocked':'El navegador bloqueó la ventana. Permite emergentes.','auth/unauthorized-domain':'Dominio no autorizado en Firebase (Authentication → Dominios autorizados).','auth/network-request-failed':'Fallo de red.'};
+    return m[code]||('Error: '+code);
+  }
+
+  // ── Estado ──
+  let me = null;            // { uid, displayName, photoColor, email }
+  let unsubGroups = null;
+
+  // ── Login form ──
+  let mode='in';
+  function setMode(m){ mode=m; $('tab-in').classList.toggle('on',m==='in'); $('tab-up').classList.toggle('on',m==='up'); $('f-name').classList.toggle('hide',m!=='up'); $('btn-email').textContent=m==='up'?'Crear cuenta':'Entrar'; $('msg').textContent=''; }
+  $('tab-in').onclick=()=>setMode('in'); $('tab-up').onclick=()=>setMode('up');
+  $('btn-google').onclick=async()=>{ $('msg').textContent=''; try{ await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ $('msg').className='msg err'; $('msg').textContent=errMsg(e.code);} };
+  $('btn-email').onclick=async()=>{
+    const email=$('in-email').value.trim(), pass=$('in-pass').value, name=$('in-name').value.trim();
+    if(!email||!pass){ $('msg').className='msg err'; $('msg').textContent='Rellena correo y contraseña.'; return; }
+    $('btn-email').disabled=true; $('msg').className='msg'; $('msg').textContent='Un momento…';
+    try{
+      if(mode==='up'){ const c=await createUserWithEmailAndPassword(auth,email,pass); if(name) await updateProfile(c.user,{displayName:name}); }
+      else await signInWithEmailAndPassword(auth,email,pass);
+    }catch(e){ $('msg').className='msg err'; $('msg').textContent=errMsg(e.code); }
+    finally{ $('btn-email').disabled=false; }
+  };
+
+  async function ensureUserDoc(user,fallbackName){
+    const ref=doc(db,'users',user.uid); const snap=await getDoc(ref);
+    if(!snap.exists()) await setDoc(ref,{ uid:user.uid, displayName:user.displayName||fallbackName||(user.email||'').split('@')[0]||'Usuario', email:user.email||null, photoColor:colorFor(user.uid), createdAt:serverTimestamp() });
+    return (await getDoc(ref)).data();
+  }
+
+  // ── Sesión ──
+  onAuthStateChanged(auth, async(user)=>{
+    if(!user){
+      if(unsubGroups){ unsubGroups(); unsubGroups=null; }
+      me=null;
+      $('view-app').classList.add('hide'); $('view-login').classList.remove('hide');
+      $('in-pass').value=''; $('msg').textContent='';
+      return;
+    }
+    const data=await ensureUserDoc(user,$('in-name').value.trim());
+    me={ uid:user.uid, displayName:data.displayName, photoColor:data.photoColor||colorFor(user.uid), email:data.email };
+    // Cabecera
+    $('me-av').style.background=me.photoColor; $('me-av').textContent=ini(me.displayName);
+    $('me-name').textContent=me.displayName; $('me-email').textContent=me.email||'';
+    $('view-login').classList.add('hide'); $('view-app').classList.remove('hide');
+    watchGroups();
+  });
+  $('btn-out').onclick=()=>signOut(auth);
+
+  // ── Mis grupos (en vivo) ──
+  let myGroups={};   // id -> data
+  function watchGroups(){
+    if(unsubGroups) unsubGroups();
+    const q=query(collection(db,'groups'), where('memberUids','array-contains',me.uid));
+    unsubGroups=onSnapshot(q,(snap)=>{
+      myGroups={}; snap.forEach(d=>myGroups[d.id]={id:d.id,...d.data()});
+      renderGroups();
+    },(err)=>{ console.error(err); });
+  }
+  function renderGroups(){
+    const list=$('groups-list'); const arr=Object.values(myGroups).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    $('groups-empty').classList.toggle('hide',arr.length>0);
+    list.innerHTML=arr.map(g=>{
+      const members=g.members||{}; const avs=Object.keys(members).slice(0,3).map(uid=>{
+        const m=members[uid]; return `<i style="background:${m.color||colorFor(uid)}">${esc(ini(m.name))}</i>`;
+      }).join('');
+      const n=(g.memberUids||[]).length;
+      return `<div class="gcard" data-g="${g.id}">
+        <div class="gemoji">${esc(g.emoji||'💸')}</div>
+        <div class="gmeta"><b>${esc(g.name)}</b><span>${n} miembro${n===1?'':'s'}</span></div>
+        <div class="gave">${avs}</div></div>`;
+    }).join('');
+    list.querySelectorAll('.gcard').forEach(c=>c.onclick=()=>openGroup(c.dataset.g));
+  }
+
+  // ── Modales util ──
+  function openModal(id){ $(id).classList.add('on'); }
+  function closeModal(id){ $(id).classList.remove('on'); }
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); }));
+
+  // ── Crear grupo ──
+  const EMOJIS=['🏖️','⛷️','🏔️','🍺','🏕️','🚗','🍕','🎉','🏠','✈️'];
+  let ngEmoji=EMOJIS[0];
+  function renderEmojis(){ $('ng-emojis').innerHTML=EMOJIS.map(e=>`<div class="emoji-opt${e===ngEmoji?' sel':''}" data-e="${e}">${e}</div>`).join('');
+    $('ng-emojis').querySelectorAll('.emoji-opt').forEach(o=>o.onclick=()=>{ ngEmoji=o.dataset.e; renderEmojis(); }); }
+  $('act-create').onclick=()=>{ $('ng-name').value=''; ngEmoji=EMOJIS[0]; renderEmojis(); $('ng-msg').textContent=''; openModal('m-create'); };
+  $('ng-save').onclick=async()=>{
+    const name=$('ng-name').value.trim();
+    if(!name){ $('ng-msg').className='msg err'; $('ng-msg').textContent='Ponle un nombre.'; return; }
+    $('ng-save').disabled=true; $('ng-msg').className='msg'; $('ng-msg').textContent='Creando…';
+    try{
+      await addDoc(collection(db,'groups'),{
+        name, emoji:ngEmoji, ownerUid:me.uid,
+        memberUids:[me.uid],
+        members:{ [me.uid]:{ name:me.displayName, color:me.photoColor } },
+        createdAt:serverTimestamp()
+      });
+      closeModal('m-create');
+    }catch(e){ $('ng-msg').className='msg err'; $('ng-msg').textContent='No se pudo crear: '+(e.code||e.message); }
+    finally{ $('ng-save').disabled=false; }
+  };
+
+  // ── Unirse con código ──
+  $('act-join').onclick=()=>{ $('jn-code').value=''; $('jn-msg').textContent=''; openModal('m-join'); };
+  $('jn-go').onclick=async()=>{
+    const code=$('jn-code').value.trim().toUpperCase();
+    if(code.length<6){ $('jn-msg').className='msg err'; $('jn-msg').textContent='El código tiene 6 caracteres.'; return; }
+    $('jn-go').disabled=true; $('jn-msg').className='msg'; $('jn-msg').textContent='Buscando…';
+    try{
+      const inv=await getDoc(doc(db,'invites',code));
+      if(!inv.exists()){ $('jn-msg').className='msg err'; $('jn-msg').textContent='Código no válido.'; $('jn-go').disabled=false; return; }
+      const { groupId }=inv.data();
+      if(myGroups[groupId]){ $('jn-msg').className='msg ok'; $('jn-msg').textContent='Ya estás en ese grupo.'; $('jn-go').disabled=false; return; }
+      await updateDoc(doc(db,'groups',groupId),{
+        joinCode:code,
+        memberUids:arrayUnion(me.uid),
+        ['members.'+me.uid]:{ name:me.displayName, color:me.photoColor }
+      });
+      $('jn-msg').className='msg ok'; $('jn-msg').textContent='¡Dentro! 🎉';
+      setTimeout(()=>closeModal('m-join'),700);
+    }catch(e){ $('jn-msg').className='msg err'; $('jn-msg').textContent='No se pudo unir: '+(e.code||e.message); }
+    finally{ $('jn-go').disabled=false; }
+  };
+
+  // ── Detalle de grupo + invitar ──
+  let curGroup=null;
+  function openGroup(id){
+    const g=myGroups[id]; if(!g) return; curGroup=g;
+    $('gd-title').textContent=(g.emoji?g.emoji+' ':'')+g.name;
+    const members=g.members||{};
+    $('gd-members').innerHTML=Object.keys(members).map(uid=>{
+      const m=members[uid]; const owner=uid===g.ownerUid;
+      return `<div class="mrow"><div class="av" style="background:${m.color||colorFor(uid)}">${esc(ini(m.name))}</div><b>${esc(m.name)}</b>${owner?'<span class="tag">Creador</span>':''}</div>`;
+    }).join('');
+    $('gd-invite-box').classList.add('hide');
+    openModal('m-group');
+  }
+  $('gd-invite').onclick=async()=>{
+    if(!curGroup) return;
+    $('gd-invite').disabled=true;
+    try{
+      const code=genCode();
+      await setDoc(doc(db,'invites',code),{ code, groupId:curGroup.id, groupName:curGroup.name, createdBy:me.uid, createdAt:serverTimestamp() });
+      $('gd-code').textContent=code;
+      $('gd-invite-box').classList.remove('hide');
+    }catch(e){ alert('No se pudo generar: '+(e.code||e.message)); }
+    finally{ $('gd-invite').disabled=false; }
+  };
+  $('gd-copy').onclick=async()=>{
+    const code=$('gd-code').textContent;
+    const txt=`Únete a "${curGroup.name}" en SplitGuasa con el código: ${code}`;
+    try{ await navigator.clipboard.writeText(txt); $('gd-copy').textContent='¡Copiado! ✓'; setTimeout(()=>$('gd-copy').textContent='Copiar invitación',1500); }
+    catch{ $('gd-copy').textContent=txt; }
+  };
+</script>
+</body>
+</html>
