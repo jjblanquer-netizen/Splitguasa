@@ -105,6 +105,9 @@
   .paybtn{margin-left:10px;background:var(--acc);color:#06231f;border:none;border-radius:8px;font-family:var(--ff-head);font-weight:700;font-size:12px;padding:6px 12px;cursor:pointer;flex:none}
   .paybtn.undo{background:none;border:1px solid var(--border);color:var(--muted)}
   .paid-amt{margin-left:auto;font-family:var(--ff-head);font-weight:800;color:var(--acc)}
+  .uavs{display:flex;flex:none}
+  .uav{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a0b0f;border:2px solid var(--s1)}
+  .uav:not(:first-child){margin-left:-9px}
   .pos{color:var(--acc)} .neg{color:var(--acc3)} .zero{color:var(--muted2)}
   .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
 
@@ -178,6 +181,7 @@
   <div class="g-top">
     <button class="g-back" id="g-back" type="button">‹</button>
     <div class="g-title"><b id="g-name">Grupo</b><span id="g-sub">—</span></div>
+    <button class="icon-btn" id="g-links" title="Vínculos">🔗</button>
     <button class="icon-btn" id="g-invite">Invitar</button>
   </div>
   <div class="tabs"><button id="t-gastos" class="on" type="button">Gastos</button><button id="t-saldos" type="button">Saldos</button></div>
@@ -230,6 +234,24 @@
   <button class="btn-ghost" data-close="m-invite" type="button">Cerrar</button>
 </div></div>
 
+<!-- Modal vínculos -->
+<div class="modal" id="m-links"><div class="sheet"><div class="handle"></div><h3>🔗 Vínculos</h3>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Personas que comparten cartera en este grupo. Entre ellas no hay deudas: liquidan como una sola.</p>
+  <div id="lk-list" style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px"></div>
+  <button class="btn-primary" id="lk-new" type="button">＋ Crear vínculo</button>
+  <button class="btn-ghost" data-close="m-links" type="button">Cerrar</button>
+</div></div>
+
+<!-- Modal crear/editar vínculo -->
+<div class="modal" id="m-linkedit"><div class="sheet"><div class="handle"></div><h3 id="le-title">Nuevo vínculo</h3>
+  <div class="field"><label>Quiénes comparten cartera</label><div class="chips" id="le-members"></div><div class="shint" id="le-hint"></div></div>
+  <div class="field"><label>Nombre del vínculo</label><input id="le-name" type="text" placeholder="Los Blanquer" autocapitalize="words" maxlength="30"></div>
+  <button class="btn-primary" id="le-save" type="button">Guardar vínculo</button>
+  <div class="msg" id="le-msg"></div>
+  <button class="btn-ghost btn-del hide" id="le-del" type="button">Deshacer vínculo</button>
+  <button class="btn-ghost" data-close="m-linkedit" type="button">Cancelar</button>
+</div></div>
+
 <!-- Modal añadir gasto -->
 <div class="modal" id="m-exp"><div class="sheet"><div class="handle"></div><h3 id="xp-title">Nuevo gasto</h3>
   <div class="field"><label>Importe (€)</label><input id="xp-amt" type="text" inputmode="decimal" placeholder="0,00"></div>
@@ -277,21 +299,27 @@
 
   // ══ MOTOR DE CÁLCULO (portado y probado) ══
   function gastoValido(e){ return e && typeof e.amount==='number' && isFinite(e.amount) && !!e.paidByUid; }
-  function computeBalsRaw(members, expenses){
-    const paid={}, owes={};
-    members.forEach(u=>{paid[u]=0;owes[u]=0;});
-    expenses.forEach(e=>{
-      if(!gastoValido(e)) return;
-      const sa=Array.isArray(e.splitAmongUids)?e.splitAmongUids:[];
-      const vivos=sa.filter(u=>members.includes(u));
-      const among=vivos.length?vivos:members;
-      if(!(e.paidByUid in paid)){paid[e.paidByUid]=0;owes[e.paidByUid]=0;}
-      paid[e.paidByUid]+=e.amount;
-      const share=e.amount/(among.length||1);
-      among.forEach(u=>{ if(!(u in owes)){paid[u]=paid[u]||0;owes[u]=0;} owes[u]+=share; });
+  // Vínculos: unidades de liquidación identificadas por clave estable (lnk:id / per:uid)
+  function activeLinks(links, members){ return (links||[]).filter(l=>l&&Array.isArray(l.memberUids)&&l.memberUids.filter(u=>members.includes(u)).length>=2); }
+  function unitsInGroup(members, links, expenses){
+    const seen={},people=[]; const add=u=>{if(u&&!seen[u]){seen[u]=1;people.push(u);}};
+    (members||[]).forEach(add); (expenses||[]).forEach(e=>{if(gastoValido(e))add(e.paidByUid);});
+    const al=activeLinks(links,members); const assigned={},out=[],done={};
+    people.forEach(u=>{
+      if(assigned[u])return;
+      const l=al.find(x=>x.memberUids.includes(u));
+      if(l&&!done[l.id]){ const inside=[...new Set(l.memberUids.filter(m=>seen[m]&&!assigned[m]))]; if(inside.length>=2){done[l.id]=1;inside.forEach(m=>assigned[m]=1);out.push({key:'lnk:'+l.id,id:l.id,name:l.name,memberUids:inside,isLink:true});return;} }
+      assigned[u]=1; out.push({key:'per:'+u,memberUids:[u],isLink:false});
     });
-    const all=new Set([...members,...Object.keys(paid)]);
-    return [...all].map(u=>({uid:u,paid:paid[u]||0,owes:owes[u]||0,net:(paid[u]||0)-(owes[u]||0)}));
+    return out;
+  }
+  function unitBalsRaw(members, links, expenses){
+    const units=unitsInGroup(members,links,expenses); const uof={}; units.forEach(u=>u.memberUids.forEach(m=>uof[m]=u.key));
+    const paid={},owes={}; units.forEach(u=>{paid[u.key]=0;owes[u.key]=0;});
+    (expenses||[]).forEach(e=>{ if(!gastoValido(e))return; const pk=uof[e.paidByUid]; if(pk==null)return; paid[pk]+=e.amount;
+      const sa=Array.isArray(e.splitAmongUids)?e.splitAmongUids:[]; const vivos=sa.filter(u=>members.includes(u)); const among=vivos.length?vivos:members; const per=e.amount/(among.length||1);
+      among.forEach(m=>{const k=uof[m]; if(k!=null)owes[k]+=per;}); });
+    return units.map(u=>({...u,paid:paid[u.key]||0,owes:owes[u.key]||0,net:(paid[u.key]||0)-(owes[u.key]||0)}));
   }
   function redondearCentimos(bals){
     if(!bals.length) return bals;
@@ -302,32 +330,18 @@
     bals.forEach((b,i)=>b.net=base[i]/100);
     return bals;
   }
-  function computeBals(members, expenses, settlements){
-    const bals=computeBalsRaw(members,expenses);
-    const present=new Set(bals.map(b=>b.uid));
-    const adj={};
-    (settlements||[]).forEach(s=>{
-      if(s && typeof s.amount==='number' && present.has(s.fromUid) && present.has(s.toUid)){
-        adj[s.fromUid]=(adj[s.fromUid]||0)+s.amount;   // pagó: su deuda baja
-        adj[s.toUid]=(adj[s.toUid]||0)-s.amount;       // cobró: le deben menos
-      }
-    });
-    bals.forEach(b=>{ if(adj[b.uid]) b.net+=adj[b.uid]; });
-    return redondearCentimos(bals);
+  function settleKeys(s){ return {from:s.fromKey||(s.fromUid?'per:'+s.fromUid:null),to:s.toKey||(s.toUid?'per:'+s.toUid:null)}; }
+  function computeUnitBals(members, links, expenses, settlements){
+    const bals=unitBalsRaw(members,links,expenses); const present=new Set(bals.map(b=>b.key)); const adj={};
+    (settlements||[]).forEach(s=>{const k=settleKeys(s); if(s&&typeof s.amount==='number'&&k.from&&k.to&&present.has(k.from)&&present.has(k.to)){adj[k.from]=(adj[k.from]||0)+s.amount;adj[k.to]=(adj[k.to]||0)-s.amount;}});
+    bals.forEach(b=>{if(adj[b.key])b.net+=adj[b.key];}); return redondearCentimos(bals);
   }
   function computeDebts(bals){
-    const cred=bals.filter(b=>b.net>0.005).map(b=>({uid:b.uid,amt:b.net})).sort((a,b)=>b.amt-a.amt);
-    const deb =bals.filter(b=>b.net<-0.005).map(b=>({uid:b.uid,amt:-b.net})).sort((a,b)=>b.amt-a.amt);
-    const out=[]; let i=0,j=0;
-    while(i<deb.length&&j<cred.length){
-      const pay=Math.min(deb[i].amt,cred[j].amt);
-      out.push({from:deb[i].uid,to:cred[j].uid,amount:Math.round(pay*100)/100});
-      deb[i].amt-=pay; cred[j].amt-=pay;
-      if(deb[i].amt<0.005)i++; if(cred[j].amt<0.005)j++;
-    }
-    return out;
+    const cred=bals.filter(b=>b.net>0.005).map(b=>({key:b.key,amt:b.net})).sort((a,b)=>b.amt-a.amt);
+    const deb=bals.filter(b=>b.net<-0.005).map(b=>({key:b.key,amt:-b.net})).sort((a,b)=>b.amt-a.amt);
+    const out=[];let i=0,j=0; while(i<deb.length&&j<cred.length){const pay=Math.min(deb[i].amt,cred[j].amt);out.push({fromKey:deb[i].key,toKey:cred[j].key,amount:Math.round(pay*100)/100});deb[i].amt-=pay;cred[j].amt-=pay;if(deb[i].amt<0.005)i++;if(cred[j].amt<0.005)j++;} return out;
   }
-  window.__engine={gastoValido,computeBalsRaw,redondearCentimos,computeBals,computeDebts}; // para pruebas
+  window.__engine={gastoValido,unitsInGroup,unitBalsRaw,computeUnitBals,computeDebts};
 
   // ══ Estado ══
   let me=null, unsubGroups=null, unsubExp=null, unsubSettle=null;
@@ -423,33 +437,42 @@
   }
 
   // ── Saldos ──
+  function resolveKey(key){
+    const g=curGroup, members=g.members||{};
+    if(key && key.indexOf('lnk:')===0){ const id=key.slice(4); const l=(g.links||[]).find(x=>x.id===id); if(l) return {name:l.name,memberUids:(l.memberUids||[]).filter(u=>members[u]),isLink:true}; return {name:'Vínculo',memberUids:[],isLink:true}; }
+    const uid=(key||'').slice(4); return {name:members[uid]?.name||'¿?',memberUids:[uid],isLink:false};
+  }
+  function avsHtml(memberUids,sz){
+    const members=curGroup.members||{};
+    const one=u=>`<div class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.34)}px;background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</div>`;
+    if(!memberUids||memberUids.length<=1) return one(memberUids?memberUids[0]:undefined);
+    return '<div class="uavs">'+memberUids.slice(0,3).map(u=>`<div class="uav" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.32)}px;background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</div>`).join('')+'</div>';
+  }
   function renderBalances(){
     if(!curGroup) return;
-    const g=curGroup, members=g.members||{}, uids=g.memberUids||[];
-    const nm=u=>esc(members[u]?.name||'¿?');
-    const av=(u,sz)=>`<div class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.34)}px;background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</div>`;
-    const bals=computeBals(uids.slice(), curExps, curSettles);
-    const byUid={}; bals.forEach(b=>byUid[b.uid]=b);
-    const mine=byUid[me.uid]?.net||0;
+    const g=curGroup, uids=g.memberUids||[], links=g.links||[];
+    const bals=computeUnitBals(uids.slice(), links, curExps, curSettles);
+    const myUnit=bals.find(b=>(b.memberUids||[]).includes(me.uid))||{net:0,isLink:false,memberUids:[me.uid]};
+    const mine=myUnit.net, shared=myUnit.isLink;
     const col=Math.abs(mine)<0.005?'zero':(mine>0?'pos':'neg');
-    $('bh-lbl').textContent=Math.abs(mine)<0.005?'Estás al día':(mine>0?'Te deben':'Debes');
+    $('bh-lbl').textContent=Math.abs(mine)<0.005?(shared?'Estáis al día':'Estás al día'):(mine>0?(shared?'Os deben':'Te deben'):(shared?'Debéis':'Debes'));
     $('bh-num').className='num '+col; $('bh-num').textContent=Math.abs(mine)<0.005?'🎉':fmt(Math.abs(mine));
-    // saldo por persona
-    const rows=uids.map(u=>byUid[u]||{uid:u,net:0}).sort((a,b)=>b.net-a.net);
-    $('bal-list').innerHTML=rows.map(b=>{const c=Math.abs(b.net)<0.005?'zero':(b.net>0?'pos':'neg');const txt=Math.abs(b.net)<0.005?'al día':(b.net>0?'le deben '+fmt(b.net):'debe '+fmt(Math.abs(b.net)));return `<div class="brow">${av(b.uid,34)}<div class="nm">${nm(b.uid)}${b.uid===me.uid?' <span style="color:var(--muted2);font-size:11px">(tú)</span>':''}</div><div class="vl ${c}">${txt}</div></div>`;}).join('');
-    // deudas pendientes con botón Pagar
-    const debts=computeDebts(bals.filter(b=>uids.includes(b.uid)));
-    $('debt-list').innerHTML=debts.length?debts.map(t=>`<div class="debt">${av(t.from,28)}<span>${nm(t.from)}</span><span class="ar">→</span><span>${nm(t.to)}</span><span class="amt">${fmt(t.amount)}</span><button class="paybtn" data-from="${t.from}" data-to="${t.to}" data-amt="${t.amount}">Pagar</button></div>`).join(''):'<div class="empty" style="padding:20px">🎉 Todo saldado</div>';
-    $('debt-list').querySelectorAll('.paybtn').forEach(b=>b.onclick=()=>addSettlement(b.dataset.from,b.dataset.to,parseFloat(b.dataset.amt)));
+    // saldo por unidad
+    const rows=bals.slice().sort((a,b)=>b.net-a.net);
+    $('bal-list').innerHTML=rows.map(u=>{const c=Math.abs(u.net)<0.005?'zero':(u.net>0?'pos':'neg');const txt=Math.abs(u.net)<0.005?'al día':(u.net>0?(u.isLink?'les deben ':'le deben ')+fmt(u.net):(u.isLink?'deben ':'debe ')+fmt(Math.abs(u.net)));const name=u.isLink?u.name:(curGroup.members?.[u.memberUids[0]]?.name||'¿?');const mt=(u.memberUids||[]).includes(me.uid)?' <span style="color:var(--muted2);font-size:11px">(tú)</span>':'';return `<div class="brow">${avsHtml(u.memberUids,34)}<div class="nm">${esc(name)}${mt}</div><div class="vl ${c}">${txt}</div></div>`;}).join('');
+    // deudas pendientes (entre unidades) con botón Pagar
+    const debts=computeDebts(bals);
+    $('debt-list').innerHTML=debts.length?debts.map(t=>{const F=resolveKey(t.fromKey),T=resolveKey(t.toKey);return `<div class="debt">${avsHtml(F.memberUids,28)}<span>${esc(F.name)}</span><span class="ar">→</span><span>${esc(T.name)}</span><span class="amt">${fmt(t.amount)}</span><button class="paybtn" data-fk="${t.fromKey}" data-tk="${t.toKey}" data-amt="${t.amount}">Pagar</button></div>`;}).join(''):'<div class="empty" style="padding:20px">🎉 Todo saldado</div>';
+    $('debt-list').querySelectorAll('.paybtn').forEach(b=>b.onclick=()=>addSettlement(b.dataset.fk,b.dataset.tk,parseFloat(b.dataset.amt)));
     // pagos realizados (reversibles)
     const pays=curSettles.slice().sort((a,b)=>{const ta=a.addedAt?.toMillis?.()||0,tb=b.addedAt?.toMillis?.()||0;return tb-ta;});
     $('pay-lbl').classList.toggle('hide',pays.length===0);
-    $('pay-list').innerHTML=pays.map(s=>`<div class="debt">${av(s.fromUid,28)}<span>${nm(s.fromUid)}</span><span class="ar">→</span><span>${nm(s.toUid)}</span><span class="paid-amt">${fmt(s.amount)}</span><button class="paybtn undo" data-s="${s.id}">Deshacer</button></div>`).join('');
+    $('pay-list').innerHTML=pays.map(s=>{const fk=s.fromKey||'per:'+s.fromUid,tk=s.toKey||'per:'+s.toUid;const F=resolveKey(fk),T=resolveKey(tk);return `<div class="debt">${avsHtml(F.memberUids,28)}<span>${esc(F.name)}</span><span class="ar">→</span><span>${esc(T.name)}</span><span class="paid-amt">${fmt(s.amount)}</span><button class="paybtn undo" data-s="${s.id}">Deshacer</button></div>`;}).join('');
     $('pay-list').querySelectorAll('.undo').forEach(b=>b.onclick=()=>undoSettlement(b.dataset.s));
   }
-  async function addSettlement(fromUid,toUid,amount){
+  async function addSettlement(fromKey,toKey,amount){
     if(!curGroup) return;
-    try{ await addDoc(collection(db,'groups',curGroup.id,'settlements'),{ fromUid, toUid, amount:Math.round(amount*100)/100, date:new Date().toISOString().slice(0,10), addedAt:serverTimestamp(), createdByUid:me.uid }); }
+    try{ await addDoc(collection(db,'groups',curGroup.id,'settlements'),{ fromKey, toKey, amount:Math.round(amount*100)/100, date:new Date().toISOString().slice(0,10), addedAt:serverTimestamp(), createdByUid:me.uid }); }
     catch(e){ alert('No se pudo registrar el pago: '+(e.code||e.message)); }
   }
   async function undoSettlement(id){
@@ -457,6 +480,55 @@
     try{ await deleteDoc(doc(db,'groups',curGroup.id,'settlements',id)); }
     catch(e){ alert('No se pudo deshacer: '+(e.code||e.message)); }
   }
+
+  // ── Vínculos (gestión) ──
+  let leEditId=null, leSel=[];
+  $('g-links').onclick=()=>{ renderLinksList(); openModal('m-links'); };
+  function renderLinksList(){
+    const g=curGroup, members=g.members||{}, links=g.links||[];
+    if(!links.length){ $('lk-list').innerHTML='<div class="empty" style="padding:18px">Sin vínculos. Cada uno liquida por su cuenta.</div>'; return; }
+    $('lk-list').innerHTML=links.map(l=>{const inside=(l.memberUids||[]).filter(u=>(g.memberUids||[]).includes(u));const active=inside.length>=2;const avs=(l.memberUids||[]).slice(0,3).map(u=>`<i style="background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</i>`).join('');return `<div class="gcard" data-l="${l.id}" style="${active?'':'opacity:.5'}"><div class="gave">${avs}</div><div class="gmeta"><b>${esc(l.name)}</b><span>${(l.memberUids||[]).map(u=>esc(members[u]?.name||'¿?')).join(' · ')}${active?'':' · inactivo'}</span></div></div>`;}).join('');
+    $('lk-list').querySelectorAll('.gcard').forEach(c=>c.onclick=()=>openLinkEdit(c.dataset.l));
+  }
+  $('lk-new').onclick=()=>openLinkEdit(null);
+  function openLinkEdit(id){
+    const g=curGroup; leEditId=id;
+    const l=id?(g.links||[]).find(x=>x.id===id):null;
+    leSel=l?(l.memberUids||[]).slice():[];
+    $('le-title').textContent=l?'Editar vínculo':'Nuevo vínculo';
+    $('le-name').value=l?(l.name||''):'';
+    $('le-del').classList.toggle('hide',!l);
+    $('le-msg').textContent='';
+    renderLeMembers(); openModal('m-linkedit');
+  }
+  function renderLeMembers(){
+    const g=curGroup, members=g.members||{}, links=g.links||[];
+    const taken={}; links.forEach(l=>{ if(l.id!==leEditId) (l.memberUids||[]).forEach(u=>taken[u]=l.name); });
+    $('le-members').innerHTML=(g.memberUids||[]).map(u=>{
+      if(taken[u]) return `<div class="chip" style="opacity:.45">${`<span class="d" style="background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</span>`}${esc(members[u]?.name||'¿?')} <span style="font-size:10px;color:var(--muted)">· ${esc(taken[u])}</span></div>`;
+      const on=leSel.includes(u);
+      return `<div class="chip${on?' on':''}" data-u="${u}"><span class="d" style="background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</span>${esc(members[u]?.name||'¿?')}</div>`;
+    }).join('');
+    $('le-members').querySelectorAll('.chip[data-u]').forEach(c=>c.onclick=()=>{const u=c.dataset.u;const i=leSel.indexOf(u);if(i>=0)leSel.splice(i,1);else leSel.push(u);renderLeMembers();});
+    $('le-hint').textContent=leSel.length<2?'Elige 2 personas o más.':leSel.length+' personas · liquidarán como una.';
+  }
+  $('le-save').onclick=async()=>{
+    const g=curGroup; if(leSel.length<2){$('le-msg').className='msg err';$('le-msg').textContent='Un vínculo necesita 2 personas o más.';return;}
+    let name=$('le-name').value.trim(); if(!name) name=leSel.slice(0,2).map(u=>g.members?.[u]?.name||'').join(' & ');
+    const links=(g.links||[]).slice();
+    if(leEditId){const idx=links.findIndex(l=>l.id===leEditId);if(idx>=0)links[idx]={...links[idx],name,memberUids:leSel.slice()};}
+    else links.push({id:'lk'+Math.random().toString(36).slice(2,9),name,memberUids:leSel.slice()});
+    $('le-save').disabled=true;$('le-msg').className='msg';$('le-msg').textContent='Guardando…';
+    try{ await updateDoc(doc(db,'groups',g.id),{links}); closeModal('m-linkedit'); renderLinksList(); }
+    catch(e){$('le-msg').className='msg err';$('le-msg').textContent='No se pudo: '+(e.code||e.message);}
+    finally{$('le-save').disabled=false;}
+  };
+  $('le-del').onclick=async()=>{
+    const g=curGroup; if(!leEditId)return; if(!confirm('¿Deshacer este vínculo? Sus miembros volverán a liquidar por separado.'))return;
+    const links=(g.links||[]).filter(l=>l.id!==leEditId);
+    try{ await updateDoc(doc(db,'groups',g.id),{links}); closeModal('m-linkedit'); renderLinksList(); }
+    catch(e){ alert('No se pudo: '+(e.code||e.message)); }
+  };
 
   // ── Invitar ──
   $('g-invite').onclick=async()=>{ if(!curGroup)return; $('iv-code').textContent='…'; openModal('m-invite'); try{const code=genCode();await setDoc(doc(db,'invites',code),{code,groupId:curGroup.id,groupName:curGroup.name,createdBy:me.uid,createdAt:serverTimestamp()});$('iv-code').textContent=code;}catch(e){$('iv-code').textContent='error';alert('No se pudo generar: '+(e.code||e.message));} };
