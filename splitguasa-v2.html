@@ -102,6 +102,9 @@
   .debt{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:13.5px}
   .debt .ar{color:var(--muted)}
   .debt .amt{margin-left:auto;font-family:var(--ff-head);font-weight:800;color:var(--acc3)}
+  .paybtn{margin-left:10px;background:var(--acc);color:#06231f;border:none;border-radius:8px;font-family:var(--ff-head);font-weight:700;font-size:12px;padding:6px 12px;cursor:pointer;flex:none}
+  .paybtn.undo{background:none;border:1px solid var(--border);color:var(--muted)}
+  .paid-amt{margin-left:auto;font-family:var(--ff-head);font-weight:800;color:var(--acc)}
   .pos{color:var(--acc)} .neg{color:var(--acc3)} .zero{color:var(--muted2)}
   .fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;width:calc(100% - 32px);background:var(--acc);color:#06231f;border:none;border-radius:14px;font-family:var(--ff-head);font-weight:800;font-size:15px;padding:15px;cursor:pointer;box-shadow:0 8px 30px rgba(94,234,212,.3);z-index:20}
 
@@ -195,6 +198,8 @@
     <div id="bal-list"></div>
     <div class="sec-lbl" style="margin-top:18px">Quién paga a quién</div>
     <div id="debt-list"></div>
+    <div class="sec-lbl hide" id="pay-lbl" style="margin-top:18px">Pagos realizados</div>
+    <div id="pay-list"></div>
   </div>
 
   <button class="fab" id="fab-add" type="button">＋ Añadir gasto</button>
@@ -297,7 +302,19 @@
     bals.forEach((b,i)=>b.net=base[i]/100);
     return bals;
   }
-  function computeBals(members, expenses){ return redondearCentimos(computeBalsRaw(members,expenses)); }
+  function computeBals(members, expenses, settlements){
+    const bals=computeBalsRaw(members,expenses);
+    const present=new Set(bals.map(b=>b.uid));
+    const adj={};
+    (settlements||[]).forEach(s=>{
+      if(s && typeof s.amount==='number' && present.has(s.fromUid) && present.has(s.toUid)){
+        adj[s.fromUid]=(adj[s.fromUid]||0)+s.amount;   // pagó: su deuda baja
+        adj[s.toUid]=(adj[s.toUid]||0)-s.amount;       // cobró: le deben menos
+      }
+    });
+    bals.forEach(b=>{ if(adj[b.uid]) b.net+=adj[b.uid]; });
+    return redondearCentimos(bals);
+  }
   function computeDebts(bals){
     const cred=bals.filter(b=>b.net>0.005).map(b=>({uid:b.uid,amt:b.net})).sort((a,b)=>b.amt-a.amt);
     const deb =bals.filter(b=>b.net<-0.005).map(b=>({uid:b.uid,amt:-b.net})).sort((a,b)=>b.amt-a.amt);
@@ -313,8 +330,8 @@
   window.__engine={gastoValido,computeBalsRaw,redondearCentimos,computeBals,computeDebts}; // para pruebas
 
   // ══ Estado ══
-  let me=null, unsubGroups=null, unsubExp=null;
-  let myGroups={}, curGroup=null, curExps=[];
+  let me=null, unsubGroups=null, unsubExp=null, unsubSettle=null;
+  let myGroups={}, curGroup=null, curExps=[], curSettles=[];
 
   // ── Login ──
   let mode='in';
@@ -325,7 +342,7 @@
   async function ensureUserDoc(user,fb){const ref=doc(db,'users',user.uid);const s=await getDoc(ref);if(!s.exists())await setDoc(ref,{uid:user.uid,displayName:user.displayName||fb||(user.email||'').split('@')[0]||'Usuario',email:user.email||null,photoColor:colorFor(user.uid),createdAt:serverTimestamp()});return (await getDoc(ref)).data();}
 
   onAuthStateChanged(auth,async(user)=>{
-    if(!user){ if(unsubGroups){unsubGroups();unsubGroups=null;} if(unsubExp){unsubExp();unsubExp=null;} me=null; showView('view-login'); $('in-pass').value=''; $('msg').textContent=''; return; }
+    if(!user){ if(unsubGroups){unsubGroups();unsubGroups=null;} if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} me=null; showView('view-login'); $('in-pass').value=''; $('msg').textContent=''; return; }
     const data=await ensureUserDoc(user,$('in-name').value.trim());
     me={uid:user.uid,displayName:data.displayName,photoColor:data.photoColor||colorFor(user.uid),email:data.email};
     $('me-av').style.background=me.photoColor; $('me-av').textContent=ini(me.displayName);
@@ -376,8 +393,14 @@
       curExps.sort((a,b)=>{const fd=String(b.date||'').localeCompare(String(a.date||''));if(fd)return fd;const ta=a.addedAt?.toMillis?.()||0,tb=b.addedAt?.toMillis?.()||0;return tb-ta;});
       renderExps(); renderBalances();
     },(e)=>console.error(e));
+    if(unsubSettle) unsubSettle();
+    curSettles=[];
+    unsubSettle=onSnapshot(collection(db,'groups',id,'settlements'),(snap)=>{
+      curSettles=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderBalances();
+    },(e)=>console.error(e));
   }
-  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} curGroup=null; showView('view-app'); };
+  $('g-back').onclick=()=>{ if(unsubExp){unsubExp();unsubExp=null;} if(unsubSettle){unsubSettle();unsubSettle=null;} curGroup=null; showView('view-app'); };
   function renderGroupHeader(){ const g=curGroup; const n=(g.memberUids||[]).length; $('g-name').textContent=(g.emoji?g.emoji+' ':'')+g.name; $('g-sub').textContent=n+' miembro'+(n===1?'':'s'); }
 
   function showTab(t){ $('t-gastos').classList.toggle('on',t==='gastos');$('t-saldos').classList.toggle('on',t==='saldos');$('pane-gastos').classList.toggle('hide',t!=='gastos');$('pane-saldos').classList.toggle('hide',t!=='saldos');$('fab-add').classList.toggle('hide',t!=='gastos'); }
@@ -403,18 +426,36 @@
   function renderBalances(){
     if(!curGroup) return;
     const g=curGroup, members=g.members||{}, uids=g.memberUids||[];
-    const bals=computeBals(uids.slice(), curExps);
+    const nm=u=>esc(members[u]?.name||'¿?');
+    const av=(u,sz)=>`<div class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.34)}px;background:${members[u]?.color||colorFor(u)}">${esc(ini(members[u]?.name))}</div>`;
+    const bals=computeBals(uids.slice(), curExps, curSettles);
     const byUid={}; bals.forEach(b=>byUid[b.uid]=b);
     const mine=byUid[me.uid]?.net||0;
     const col=Math.abs(mine)<0.005?'zero':(mine>0?'pos':'neg');
     $('bh-lbl').textContent=Math.abs(mine)<0.005?'Estás al día':(mine>0?'Te deben':'Debes');
     $('bh-num').className='num '+col; $('bh-num').textContent=Math.abs(mine)<0.005?'🎉':fmt(Math.abs(mine));
-    // lista por persona (solo miembros actuales, orden por saldo)
+    // saldo por persona
     const rows=uids.map(u=>byUid[u]||{uid:u,net:0}).sort((a,b)=>b.net-a.net);
-    $('bal-list').innerHTML=rows.map(b=>{const m=members[b.uid]||{};const c=Math.abs(b.net)<0.005?'zero':(b.net>0?'pos':'neg');const txt=Math.abs(b.net)<0.005?'al día':(b.net>0?'le deben '+fmt(b.net):'debe '+fmt(Math.abs(b.net)));return `<div class="brow"><div class="av" style="background:${m.color||colorFor(b.uid)}">${esc(ini(m.name))}</div><div class="nm">${esc(m.name||'¿?')}${b.uid===me.uid?' <span style="color:var(--muted2);font-size:11px">(tú)</span>':''}</div><div class="vl ${c}">${txt}</div></div>`;}).join('');
-    // deudas
+    $('bal-list').innerHTML=rows.map(b=>{const c=Math.abs(b.net)<0.005?'zero':(b.net>0?'pos':'neg');const txt=Math.abs(b.net)<0.005?'al día':(b.net>0?'le deben '+fmt(b.net):'debe '+fmt(Math.abs(b.net)));return `<div class="brow">${av(b.uid,34)}<div class="nm">${nm(b.uid)}${b.uid===me.uid?' <span style="color:var(--muted2);font-size:11px">(tú)</span>':''}</div><div class="vl ${c}">${txt}</div></div>`;}).join('');
+    // deudas pendientes con botón Pagar
     const debts=computeDebts(bals.filter(b=>uids.includes(b.uid)));
-    $('debt-list').innerHTML=debts.length?debts.map(t=>`<div class="debt"><div class="av" style="width:28px;height:28px;font-size:11px;background:${members[t.from]?.color||colorFor(t.from)}">${esc(ini(members[t.from]?.name))}</div><span>${esc(members[t.from]?.name||'¿?')}</span><span class="ar">→</span><span>${esc(members[t.to]?.name||'¿?')}</span><span class="amt">${fmt(t.amount)}</span></div>`).join(''):'<div class="empty" style="padding:20px">🎉 Todo saldado</div>';
+    $('debt-list').innerHTML=debts.length?debts.map(t=>`<div class="debt">${av(t.from,28)}<span>${nm(t.from)}</span><span class="ar">→</span><span>${nm(t.to)}</span><span class="amt">${fmt(t.amount)}</span><button class="paybtn" data-from="${t.from}" data-to="${t.to}" data-amt="${t.amount}">Pagar</button></div>`).join(''):'<div class="empty" style="padding:20px">🎉 Todo saldado</div>';
+    $('debt-list').querySelectorAll('.paybtn').forEach(b=>b.onclick=()=>addSettlement(b.dataset.from,b.dataset.to,parseFloat(b.dataset.amt)));
+    // pagos realizados (reversibles)
+    const pays=curSettles.slice().sort((a,b)=>{const ta=a.addedAt?.toMillis?.()||0,tb=b.addedAt?.toMillis?.()||0;return tb-ta;});
+    $('pay-lbl').classList.toggle('hide',pays.length===0);
+    $('pay-list').innerHTML=pays.map(s=>`<div class="debt">${av(s.fromUid,28)}<span>${nm(s.fromUid)}</span><span class="ar">→</span><span>${nm(s.toUid)}</span><span class="paid-amt">${fmt(s.amount)}</span><button class="paybtn undo" data-s="${s.id}">Deshacer</button></div>`).join('');
+    $('pay-list').querySelectorAll('.undo').forEach(b=>b.onclick=()=>undoSettlement(b.dataset.s));
+  }
+  async function addSettlement(fromUid,toUid,amount){
+    if(!curGroup) return;
+    try{ await addDoc(collection(db,'groups',curGroup.id,'settlements'),{ fromUid, toUid, amount:Math.round(amount*100)/100, date:new Date().toISOString().slice(0,10), addedAt:serverTimestamp(), createdByUid:me.uid }); }
+    catch(e){ alert('No se pudo registrar el pago: '+(e.code||e.message)); }
+  }
+  async function undoSettlement(id){
+    if(!curGroup) return;
+    try{ await deleteDoc(doc(db,'groups',curGroup.id,'settlements',id)); }
+    catch(e){ alert('No se pudo deshacer: '+(e.code||e.message)); }
   }
 
   // ── Invitar ──
