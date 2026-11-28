@@ -1,7 +1,7 @@
 // SplitGuasa Service Worker — app nueva en index.html; la antigua queda en v1.html
 // Regla de oro: NUNCA tocar Firebase (Firestore, Auth, Google). Solo se cachean
 // los archivos propios de la app, las fuentes y el SDK de Firebase (versión fija).
-const CACHE = 'splitguasa-v97';
+const CACHE = 'splitguasa-v98';
 const BASE = '/Splitguasa/';
 const PRECACHE = [
   BASE,
