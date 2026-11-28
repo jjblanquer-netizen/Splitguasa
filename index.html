@@ -1785,6 +1785,25 @@ body.light .bnav{background:rgba(255,255,255,.72)}
 #home-clasica::-webkit-scrollbar{display:none}
 #home-clasica > .sb{flex:none;overflow:visible}
 
+/* Invitación a instalar */
+.ai-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ai-icon{width:56px;height:56px;border-radius:14px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ai-sub{font-size:12.5px;color:var(--muted2);margin-top:3px}
+.ai-ben{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
+.ai-ben li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--txt2)}
+.ai-ben li::before{content:'✓';width:20px;height:20px;border-radius:50%;background:rgba(94,234,212,.14);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.ai-steps{margin:6px 0 0;padding:12px 14px 12px 34px;border-radius:14px;background:var(--s2);border:1px solid var(--border);font-size:13.5px;line-height:1.55;color:var(--txt2);display:flex;flex-direction:column;gap:6px}
+.ai-steps b{color:var(--txt)}
+/* Ordenar grupos */
+.pf-order-btn{font-family:inherit;font-weight:700;font-size:12px;letter-spacing:0;text-transform:none;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--s2);color:var(--txt2);cursor:pointer}
+.pf-order-btn.on{background:var(--acc);color:#0a0b0f;border-color:var(--acc)}
+.ord-hint{font-size:12.5px;color:var(--muted2);margin:0 2px 10px;line-height:1.5}
+.ord-row{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-bottom:7px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.ord-row .pf-gico{width:38px;height:38px;font-size:20px}
+.ord-name{flex:1;min-width:0;font-family:var(--ff-head);font-weight:800;font-size:15px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--s2);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ord-btn:disabled{opacity:.3;cursor:default}
+
 </style>
 <script>
 // Se ejecuta ANTES de dibujar nada: evita el destello oscuro→claro.
@@ -1995,7 +2014,7 @@ body.light .bnav{background:rgba(255,255,255,.72)}
     </div>
 
     <div id="pf-stats" class="stats-grid cols3" style="margin-top:12px"></div>
-    <div class="sec-lbl" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between"><span>Tus grupos</span><span id="pf-gcount" style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)"></span></div>
+    <div class="sec-lbl" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between"><span>Tus grupos</span><button type="button" class="pf-order-btn" id="pf-order-btn" onclick="toggleOrdering()">Ordenar</button></div>
     <div id="pf-groups"></div>
     <div class="sec-lbl" style="margin-top:18px">Historial</div>
     <div class="card" onclick="openHistory()" style="cursor:pointer;display:flex;align-items:center;gap:12px">
@@ -2254,6 +2273,23 @@ body.light .bnav{background:rgba(255,255,255,.72)}
   </div>
 </div>
 
+<!-- ══ MODAL: INVITACIÓN A INSTALAR (solo en el navegador del móvil) ══ -->
+<div class="modal-bg" id="m-ask-install" onclick="closeOut(event,'m-ask-install')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="ai-head"><img src="icon-192.png" alt="" class="ai-icon"><div><div class="sheet-title" style="margin:0">Instala SplitGuasa</div><div class="ai-sub">Gratis · sin tienda de apps · ocupa casi nada</div></div></div>
+    <ul class="ai-ben">
+      <li>Se abre al instante desde tu pantalla de inicio</li>
+      <li>A pantalla completa, como cualquier app</li>
+      <li>Funciona aunque te quedes sin cobertura</li>
+    </ul>
+    <div id="ai-steps"></div>
+    <button class="btn-primary" id="ai-go" style="margin:14px 0 9px" onclick="askInstallGo()">Instalar</button>
+    <button class="btn-secondary bt2" style="width:100%" onclick="askInstallLater()">Ahora no</button>
+    <div class="pb"></div>
+  </div>
+</div>
+
 <!-- ══ MODAL: ELIMINAR GASTO ══ -->
 <div class="modal-bg" id="m-del" onclick="closeOut(event,'m-del')">
   <div class="sheet">
@@ -2485,7 +2521,7 @@ body.light .bnav{background:rgba(255,255,255,.72)}
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261615</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261631</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2819,7 +2855,9 @@ function hiddenGroups() { try { return JSON.parse(localStorage.getItem('sg_hidde
 function setHiddenGroups(a) { try { localStorage.setItem('sg_hidden_' + me.uid, JSON.stringify(a)); } catch (e) {} }
 const isGroupHidden = id => hiddenGroups().indexOf(id) >= 0;
 const tsOf = x => (x && x.toMillis) ? x.toMillis() : Date.now();
-function allGroups() { return Object.keys(RAW).map(G).filter(Boolean).sort((a, b) => tsOf(a.raw.createdAt) - tsOf(b.raw.createdAt)); }
+// Orden elegido por el usuario (Cuenta → Ordenar), guardado en su perfil; los grupos nuevos van al final
+function groupRank(id) { const o = (me && me.groupOrder) || []; const i = o.indexOf(id); return i < 0 ? 1e9 : i; }
+function allGroups() { return Object.keys(RAW).map(G).filter(Boolean).sort((a, b) => groupRank(a.id) - groupRank(b.id) || tsOf(a.raw.createdAt) - tsOf(b.raw.createdAt)); }
 const isClosed = g => !!(g && g.raw && g.raw.closed);
 function visibleGroups() { return allGroups().filter(g => !isGroupHidden(g.id) && !isClosed(g)); }
 const grp = () => curGid ? G(curGid) : null;
@@ -2923,6 +2961,8 @@ const ICO = {
   trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
   crown: '<path d="M2 18h20"/><path d="m3 15 2-9 5 5 2-6 2 6 5-5 2 9z"/>',
+  up: '<path d="m18 15-6-6-6 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   repeat: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
   eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/>',
@@ -4008,10 +4048,13 @@ function renderProfile() {
   renderSettingsMe(); paintNavAvatar();
   const all = allGroups(), mios = all.filter(g => g.ownerUid === me.uid).length, ocultos = all.filter(g => isGroupHidden(g.id)).length;
   $('pf-stats').innerHTML = statBox('users', 'Grupos', all.length) + statBox('crown', 'Creados', mios) + statBox('eyeoff', 'Ocultos', ocultos);
-  $('pf-gcount').textContent = all.length ? (mios + ' creado' + (mios === 1 ? '' : 's') + ' por ti') : '';
   const c = $('pf-groups');
+  const ob = $('pf-order-btn'), abiertosN = all.filter(g => !isClosed(g)).length;
+  ob.style.display = abiertosN > 1 ? '' : 'none'; ob.textContent = pfOrdering ? 'Listo' : 'Ordenar'; ob.classList.toggle('on', pfOrdering);
+  if (pfOrdering && abiertosN > 1) { c.innerHTML = orderListHtml(all.filter(g => !isClosed(g))); return; }
+  pfOrdering = false;
   if (!all.length) { c.innerHTML = '<div class="card" style="text-align:center;color:var(--muted2);font-size:13.5px;padding:18px">Aún no estás en ningún grupo.<div style="display:flex;gap:8px;margin-top:12px"><button class="btn-primary" style="flex:1" onclick="openNewGroup()">+ Crear grupo</button><button class="btn-secondary bt2" style="flex:1" onclick="openJoin()">🔑 Unirse</button></div></div>'; return; }
-  const orden = all.slice().sort((a, b) => (b.ownerUid === me.uid) - (a.ownerUid === me.uid) || tsOf(a.raw.createdAt) - tsOf(b.raw.createdAt));
+  const orden = all.slice();   // el orden que eligió el usuario (o por antigüedad)
   let h = '';
   const item = g => {
     const owner = g.ownerUid === me.uid, hid = isGroupHidden(g.id), u = myUnit(g);
@@ -4034,6 +4077,27 @@ function renderProfile() {
   c.innerHTML = h;
 }
 function pfActions() { return '<div class="pf-acts"><button class="btn-secondary bt2" onclick="openNewGroup()">+ Crear grupo</button><button class="btn-secondary bt2" onclick="openJoin()">🔑 Unirse con código</button></div>'; }
+// ── Ordenar grupos (se ve en Inicio clásica y en todas las listas) ──
+let pfOrdering = false, orderT = null;
+function toggleOrdering() { pfOrdering = !pfOrdering; if (!pfOrdering) toast('✅ Orden guardado'); renderProfile(); }
+function orderListHtml(list) {
+  const n = list.length;
+  return '<p class="ord-hint">Usa las flechas para colocar los grupos. Este orden se verá en el Inicio clásico.</p>' + list.map((g, i) =>
+    '<div class="ord-row"><span class="pf-gico">' + esc(g.emoji) + '</span><span class="ord-name">' + esc(g.name) + '</span>' +
+    '<button type="button" class="ord-btn" aria-label="Subir ' + esc(g.name) + '"' + (i === 0 ? ' disabled' : '') + ' onclick="moveGroup(\'' + g.id + '\',-1)">' + ico('up', 18) + '</button>' +
+    '<button type="button" class="ord-btn" aria-label="Bajar ' + esc(g.name) + '"' + (i === n - 1 ? ' disabled' : '') + ' onclick="moveGroup(\'' + g.id + '\',1)">' + ico('down', 18) + '</button></div>').join('') +
+    '<button class="btn-primary" style="margin-top:6px" onclick="toggleOrdering()">Listo</button>';
+}
+function moveGroup(id, dir) {
+  const ids = allGroups().map(g => g.id), abiertos = allGroups().filter(g => !isClosed(g)).map(g => g.id);
+  const i = abiertos.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= abiertos.length) return;
+  [abiertos[i], abiertos[j]] = [abiertos[j], abiertos[i]];
+  me.groupOrder = abiertos.concat(ids.filter(x => abiertos.indexOf(x) < 0));
+  VER++; ultimoHtmlHome = ''; renderProfile();
+  clearTimeout(orderT);
+  orderT = setTimeout(() => { updateDoc(doc(db, 'users', me.uid), { groupOrder: me.groupOrder }).catch(e => { console.error(e); toast('⚠️ No se pudo guardar el orden'); }); }, 700);
+}
+
 function renderSettingsMe() {
   if (!me) return;
   const av = $('settings-me-avatar'); av.style.background = me.photoColor; av.textContent = ini(me.displayName);
@@ -4745,6 +4809,44 @@ async function installApp() {
   }
   openModal('m-install');   // iPhone o navegador sin instalación directa: instrucciones
 }
+// Invitación a instalar: solo en el navegador de un móvil (no en la APK ni en la app ya instalada)
+const AI_KEY = () => 'sg_ai_' + (me && me.uid);
+const ua = () => navigator.userAgent || '';
+const isIOS = () => /iPhone|iPad|iPod/.test(ua()) || (/Macintosh/.test(ua()) && (navigator.maxTouchPoints || 0) > 1);
+const isAndroid = () => /Android/.test(ua());
+const enApk = () => standalone() || String(document.referrer || '').indexOf('android-app://') === 0;
+function aiState() { try { return JSON.parse(localStorage.getItem(AI_KEY()) || '{}'); } catch (e) { return {}; } }
+function aiSave(o) { try { localStorage.setItem(AI_KEY(), JSON.stringify(o)); } catch (e) {} }
+function shouldAskInstall() {
+  if (!me || enApk() || !(isIOS() || isAndroid())) return false;
+  const st = aiState(); if (st.never) return false;
+  return !st.next || Date.now() >= st.next;
+}
+function maybeAskInstall(intento) {
+  if (!shouldAskInstall()) return;
+  const ocupado = !$('onb').classList.contains('hide') || document.querySelectorAll('.modal-bg.on').length || $('app').style.display === 'none';
+  if (ocupado) { if ((intento || 0) < 4) setTimeout(() => maybeAskInstall((intento || 0) + 1), 15000); return; }
+  paintAskInstall(); openModal('m-ask-install');
+}
+function paintAskInstall() {
+  const s = $('ai-steps'), b = $('ai-go');
+  if (deferredInstall) { s.innerHTML = ''; b.textContent = 'Instalar'; return; }
+  const share = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></svg>';
+  s.innerHTML = isIOS()
+    ? '<ol class="ai-steps"><li>Pulsa <b>Compartir</b> ' + share + ' (abajo en Safari, arriba a la derecha en Chrome)</li><li>Elige <b>«Añadir a pantalla de inicio»</b></li><li>Pulsa <b>Añadir</b></li></ol>'
+    : '<ol class="ai-steps"><li>Abre el menú <b>⋮</b> del navegador (arriba a la derecha)</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b></li><li>Confirma con <b>Instalar</b></li></ol>';
+  b.textContent = 'Entendido';
+}
+async function askInstallGo() {
+  if (deferredInstall) { closeModal('m-ask-install'); await installApp(); return; }
+  closeModal('m-ask-install'); aiSave({ ...aiState(), next: Date.now() + 3 * 86400000 });   // le volvemos a recordar en 3 días si no lo hizo
+}
+function askInstallLater() {
+  const st = aiState(), n = (st.n || 0) + 1;
+  aiSave({ n, next: Date.now() + 7 * 86400000, never: n >= 3 });   // a la tercera, no se vuelve a preguntar
+  closeModal('m-ask-install');
+}
+window.addEventListener('appinstalled', () => { aiSave({ ...aiState(), never: true }); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker', e)); });
 }
@@ -4782,19 +4884,19 @@ onAuthStateChanged(auth, async user => {
   $('load-msg').textContent = 'Cargando tus grupos…'; showOnly('loading');
   try {
     const data = await ensureUserDoc(user, $('in-name').value.trim());
-    me = { uid: user.uid, displayName: data.displayName, photoColor: data.photoColor || avcHash(user.uid), email: data.email || user.email, onboardingDone: data.onboardingDone === true };
+    me = { uid: user.uid, displayName: data.displayName, photoColor: data.photoColor || avcHash(user.uid), email: data.email || user.email, onboardingDone: data.onboardingDone === true, groupOrder: Array.isArray(data.groupOrder) ? data.groupOrder.filter(x => typeof x === 'string') : [] };
   } catch (e) { console.error(e); me = { uid: user.uid, displayName: user.displayName || 'Usuario', photoColor: avcHash(user.uid), email: user.email }; }
   waitingFirst = true; watchGroups();
   setTimeout(() => { if (waitingFirst) firstReady(); }, 6000);
 });
 let waitingFirst = false;
-function firstReady() { waitingFirst = false; showOnly('app'); NAV = []; navBack = true; goTab('home'); navBack = false; armBack(); maybeShowOnboarding(); }
+function firstReady() { waitingFirst = false; showOnly('app'); NAV = []; navBack = true; goTab('home'); navBack = false; armBack(); maybeShowOnboarding(); setTimeout(maybeAskInstall, 6000); }
 
 // ════════════════════════════════════════════
 // Arranque
 // ════════════════════════════════════════════
 setTheme(curTheme());
-Object.assign(window, { installApp, askCloseGrp, confirmCloseGrp, reopenGrp, moreExps, goBack, setSplitMode, toggleRep, setRepFreq, paintRep, saveRecScope, openRec, editRec, stopRec,
+Object.assign(window, { maybeAskInstall, toggleOrdering, moveGroup, askInstallLater, askInstallGo, installApp, askCloseGrp, confirmCloseGrp, reopenGrp, moreExps, goBack, setSplitMode, toggleRep, setRepFreq, paintRep, saveRecScope, openRec, editRec, stopRec,
   goTab, closeGroup, openGroup, switchTab, openModal, closeModal, closeOut,
   openAddExpense, openEditExpense, saveExpense, askDel, confirmDel,
   setHomeStyle, setHomeGidFromSettings, setHomeGid, openHomeGrp, addExpenseHome, toggleSaldoView,
