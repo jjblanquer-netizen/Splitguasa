@@ -8,7 +8,8 @@ const PRECACHE = [
   BASE + 'index.html',
   BASE + 'manifest-v2.json',
   BASE + 'icon-192.png',
-  BASE + 'icon-512.png'
+  BASE + 'icon-512.png',
+  BASE + 'apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (e) {
