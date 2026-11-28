@@ -1,106 +1,95 @@
-// SplitGuasa Service Worker
-const CACHE = 'splitguasa-v94';
-const ASSETS = [
-  '/Splitguasa/',
-  '/Splitguasa/index.html',
-  '/Splitguasa/manifest-v2.json',
-  '/Splitguasa/icon-192.png',
-  '/Splitguasa/icon-512.png'
+// SplitGuasa Service Worker — sirve a la versión 1 (index.html) y a la 2 (splitguasa-v2.html)
+// Regla de oro: NUNCA tocar Firebase (Firestore, Auth, Google). Solo se cachean
+// los archivos propios de la app, las fuentes y el SDK de Firebase (versión fija).
+const CACHE = 'splitguasa-v95';
+const BASE = '/Splitguasa/';
+const PRECACHE = [
+  BASE,
+  BASE + 'index.html',
+  BASE + 'splitguasa-v2.html',
+  BASE + 'manifest-v2.json',
+  BASE + 'manifest-app.json',
+  BASE + 'icon-192.png',
+  BASE + 'icon-512.png'
 ];
 
-self.addEventListener('install', function(e) {
+self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function(c) {
-      return Promise.all(ASSETS.map(function(url) {
-        return c.add(url).catch(function() {});
-      }));
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(PRECACHE.map(function (url) { return c.add(url).catch(function () {}); }));
     })
   );
   self.skipWaiting();
 });
 
-// Al activar: BORRAR todas las caches anteriores.
-// Es lo que elimina la copia vieja de index-firebase.html que las PWA ya
-// instaladas seguian sirviendo (por eso veian la app antigua).
-self.addEventListener('activate', function(e) {
+// Al activar: borrar todas las cachés anteriores y tomar el control
+self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(keys.filter(function(k) { return k !== CACHE; })
-        .map(function(k) { return caches.delete(k); }));
-    }).then(function() {
-      return self.clients.claim();
-    })
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
   );
 });
 
-self.addEventListener('fetch', function(e) {
-  var url = e.request.url;
+function guardar(req, res) {
+  if (res && res.status === 200 && (res.type === 'basic' || res.type === 'cors')) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(req, copy); });
+  }
+  return res;
+}
+// Caché primero (archivos que no cambian: fondos, SDK con versión en la URL)
+function cacheFirst(req) {
+  return caches.match(req).then(function (hit) {
+    return hit || fetch(req).then(function (res) { return guardar(req, res); });
+  });
+}
+// Lo de la caché al momento y se actualiza por detrás (fuentes)
+function staleWhileRevalidate(req) {
+  return caches.match(req).then(function (hit) {
+    var red = fetch(req).then(function (res) { return guardar(req, res); }).catch(function () { return hit; });
+    return hit || red;
+  });
+}
 
-  // Datos de Firebase: SIEMPRE red
-  if (url.indexOf('firebasedatabase.app') !== -1) return;
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var u = new URL(req.url);
 
-  // index-firebase.html es ahora una REDIRECCION.
-  // NUNCA servirla de cache: si no, las PWA instaladas seguirian abriendo
-  // la copia antigua de la app que quedo guardada en esa ruta.
-  if (url.indexOf('index-firebase.html') !== -1) {
-    e.respondWith(fetch(e.request, { cache: 'no-store' }));
+  // ── Otros dominios: solo SDK de Firebase y fuentes. Todo lo demás (Firestore, Auth, Google…) pasa sin tocar
+  if (u.origin !== self.location.origin) {
+    if (u.hostname === 'www.gstatic.com' && u.pathname.indexOf('/firebasejs/') === 0) { e.respondWith(cacheFirst(req)); return; }
+    if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(staleWhileRevalidate(req)); return; }
     return;
   }
+  if (u.pathname.indexOf(BASE) !== 0) return;
 
-  // Imagenes de fondo: cache primero (son grandes y no cambian)
-  if (url.indexOf('/backgrounds/') !== -1) {
-    e.respondWith(
-      caches.match(e.request).then(function(cached) {
-        if (cached) return cached;
-        return fetch(e.request).then(function(res) {
-          if (res && res.status === 200) {
-            var copy = res.clone();
-            caches.open(CACHE).then(function(c) { c.put(e.request, copy); });
-          }
-          return res;
-        });
-      })
-    );
-    return;
-  }
+  // index-firebase.html es una REDIRECCIÓN: nunca de caché (las apps antiguas instaladas arrancan ahí)
+  if (u.pathname.indexOf('index-firebase.html') !== -1) { e.respondWith(fetch(req, { cache: 'no-store' })); return; }
 
-  // Navegaciones (cargar la pagina): SIEMPRE red fresca, saltandose incluso la
-  // cache HTTP del navegador. Si no, GitHub Pages puede devolver un index.html
-  // viejo durante minutos y la app parece no actualizarse.
-  if (e.request.mode === 'navigate') {
+  // Fondos: caché primero (son grandes y no cambian)
+  if (u.pathname.indexOf('/backgrounds/') !== -1) { e.respondWith(cacheFirst(req)); return; }
+
+  // Abrir la app: SIEMPRE la versión más nueva de la red (saltándose la caché del navegador);
+  // sin conexión, la última guardada
+  if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request, { cache: 'reload' })
-        .then(function(res) {
-          if (res && res.status === 200) {
-            var copy = res.clone();
-            caches.open(CACHE).then(function(c) { c.put(e.request, copy); });
-          }
-          return res;
-        })
-        .catch(function() {
-          // Sin conexion: servir lo ultimo que tengamos guardado
-          return caches.match(e.request).then(function(cached) {
-            return cached || caches.match('/Splitguasa/');
+      fetch(req, { cache: 'reload' })
+        .then(function (res) { return guardar(req, res); })
+        .catch(function () {
+          return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+            if (hit) return hit;
+            return caches.match(u.pathname.indexOf('splitguasa-v2') !== -1 ? BASE + 'splitguasa-v2.html' : BASE);
           });
         })
     );
     return;
   }
 
-  // Resto: red primero, cache como respaldo (para funcionar sin conexion)
+  // Resto de archivos propios (iconos, manifiestos…): red primero, caché si no hay conexión
   e.respondWith(
-    fetch(e.request)
-      .then(function(res) {
-        if (res && res.status === 200 && e.request.method === 'GET') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c) { c.put(e.request, copy); });
-        }
-        return res;
-      })
-      .catch(function() {
-        return caches.match(e.request).then(function(cached) {
-          return cached || caches.match('/Splitguasa/');
-        });
-      })
+    fetch(req).then(function (res) { return guardar(req, res); })
+      .catch(function () { return caches.match(req, { ignoreSearch: true }); })
   );
 });
