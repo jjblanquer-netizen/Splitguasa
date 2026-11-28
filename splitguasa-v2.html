@@ -1710,6 +1710,61 @@ body.light .bnav{background:rgba(255,255,255,.72)}
 }
 /* Que lo último de cada pantalla no quede tapado por la barra */
 #app .sb,#home-avanzada{padding-bottom:calc(30px + 56px + var(--sab,0px) * .5)}
+/* ── Gasto: cómo se reparte (Iguales / Importes) ── */
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--s2);border:1px solid var(--border)}
+.seg2 button{border:0;border-radius:10px;padding:10px 4px;font-family:var(--ff-head);font-weight:700;font-size:14px;background:transparent;color:var(--txt2);cursor:pointer;transition:background .15s,color .15s}
+.seg2 button.on{background:var(--acc);color:#0a0b0f}
+.ae-hint{min-height:18px;font-size:12.5px;line-height:18px;color:var(--muted2);margin:8px 2px 9px}
+.split-row{min-height:50px;box-sizing:border-box}
+.split-list .split-inp{display:none;width:96px;margin:0;flex-shrink:0;box-sizing:border-box;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--txt);text-align:right;font-family:var(--ff-head);font-weight:700;font-size:15px}
+.split-list .split-inp:focus{outline:none;border-color:var(--acc)}
+.split-row.imp{cursor:default}
+.split-row.imp .split-cb{display:none}
+.split-list .split-row.imp .split-inp{display:block}
+.split-row.imp .split-share{width:38px;text-align:right;color:var(--muted2);font-weight:600}
+.split-row.imp:not(.on) .split-name{color:var(--muted)}
+.ae-check{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;height:38px;padding:0 13px;border-radius:12px;font-size:13px;font-weight:600}
+.ae-check b{font-family:var(--ff-head);font-weight:800;white-space:nowrap}
+.ae-check.ok{background:rgba(94,234,212,.1);color:var(--acc)}
+.ae-check.bad{background:rgba(251,113,133,.12);color:var(--acc3)}
+/* ── Se repite ── */
+#ae-rep-box{margin:2px 0 14px}
+.rep-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--s2);border:1px solid var(--border);color:var(--txt);cursor:pointer;font-family:inherit}
+.rep-row.on{border-color:rgba(251,191,36,.45)}
+.rep-row.locked{cursor:default}
+.rep-ico{width:34px;height:34px;border-radius:10px;background:rgba(251,191,36,.12);color:var(--acc2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rep-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.rep-t{font-weight:700;font-size:15px}
+.rep-s{font-size:12px;color:var(--muted2);margin-top:1px}
+.rep-sw{width:44px;height:26px;border-radius:13px;background:var(--border);position:relative;flex-shrink:0;transition:background .15s}
+.rep-sw span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted2);transition:left .15s,background .15s}
+.rep-row.on .rep-sw{background:var(--acc)}
+.rep-row.on .rep-sw span{left:21px;background:#0a0b0f}
+.rep-freq{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.rep-freq button{padding:10px 4px;border-radius:11px;border:1px solid var(--border);background:var(--s2);color:var(--txt2);font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.rep-freq button.on{border:1.5px solid var(--acc);background:rgba(94,234,212,.12);color:var(--acc);font-weight:700}
+.rep-info{align-items:center;gap:8px;margin:-4px 0 14px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.09);color:var(--acc2);font-size:13px;font-weight:600}
+/* ── Gastos fijos del grupo ── */
+.xc-fijo{display:inline-flex;align-items:center;gap:3px;margin-left:7px;padding:1px 6px;border-radius:6px;background:rgba(251,191,36,.12);color:var(--acc2);font-weight:700;font-size:10.5px;vertical-align:1px}
+.rec-blk{margin:4px 0 14px}
+.rec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.rec-h{display:flex;align-items:center;gap:7px;font-family:var(--ff-head);font-weight:800;font-size:16px;color:var(--txt)}
+.rec-h svg{color:var(--acc2)}
+.rec-m{font-size:12.5px;color:var(--muted2)}
+.rec-list{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2px 12px}
+.rec-it{display:flex;align-items:center;gap:11px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--txt);text-align:left;font-family:inherit;cursor:pointer}
+.rec-it:last-child{border-bottom:0}
+.rec-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.rec-nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-fq{font-size:11.5px;color:var(--muted2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-r{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+.rec-r b{font-family:var(--ff-head);font-weight:800;font-size:14.5px}
+.rec-r small{font-size:11px;color:var(--acc);margin-top:2px}
+.rec-det{display:flex;flex-direction:column;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:4px 14px}
+.rec-det>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rec-det>div:last-child{border-bottom:0}
+.rec-det span{color:var(--muted2);flex-shrink:0}
+.rec-det b{text-align:right;color:var(--txt);font-weight:600}
 
 </style>
 <script>
@@ -2120,12 +2175,49 @@ body.light .bnav{background:rgba(255,255,255,.72)}
     <div class="field"><label>Categoría</label><div class="cat-grid" id="cat-grid"></div></div>
     <div class="field"><label>Pagado por</label><select id="ae-pby"></select></div>
     <div id="ae-pby-note" style="display:none;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:9px 11px;margin:-6px 0 12px;font-size:12px;color:var(--txt2);line-height:1.5"></div>
-    <div class="field"><label>Dividir entre</label><div class="split-list" id="ae-split"></div></div>
-    <div class="field"><label>Fecha</label><input id="ae-date" type="date"></div>
+    <div class="field"><label>Cómo se reparte</label>
+      <div class="seg2" id="ae-mode" role="group" aria-label="Cómo se reparte"><button type="button" data-m="iguales" onclick="setSplitMode('iguales')">Iguales</button><button type="button" data-m="importes" onclick="setSplitMode('importes')">Importes</button></div>
+      <div class="ae-hint" id="ae-hint"></div>
+      <div class="split-list" id="ae-split"></div>
+      <div class="ae-check" id="ae-check"></div>
+    </div>
+    <div class="field"><label id="ae-date-lbl">Fecha</label><input id="ae-date" type="date" oninput="paintRep()"></div>
+    <div id="ae-rep-box">
+      <button type="button" class="rep-row" id="ae-rep" onclick="toggleRep()" aria-pressed="false"><span class="rep-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></span><span class="rep-txt"><span class="rep-t">Se repite</span><span class="rep-s" id="ae-rep-sub">Desactivado · para alquiler, luz, Netflix…</span></span><span class="rep-sw"><span></span></span></button>
+      <div class="rep-freq" id="ae-rep-freq" style="display:none"><button type="button" data-f="week" onclick="setRepFreq('week')">Semana</button><button type="button" data-f="month" onclick="setRepFreq('month')">Mes</button><button type="button" data-f="year" onclick="setRepFreq('year')">Año</button></div>
+    </div>
+    <div class="rep-info" id="ae-rep-info" style="display:none"></div>
     <div style="height:8px"></div>
     <button class="btn-primary" id="ae-save-btn" onclick="saveExpense()">Guardar Gasto</button>
     <div class="msg" id="ae-msg"></div>
     <button class="btn-secondary bt2" style="width:100%" onclick="closeModal('m-exp')">Cancelar</button>
+    <div class="pb"></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: ¿SOLO ESTE O TAMBIÉN LOS SIGUIENTES? ══ -->
+<div class="modal-bg modal-top" id="m-rec-scope" onclick="closeOut(event,'m-rec-scope')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Es un gasto fijo</div>
+    <p style="color:var(--muted2);margin-bottom:18px;font-size:14px;line-height:1.5">¿El cambio es solo para este gasto o también para los que se apunten a partir de ahora?</p>
+    <button class="btn-primary" style="margin-bottom:9px" onclick="saveRecScope(true)">Este y los siguientes</button>
+    <button class="btn-secondary bt2" style="width:100%;margin-bottom:9px" onclick="saveRecScope(false)">Solo este</button>
+    <button class="btn-secondary bt2" style="width:100%" onclick="closeModal('m-rec-scope')">Cancelar</button>
+    <div class="pb"></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: GASTO FIJO ══ -->
+<div class="modal-bg" id="m-rec" onclick="closeOut(event,'m-rec')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="rec-title">Gasto fijo</div>
+    <div id="rec-body"></div>
+    <button class="btn-primary" style="margin:14px 0 9px" onclick="editRec()">Editar gasto fijo</button>
+    <button class="btn-secondary bt2" style="width:100%;margin-bottom:9px;color:var(--acc3)" onclick="stopRec()">Dejar de repetir</button>
+    <button class="btn-secondary bt2" style="width:100%" onclick="closeModal('m-rec')">Cerrar</button>
+    <p style="font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5;text-align:center">Los gastos ya apuntados no se tocan.</p>
     <div class="pb"></div>
   </div>
 </div>
@@ -2360,7 +2452,7 @@ body.light .bnav{background:rgba(255,255,255,.72)}
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261532</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261601</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2377,7 +2469,7 @@ body.light .bnav{background:rgba(255,255,255,.72)}
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, terminate, clearIndexedDbPersistence, doc, getDoc, getDocs, getDocsFromCache, writeBatch, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, terminate, clearIndexedDbPersistence, doc, getDoc, getDocs, getDocsFromCache, writeBatch, runTransaction, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
@@ -2452,7 +2544,8 @@ const PALETTE = AVC;
 const BG_BASE = 'backgrounds/';
 const BG_EXTS = ['webp', 'png', 'jpg'];
 const BG_THEMES = [
-  { id: '',         name: 'Sin fondo' }, { id: 'playa',    name: 'Playa'    },
+  { id: '',         name: 'Sin fondo' }, { id: 'piso',     name: 'Piso'     },
+  { id: 'facturas', name: 'Facturas' },  { id: 'playa',    name: 'Playa'    },
   { id: 'montana',  name: 'Montaña'  },  { id: 'ciudad',   name: 'Ciudad'   },
   { id: 'esqui',    name: 'Esquí'    },  { id: 'invierno', name: 'Invierno' },
   { id: 'verano',   name: 'Verano'   },  { id: 'islas',    name: 'Islas'    },
@@ -2528,6 +2621,8 @@ function setMsg(id, txt, kind) { const m=$(id); if(!m) return; m.className='msg'
 // ════════════════════════════════════════════
 // MOTOR DE CÁLCULO (el de v2, probado — por uid, sin choques de nombres)
 // ════════════════════════════════════════════
+function sharesOf(e){ if(!e||e.splitMode!=='importes'||!e.shares||typeof e.shares!=='object')return null; const o={}; let n=0;
+  Object.keys(e.shares).forEach(u=>{const v=+e.shares[u]; if(isFinite(v)&&v>0){o[u]=v;n++;}}); return n?o:null; }
 function gastoValido(e){ return e && typeof e.amount==='number' && isFinite(e.amount) && !!e.paidByUid; }
 function activeLinks(links, members){ return (links||[]).filter(l=>l&&Array.isArray(l.memberUids)&&l.memberUids.filter(u=>members.includes(u)).length>=2); }
 function unitsInGroup(members, links, expenses){
@@ -2546,6 +2641,9 @@ function unitBalsRaw(members, links, expenses){
   const units=unitsInGroup(members,links,expenses); const uof={}; units.forEach(u=>u.memberUids.forEach(m=>uof[m]=u.key));
   const paid={},owes={}; units.forEach(u=>{paid[u.key]=0;owes[u.key]=0;});
   (expenses||[]).forEach(e=>{ if(!gastoValido(e))return; const pk=uof[e.paidByUid]; if(pk==null)return; paid[pk]+=e.amount;
+    // Reparto por importes: cada uno su parte; si alguien ya no está o el total no cuadra, se reparte en la misma proporción
+    const sh=sharesOf(e); if(sh){ const vivos=Object.keys(sh).filter(u=>members.includes(u)); const tot=vivos.reduce((a,u)=>a+sh[u],0);
+      if(tot>0){ vivos.forEach(u=>{const k=uof[u]; if(k!=null)owes[k]+=e.amount*sh[u]/tot;}); return; } }
     const sa=Array.isArray(e.splitAmongUids)?e.splitAmongUids:[]; const vivos=sa.filter(u=>members.includes(u)); const among=vivos.length?vivos:members; const per=e.amount/(among.length||1);
     among.forEach(m=>{const k=uof[m]; if(k!=null)owes[k]+=per;}); });
   return units.map(u=>({...u,paid:paid[u.key]||0,owes:owes[u.key]||0,net:(paid[u.key]||0)-(owes[u.key]||0)}));
@@ -2789,6 +2887,7 @@ const ICO = {
   trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
   crown: '<path d="M2 18h20"/><path d="m3 15 2-9 5 5 2-6 2 6 5-5 2 9z"/>',
+  repeat: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
   eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/>',
 };
 const ico = (k, s) => '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
@@ -2800,7 +2899,7 @@ function avStack(g, uids, size, max) {
 }
 function renderGastos(g) {
   if (!g.loaded) return loadingHtml('Cargando gastos…');
-  if (!g.expenses.length) return '<div class="empty"><div class="empty-icon">💸</div><p>Sin gastos todavía.<br>Pulsa <strong>+</strong> para añadir uno.</p></div>';
+  if (!g.expenses.length) return recBlockHtml(g) + '<div class="empty"><div class="empty-icon">💸</div><p>Sin gastos todavía.<br>Pulsa <strong>+</strong> para añadir uno.</p></div>';
   const sorted = [...g.expenses].sort((a, b) => {
     if (expSort === 'big') return b.amount - a.amount;
     if (expSort === 'small') return a.amount - b.amount;
@@ -2809,15 +2908,19 @@ function renderGastos(g) {
   });
   const total = groupTotal(g), nMem = g.uids.length || 1;
   let h = '<div class="stats-grid cols3">' + statBox('coins', 'Total grupo', fmt(total)) + statBox('users', 'Media/persona', fmt(total / nMem)) + statBox('receipt', 'Nº gastos', g.expenses.length) + '</div>';
+  h += recBlockHtml(g);
   h += '<div class="xc-head"><span class="xc-h">Historial de gastos</span><label class="xc-sort"><span class="sr-only">Ordenar</span><select onchange="setExpSort(this.value)">' +
     [['recent', 'Más recientes'], ['old', 'Más antiguos'], ['big', 'Mayor importe'], ['small', 'Menor importe']].map(o => '<option value="' + o[0] + '"' + (expSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
   sorted.slice(0, expPage).forEach(e => {
-    const sa = (e.splitAmongUids || []).filter(u => g.uids.includes(u)), among = sa.length ? sa : g.uids;
+    const shx = sharesOf(e);
+    const sa = (shx ? Object.keys(shx) : (e.splitAmongUids || [])).filter(u => g.uids.includes(u)), among = sa.length ? sa : g.uids;
     const pp = e.amount / (among.length || 1);
+    const ppTxt = shx ? 'Por importes' : fmt(pp) + '/pers.';
+    const fijo = e.recId ? '<span class="xc-fijo">' + ico('repeat', 11) + 'Fijo</span>' : '';
     h += '<div class="xc" onclick="openEditExpense(\'' + e.id + '\')">' +
       '<div class="xc-l1">' + catIcon(e.category, 50) +
-        '<div class="xc-main"><div class="xc-title">' + esc(e.desc || 'Sin descripción') + '</div><div class="xc-sub">' + esc(dlbl(e.date)) + '</div></div></div>' +
-      '<div class="xc-r1"><div class="xc-amt"><div class="xc-total">' + fmt(e.amount) + '</div><div class="xc-pp">' + fmt(pp) + '/pers.</div></div>' +
+        '<div class="xc-main"><div class="xc-title">' + esc(e.desc || 'Sin descripción') + '</div><div class="xc-sub">' + esc(dlbl(e.date)) + fijo + '</div></div></div>' +
+      '<div class="xc-r1"><div class="xc-amt"><div class="xc-total">' + fmt(e.amount) + '</div><div class="xc-pp">' + ppTxt + '</div></div>' +
         '<button class="xc-del" aria-label="Eliminar gasto" onclick="event.stopPropagation();askDel(\'' + e.id + '\')">' + ico('trash', 19) + '</button></div>' +
       '<div class="xc-l2"><div class="xc-col"><div class="xc-lbl">Pagó</div><div class="xc-chip"><span class="xc-av" style="width:24px;height:24px;font-size:10px;background:' + g.colOf(e.paidByUid) + '">' + esc(ini(e.paidBy || '?')) + '</span><span class="xc-chip-n">' + esc(e.paidBy || '?') + '</span></div></div>' +
         '<span class="xc-arrow">' + ico('arrow', 18) + '</span></div>' +
@@ -3001,25 +3104,82 @@ function buildCatGrid() {
   if (!editExpenseId) { cg.scrollLeft = 0; return; }
   requestAnimationFrame(() => { const sel = cg.querySelector('.cat-opt.sel'); if (sel) cg.scrollLeft = Math.max(0, sel.offsetLeft - cg.offsetLeft - cg.clientWidth / 2 + sel.offsetWidth / 2); });
 }
+// ── Reparto: iguales (por defecto) o por importes ──
+let splitMode = 'iguales', shares = {}, lastAmt = 0;
+let repOn = false, repFreq = 'month', editRecId = null, pendSave = null;
+const amtVal = () => parseFloat(String($('ae-amt').value).replace(',', '.')) || 0;
+const sumShares = g => r2(g.uids.reduce((a, u) => a + (shares[u] || 0), 0));
+const fmtC = n => { const v = Math.round(Math.abs(n) * 100) / 100; const p = v.toFixed(2).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (p[1] === '00' ? '' : ',' + p[1]) + ' €'; };
+// Reparte un total en céntimos según unos pesos (lo que sobra va a los mayores): siempre cuadra exacto
+function splitCents(total, keys, weight) {
+  const T = Math.round(total * 100), W = keys.reduce((a, k) => a + weight(k), 0), out = {};
+  if (!keys.length || W <= 0) return out;
+  const raw = keys.map(k => ({ k, c: T * weight(k) / W })); let used = 0;
+  raw.forEach(x => { x.f = Math.floor(x.c); used += x.f; });
+  raw.slice().sort((a, b) => (b.c - b.f) - (a.c - a.f) || weight(b.k) - weight(a.k)).slice(0, T - used).forEach(x => x.f++);
+  raw.forEach(x => out[x.k] = x.f / 100); return out;
+}
 function buildSplitList(g) {
   const list = $('ae-split'); list.innerHTML = '';
   g.uids.forEach(u => {
     if (splits[u] === undefined) splits[u] = true;
-    const row = document.createElement('div'); row.className = 'split-row' + (splits[u] ? ' on' : '');
-    const cb = document.createElement('div'); cb.className = 'split-cb' + (splits[u] ? ' on' : '');
+    const row = document.createElement('div'); row.className = 'split-row'; row.dataset.u = u;
+    const cb = document.createElement('div'); cb.className = 'split-cb';
     const nm = document.createElement('div'); nm.className = 'split-name'; nm.textContent = g.nameOf[u] + (me && u === me.uid ? ' (tú)' : '');
+    const inp = document.createElement('input'); inp.type = 'number'; inp.inputMode = 'decimal'; inp.min = '0'; inp.step = '0.01'; inp.placeholder = '0';
+    inp.className = 'split-inp'; inp.setAttribute('aria-label', 'Importe de ' + g.nameOf[u]); inp.value = shares[u] ? String(shares[u]) : '';
+    inp.addEventListener('click', ev => ev.stopPropagation());
+    inp.addEventListener('input', () => { shares[u] = Math.max(0, parseFloat(String(inp.value).replace(',', '.')) || 0); paintSplit(); });
     const sh = document.createElement('div'); sh.className = 'split-share'; sh.dataset.sf = u;
-    row.appendChild(cb); row.appendChild(nm); row.appendChild(sh);
-    row.addEventListener('click', () => { splits[u] = !splits[u]; cb.className = 'split-cb' + (splits[u] ? ' on' : ''); row.className = 'split-row' + (splits[u] ? ' on' : ''); updShares(); });
+    row.appendChild(cb); row.appendChild(nm); row.appendChild(inp); row.appendChild(sh);
+    row.addEventListener('click', () => { if (splitMode !== 'iguales') return; splits[u] = !splits[u]; paintSplit(); });
     list.appendChild(row);
   });
-  updShares();
+  paintSplit();
 }
-function updShares() {
-  const amt = parseFloat($('ae-amt').value) || 0;
-  const chk = Object.keys(splits).filter(k => splits[k]);
-  const s = chk.length > 0 ? amt / chk.length : 0;
-  document.querySelectorAll('[data-sf]').forEach(el => { el.textContent = splits[el.dataset.sf] ? fmt(s) : ''; });
+function updShares() { paintSplit(); }
+function paintSplit() {
+  const g = grp(); if (!g) return;
+  const amt = amtVal(), imp = splitMode === 'importes';
+  document.querySelectorAll('#ae-mode button').forEach(b => { const on = b.dataset.m === splitMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $('ae-hint').textContent = imp ? 'Escribe cuánto paga cada uno. Si cambias el total, se ajusta en la misma proporción.' : 'A partes iguales entre los que marques.';
+  const chk = g.uids.filter(u => splits[u]), per = chk.length ? amt / chk.length : 0;
+  document.querySelectorAll('#ae-split .split-row').forEach(row => {
+    const u = row.dataset.u, on = imp ? (shares[u] || 0) > 0 : !!splits[u];
+    row.className = 'split-row' + (on ? ' on' : '') + (imp ? ' imp' : '');
+    row.querySelector('.split-cb').className = 'split-cb' + (splits[u] ? ' on' : '');
+    row.querySelector('.split-share').textContent = imp ? (amt > 0 && on ? Math.round(shares[u] / amt * 100) + ' %' : '') : (splits[u] ? fmt(per) : '');
+  });
+  const c = $('ae-check');
+  if (!imp) { c.style.display = 'none'; return; }
+  const sum = sumShares(g), d = r2(amt - sum), ok = amt > 0 && Math.abs(d) < 0.005;
+  c.style.display = 'flex'; c.className = 'ae-check ' + (ok ? 'ok' : 'bad');
+  c.innerHTML = ok ? '<span>Cuadra con el total</span><b>' + fmtC(sum) + ' ✓</b>'
+    : amt <= 0 ? '<span>Pon primero el importe total</span><b></b>'
+    : '<span>' + (d > 0 ? 'Faltan por repartir' : 'Te pasas en') + '</span><b>' + fmtC(d) + '</b>';
+}
+function setSplitMode(m) {
+  const g = grp(); if (!g || m === splitMode) return;
+  if (m === 'importes') {
+    // Arranca con el reparto a partes iguales ya puesto: solo hay que retocar
+    const has = g.uids.some(u => (shares[u] || 0) > 0);
+    if (!has) { const who = g.uids.filter(u => splits[u]); shares = splitCents(amtVal(), who.length ? who : g.uids, () => 1); }
+  } else {
+    const who = g.uids.filter(u => (shares[u] || 0) > 0);
+    if (who.length) g.uids.forEach(u => splits[u] = who.includes(u));
+  }
+  splitMode = m; buildSplitList(g);
+}
+function onAmtInput() {
+  const g = grp(); if (!g) return;
+  const a = amtVal();
+  if (splitMode === 'importes' && a > 0 && lastAmt > 0 && sumShares(g) > 0 && Math.abs(a - lastAmt) > 0.0001) {
+    const keys = g.uids.filter(u => (shares[u] || 0) > 0);
+    shares = splitCents(a, keys, u => shares[u]);
+    document.querySelectorAll('#ae-split .split-inp').forEach(i => { const u = i.closest('.split-row').dataset.u; i.value = shares[u] ? String(shares[u]) : ''; });
+  }
+  if (a > 0) lastAmt = a;
+  paintSplit(); paintRep();
 }
 function fillPayer(g, payerUid) {
   const pb = $('ae-pby'); pb.innerHTML = '';
@@ -3031,51 +3191,249 @@ function fillPayer(g, payerUid) {
   if (payerUid && !g.uids.includes(payerUid)) { nota.innerHTML = '⚠️ <b>' + esc(g.nameOf[payerUid] || 'Quien lo pagó') + '</b> ya no está en el grupo. Elige quién lo pagó de verdad, o déjalo como está.'; nota.style.display = 'block'; }
   else nota.style.display = 'none';
 }
+// ── Gastos que se repiten (plantillas guardadas en el propio grupo: recs) ──
+const pad2 = n => String(n).padStart(2, '0');
+const ymdL = t => t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+function parseYmd(d) { const p = String(d || '').split('-').map(Number); return (p.length === 3 && p.every(isFinite)) ? p : null; }
+function anchorOf(d) { const p = parseYmd(d); return p ? p[2] : 1; }
+function nextDate(d, freq, anchor) {
+  const p = parseYmd(d); if (!p) return null; const [y, m, dd] = p;
+  if (freq === 'week') return ymdL(new Date(y, m - 1, dd + 7));
+  let Y = y, M = m + (freq === 'year' ? 12 : 1); while (M > 12) { M -= 12; Y++; }
+  const dim = new Date(Y, M, 0).getDate();
+  return Y + '-' + pad2(M) + '-' + pad2(Math.min(anchor || dd, dim));
+}
+function freqTxt(r, d) {
+  const p = parseYmd(d || r.next);
+  if (r.freq === 'week') return 'Cada semana, los ' + (p ? DIAS[new Date(p[0], p[1] - 1, p[2]).getDay()] : 'mismos días');
+  if (r.freq === 'year') return 'Cada año, el ' + (r.anchor || (p && p[2])) + (p ? ' de ' + MESES[p[1] - 1] : '');
+  return 'Cada mes, el día ' + (r.anchor || (p && p[2]) || 1);
+}
+const shortDate = d => { const p = parseYmd(d); return p ? p[2] + ' ' + MESES[p[1] - 1].slice(0, 3) : ''; };
+const monthlyOf = r => r.freq === 'week' ? r.amount * 52 / 12 : r.freq === 'year' ? r.amount / 12 : r.amount;
+const recsOf = g => ((g && g.raw && g.raw.recs) || []).filter(r => r && r.id && r.active !== false);
+const recOf = (g, id) => recsOf(g).find(r => r.id === id) || null;
+const recDocId = (rid, d) => 'rec_' + rid + '_' + String(d).replace(/-/g, '');
+function paintRep() {
+  const g = grp(); if (!g) return;
+  const box = $('ae-rep-box'), info = $('ae-rep-info'), d = $('ae-date').value || tod();
+  const e = editExpenseId ? g.expenses.find(x => x.id === editExpenseId) : null, r = e && e.recId ? recOf(g, e.recId) : null;
+  if (editExpenseId) {   // editar un gasto ya apuntado: sin interruptor; si viene de un fijo, se dice
+    box.style.display = 'none';
+    info.style.display = r ? 'flex' : 'none';
+    if (r) info.innerHTML = ico('repeat', 16) + '<span>Viene de un gasto fijo · ' + esc(freqTxt(r)) + '</span>';
+    return;
+  }
+  box.style.display = 'block'; info.style.display = 'none';
+  const b = $('ae-rep'); b.classList.toggle('on', repOn); b.setAttribute('aria-pressed', repOn ? 'true' : 'false');
+  b.disabled = !!editRecId; b.classList.toggle('locked', !!editRecId);
+  $('ae-rep-freq').style.display = repOn ? 'grid' : 'none';
+  document.querySelectorAll('#ae-rep-freq button').forEach(x => { const on = x.dataset.f === repFreq; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const t = { freq: repFreq, anchor: anchorOf(d) };
+  const prox = editRecId ? d : nextDate(d, repFreq, t.anchor);
+  $('ae-rep-sub').textContent = repOn ? freqTxt(t, d) + (editRecId ? ' · próxima vez ' : ' · después, ') + shortDate(prox) : 'Desactivado · para alquiler, luz, Netflix…';
+  if (!editExpenseId) $('ae-save-btn').textContent = editRecId ? 'Guardar gasto fijo' : (repOn ? 'Guardar gasto fijo' : 'Guardar Gasto');
+}
+function toggleRep() { if (editRecId) return; repOn = !repOn; paintRep(); }
+function setRepFreq(f) { repFreq = f; paintRep(); }
+function resetExpForm() {
+  splitMode = 'iguales'; shares = {}; lastAmt = 0; repOn = false; repFreq = 'month'; editRecId = null; pendSave = null;
+  $('ae-date-lbl').textContent = 'Fecha';
+}
 function openAddExpense() {
   editExpenseId = null; const g = grp(); if (!g) return;
+  resetExpForm();
   selCat = 'otros'; splits = {}; g.uids.forEach(u => splits[u] = true);
   fillPayer(g, me.uid);
   $('ae-desc').value = ''; $('ae-amt').value = ''; $('ae-date').value = tod();
   $('ae-modal-title').textContent = 'Añadir Gasto'; $('ae-save-btn').textContent = 'Guardar Gasto'; setMsg('ae-msg', '');
   buildCatGrid(); buildSplitList(g);
-  $('ae-amt').oninput = updShares;
+  $('ae-amt').oninput = onAmtInput;
+  paintRep();
   openModal('m-exp');
   setTimeout(() => $('ae-desc').focus(), 350);
+}
+function loadSplitInto(g, src) {
+  splits = {}; g.uids.forEach(u => splits[u] = false);
+  const shx = sharesOf(src);
+  if (shx) {
+    splitMode = 'importes'; shares = {};
+    g.uids.forEach(u => { if (shx[u]) { shares[u] = shx[u]; splits[u] = true; } });
+    // si alguien ya no está, se reparte en proporción entre los que quedan para que cuadre
+    if (Math.abs(sumShares(g) - src.amount) > 0.005 && sumShares(g) > 0) { const k = g.uids.filter(u => shares[u] > 0); shares = splitCents(src.amount, k, u => shares[u]); }
+    if (!g.uids.some(u => shares[u] > 0)) { splitMode = 'iguales'; shares = {}; g.uids.forEach(u => splits[u] = true); }
+  } else {
+    const sa = (src.splitAmongUids || []).filter(u => g.uids.includes(u));
+    (sa.length ? sa : g.uids).forEach(u => splits[u] = true);
+  }
 }
 function openEditExpense(expId) {
   const g = grp(); if (!g) return;
   const e = g.expenses.find(x => x.id === expId); if (!e) return;
+  resetExpForm();
   editExpenseId = expId; selCat = catId(e.category);
-  splits = {}; g.uids.forEach(u => splits[u] = false);
-  const sa = (e.splitAmongUids || []).filter(u => g.uids.includes(u));
-  (sa.length ? sa : g.uids).forEach(u => splits[u] = true);
+  loadSplitInto(g, e); lastAmt = e.amount;
   fillPayer(g, e.paidByUid);
   $('ae-desc').value = e.desc || ''; $('ae-amt').value = e.amount; $('ae-date').value = e.date || tod();
   $('ae-modal-title').textContent = 'Editar Gasto'; $('ae-save-btn').textContent = 'Guardar cambios'; setMsg('ae-msg', '');
   buildCatGrid(); buildSplitList(g);
-  $('ae-amt').oninput = updShares;
+  $('ae-amt').oninput = onAmtInput;
+  paintRep();
   openModal('m-exp');
+}
+function openRecEdit(rid) {
+  const g = grp(); if (!g) return; const r = recOf(g, rid); if (!r) { toast('Ese gasto fijo ya no existe'); return; }
+  resetExpForm();
+  editExpenseId = null; editRecId = rid; repOn = true; repFreq = r.freq || 'month'; selCat = catId(r.category);
+  loadSplitInto(g, r); lastAmt = r.amount;
+  fillPayer(g, r.paidByUid);
+  $('ae-desc').value = r.desc || ''; $('ae-amt').value = r.amount; $('ae-date').value = r.next || tod();
+  $('ae-date-lbl').textContent = 'Próxima vez';
+  $('ae-modal-title').textContent = 'Editar gasto fijo'; setMsg('ae-msg', '');
+  buildCatGrid(); buildSplitList(g);
+  $('ae-amt').oninput = onAmtInput;
+  paintRep();
+  openModal('m-exp');
+}
+// Lee el formulario; null si algo no vale (y lo dice)
+function readExpForm(g) {
+  const amt = amtVal(), payer = $('ae-pby').value;
+  if (!amt || amt <= 0) { setMsg('ae-msg', 'Pon un importe válido.', 'err'); return null; }
+  if (!payer) { setMsg('ae-msg', '¿Quién lo pagó?', 'err'); return null; }
+  let among, extra;
+  if (splitMode === 'importes') {
+    const d = r2(r2(amt) - sumShares(g));
+    if (Math.abs(d) > 0.005) { setMsg('ae-msg', d > 0 ? 'Faltan ' + fmtC(d) + ' por repartir.' : 'Los importes se pasan en ' + fmtC(d) + '.', 'err'); return null; }
+    const sh = {}; g.uids.forEach(u => { if ((shares[u] || 0) > 0) sh[u] = r2(shares[u]); });
+    among = Object.keys(sh); extra = { splitMode: 'importes', shares: sh };
+  } else { among = g.uids.filter(u => splits[u]); extra = { splitMode: 'iguales', shares: null }; }
+  if (!among.length) { setMsg('ae-msg', 'Marca entre quién se divide.', 'err'); return null; }
+  return { amount: r2(amt), desc: $('ae-desc').value.trim() || 'Gasto', category: selCat, paidByUid: payer, splitAmongUids: among, date: $('ae-date').value || tod(), ...extra };
 }
 async function saveExpense() {
   const g = grp(); if (!g) return;
-  const amt = parseFloat(String($('ae-amt').value).replace(',', '.'));
-  const among = g.uids.filter(u => splits[u]);
-  const payer = $('ae-pby').value;
-  if (!amt || amt <= 0) { setMsg('ae-msg', 'Pon un importe válido.', 'err'); return; }
-  if (!payer) { setMsg('ae-msg', '¿Quién lo pagó?', 'err'); return; }
-  if (!among.length) { setMsg('ae-msg', 'Marca entre quién se divide.', 'err'); return; }
-  const data = { amount: Math.round(amt * 100) / 100, desc: $('ae-desc').value.trim() || 'Gasto', category: selCat, paidByUid: payer, splitAmongUids: among, date: $('ae-date').value || tod() };
+  const data = readExpForm(g); if (!data) return;
   const btn = $('ae-save-btn'); btn.disabled = true;
   try {
-    const edit = editExpenseId;
-    const ref = edit ? doc(db, 'groups', g.id, 'expenses', edit) : doc(collection(db, 'groups', g.id, 'expenses'));
-    // Se pinta al momento (también sin cobertura); Firestore lo sube en cuanto pueda
-    fireWrite(g.id, 'e', ref.id, edit ? data : { ...data, createdByUid: me.uid, addedAt: nowTs() },
-      () => edit ? updateDoc(ref, { ...data, upd: serverTimestamp() }) : setDoc(ref, { ...data, addedAt: serverTimestamp(), createdByUid: me.uid, upd: serverTimestamp() }),
-      'No se pudo guardar el gasto');
+    if (editRecId) {           // plantilla de un gasto fijo
+      const { date, ...rest } = data;
+      const ok = await updateRec(g.id, editRecId, { ...rest, freq: repFreq, anchor: anchorOf(date), next: date });
+      if (ok) { closeModal('m-exp'); toast('🔁 Gasto fijo actualizado'); runRecurring(g.id, true); }
+      return;
+    }
+    const edit = editExpenseId, e = edit ? g.expenses.find(x => x.id === edit) : null;
+    if (edit && e && e.recId && recOf(g, e.recId)) { pendSave = { gid: g.id, id: edit, data, recId: e.recId }; openModal('m-rec-scope'); return; }
+    if (!edit && repOn) { await createRec(g, data); closeModal('m-exp'); return; }
+    writeExpense(g.id, edit, data);
     closeModal('m-exp'); toast(edit ? '✏️ Gasto actualizado' : '✅ Gasto añadido');
   } catch (e) { setMsg('ae-msg', 'No se pudo guardar: ' + (e.code || e.message), 'err'); }
   finally { btn.disabled = false; }
+}
+function writeExpense(gid, edit, data, forcedId, more) {
+  const ref = edit ? doc(db, 'groups', gid, 'expenses', edit) : (forcedId ? doc(db, 'groups', gid, 'expenses', forcedId) : doc(collection(db, 'groups', gid, 'expenses')));
+  const extra = more || {};
+  // Se pinta al momento (también sin cobertura); Firestore lo sube en cuanto pueda
+  fireWrite(gid, 'e', ref.id, edit ? data : { ...data, ...extra, createdByUid: me.uid, addedAt: nowTs() },
+    () => edit ? updateDoc(ref, { ...data, upd: serverTimestamp() }) : setDoc(ref, { ...data, ...extra, addedAt: serverTimestamp(), createdByUid: me.uid, upd: serverTimestamp() }),
+    'No se pudo guardar el gasto');
+  return ref.id;
+}
+async function saveRecScope(all) {
+  const p = pendSave; closeModal('m-rec-scope'); if (!p) return;
+  pendSave = null;
+  writeExpense(p.gid, p.id, p.data);
+  if (all) { const { date, ...rest } = p.data; await updateRec(p.gid, p.recId, rest); toast('✏️ Cambiado este y los siguientes'); }
+  else toast('✏️ Gasto actualizado (solo este)');
+  closeModal('m-exp');
+}
+async function createRec(g, data) {
+  const rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const { date, ...rest } = data, anchor = anchorOf(date), hoy = tod();
+  const primero = date <= hoy;
+  const tpl = { id: rid, ...rest, freq: repFreq, anchor, next: primero ? nextDate(date, repFreq, anchor) : date, active: true, createdByUid: me.uid, createdAt: Date.now() };
+  if (primero) writeExpense(g.id, null, data, recDocId(rid, date), { recId: rid });
+  try { await updateDoc(doc(db, 'groups', g.id), { recs: arrayUnion(tpl) }); toast(primero ? '🔁 Gasto fijo creado · ' + freqTxt(tpl, date).toLowerCase() : '🔁 Se apuntará solo el ' + shortDate(date)); }
+  catch (e) { console.error(e); toast('⚠️ No se pudo guardar el gasto fijo' + (e && e.code === 'permission-denied' ? ' (sin permiso)' : '')); }
+}
+// Cambia (o borra, con patch null) una plantilla, leyendo el grupo en una transacción
+async function updateRec(gid, rid, patch) {
+  try {
+    await runTransaction(db, async tx => {
+      const ref = doc(db, 'groups', gid), s = await tx.get(ref); if (!s.exists()) return;
+      const recs = (s.data().recs || []).map(r => r && r.id === rid ? (patch ? { ...r, ...patch } : { ...r, active: false }) : r);
+      tx.update(ref, { recs });
+    });
+    return true;
+  } catch (e) { console.error(e); toast(navigator.onLine ? '⚠️ No se pudo guardar el gasto fijo' : '📶 Necesitas conexión para cambiar un gasto fijo'); return false; }
+}
+let recShown = null;
+function openRec(rid) {
+  const g = grp(); if (!g) return; const r = recOf(g, rid); if (!r) return; recShown = rid;
+  const shx = sharesOf(r);
+  const reparto = shx ? Object.keys(shx).map(u => esc(g.nameOf[u] || 'Antiguo miembro') + ' ' + fmtC(shx[u])).join(' · ')
+    : 'A partes iguales entre ' + (r.splitAmongUids || []).filter(u => g.uids.includes(u)).map(u => esc(g.nameOf[u])).join(', ');
+  $('rec-title').textContent = r.desc || 'Gasto fijo';
+  $('rec-body').innerHTML = '<div class="rec-det">' +
+    '<div><span>Importe</span><b>' + fmtC(r.amount) + '</b></div>' +
+    '<div><span>Cuándo</span><b>' + esc(freqTxt(r)) + '</b></div>' +
+    '<div><span>Próxima vez</span><b>' + esc(shortDate(r.next)) + '</b></div>' +
+    '<div><span>Paga</span><b>' + esc(g.nameOf[r.paidByUid] || 'Antiguo miembro') + '</b></div>' +
+    '<div class="rec-rep"><span>Reparto</span><b>' + reparto + '</b></div></div>';
+  openModal('m-rec');
+}
+function editRec() { const id = recShown; closeModal('m-rec'); if (id) setTimeout(() => openRecEdit(id), 150); }
+async function stopRec() {
+  const g = grp(), id = recShown; if (!g || !id) return;
+  closeModal('m-rec');
+  if (await updateRec(g.id, id, null)) toast('Ya no se repite. Lo apuntado se queda.');
+}
+function recBlockHtml(g) {
+  const recs = recsOf(g); if (!recs.length) return '';
+  const mes = recs.reduce((a, r) => a + monthlyOf(r), 0);
+  let h = '<div class="rec-blk"><div class="rec-hd"><span class="rec-h">' + ico('repeat', 17) + 'Gastos fijos</span><span class="rec-m">' + fmt(mes) + ' / mes</span></div><div class="rec-list">';
+  recs.slice().sort((a, b) => String(a.next).localeCompare(String(b.next))).forEach(r => {
+    h += '<button type="button" class="rec-it" onclick="openRec(\'' + r.id + '\')">' + catIcon(r.category, 38) +
+      '<span class="rec-main"><span class="rec-nm">' + esc(r.desc || 'Gasto fijo') + '</span><span class="rec-fq">' + esc(freqTxt(r)) + (sharesOf(r) ? ' · por importes' : '') + '</span></span>' +
+      '<span class="rec-r"><b>' + fmt(r.amount) + '</b><small>' + esc(shortDate(r.next)) + '</small></span></button>';
+  });
+  return h + '</div></div>';
+}
+// Apunta los fijos que tocan (de cualquier miembro, sin duplicar: id fijo por fecha + transacción)
+const RECRUN = {};
+const recDue = g => ((g && g.recs) || []).some(r => r && r.active !== false && r.next && r.next <= tod());
+function queueRecurring(gid) { if (!RECRUN[gid] || Date.now() - RECRUN[gid] > 60000) runRecurring(gid); }
+async function runRecurring(gid, force) {
+  if (!me || !RAW[gid] || (!force && !recDue(RAW[gid])) || !navigator.onLine) return;
+  RECRUN[gid] = Date.now();
+  let hechos = 0;
+  try {
+    await runTransaction(db, async tx => {
+      hechos = 0;
+      const gref = doc(db, 'groups', gid), gs = await tx.get(gref); if (!gs.exists()) return;
+      const gd = gs.data(); if (!(gd.memberUids || []).includes(me.uid)) return;
+      const hoy = tod(), plan = [];
+      const recs = (gd.recs || []).map(r => {
+        if (!r || r.active === false || !r.next) return r;
+        let n = r.next, c = 0;
+        while (n && n <= hoy && c < 24) { plan.push({ r, date: n }); n = nextDate(n, r.freq, r.anchor); c++; }
+        return n === r.next ? r : { ...r, next: n };
+      });
+      if (!plan.length) return;
+      const refs = plan.map(p => doc(db, 'groups', gid, 'expenses', recDocId(p.r.id, p.date)));
+      const ex = await Promise.all(refs.map(rf => tx.get(rf)));
+      plan.forEach((p, i) => {
+        if (ex[i].exists()) return;
+        const r = p.r;
+        tx.set(refs[i], { amount: r.amount, desc: r.desc || 'Gasto fijo', category: r.category || 'otros', paidByUid: r.paidByUid, splitAmongUids: r.splitAmongUids || [],
+          splitMode: r.splitMode || 'iguales', shares: r.shares || null, date: p.date, recId: r.id, addedAt: serverTimestamp(), createdByUid: r.createdByUid || me.uid, upd: serverTimestamp() });
+        hechos++;
+      });
+      tx.update(gref, { recs });
+    });
+    if (hechos) { ensureLoaded(gid); }   // para recalcular su resumen
+  } catch (e) { console.warn('gastos fijos', e); }
 }
 function askDel(id) { pDelId = id; openModal('m-del'); }
 async function confirmDel() {
@@ -4135,6 +4493,7 @@ function watchGroups() {
     Object.keys(RAW).forEach(gid => {
       if (isLoaded(gid)) queueSum(gid);                  // cambió el grupo (miembros, vínculos…) → revisar resumen
       else if (!sumValid(RAW[gid])) ensureLoaded(gid);  // sin resumen válido → se baja para crearlo
+      if (recDue(RAW[gid]) && !snap.metadata.fromCache) queueRecurring(gid);   // gastos fijos que ya tocan
     });
     if (!navigator.onLine) setSync('err', 'Sin conexión · se guardará al volver');
     else if (snap.metadata.hasPendingWrites) setSync('syn', 'Guardando…');
@@ -4293,7 +4652,7 @@ function firstReady() { waitingFirst = false; showOnly('app'); NAV = []; navBack
 // Arranque
 // ════════════════════════════════════════════
 setTheme(curTheme());
-Object.assign(window, { moreExps, goBack,
+Object.assign(window, { moreExps, goBack, setSplitMode, toggleRep, setRepFreq, paintRep, saveRecScope, openRec, editRec, stopRec,
   goTab, closeGroup, openGroup, switchTab, openModal, closeModal, closeOut,
   openAddExpense, openEditExpense, saveExpense, askDel, confirmDel,
   setHomeStyle, setHomeGidFromSettings, setHomeGid, openHomeGrp, addExpenseHome, toggleSaldoView,
