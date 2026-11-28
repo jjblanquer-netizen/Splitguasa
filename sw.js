@@ -1,14 +1,12 @@
-// SplitGuasa Service Worker — sirve a la versión 1 (index.html) y a la 2 (splitguasa-v2.html)
+// SplitGuasa Service Worker — app nueva en index.html; la antigua queda en v1.html
 // Regla de oro: NUNCA tocar Firebase (Firestore, Auth, Google). Solo se cachean
 // los archivos propios de la app, las fuentes y el SDK de Firebase (versión fija).
-const CACHE = 'splitguasa-v95';
+const CACHE = 'splitguasa-v96';
 const BASE = '/Splitguasa/';
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
-  BASE + 'splitguasa-v2.html',
   BASE + 'manifest-v2.json',
-  BASE + 'manifest-app.json',
   BASE + 'icon-192.png',
   BASE + 'icon-512.png'
 ];
@@ -65,8 +63,11 @@ self.addEventListener('fetch', function (e) {
   }
   if (u.pathname.indexOf(BASE) !== 0) return;
 
-  // index-firebase.html es una REDIRECCIÓN: nunca de caché (las apps antiguas instaladas arrancan ahí)
-  if (u.pathname.indexOf('index-firebase.html') !== -1) { e.respondWith(fetch(req, { cache: 'no-store' })); return; }
+  // Redirecciones (index-firebase.html, splitguasa-v2.html): nunca de caché; sin conexión, a la app
+  if (u.pathname.indexOf('index-firebase.html') !== -1 || u.pathname.indexOf('splitguasa-v2.html') !== -1) {
+    e.respondWith(fetch(req, { cache: 'no-store' }).catch(function () { return caches.match(BASE); }));
+    return;
+  }
 
   // Fondos: caché primero (son grandes y no cambian)
   if (u.pathname.indexOf('/backgrounds/') !== -1) { e.respondWith(cacheFirst(req)); return; }
@@ -80,7 +81,7 @@ self.addEventListener('fetch', function (e) {
         .catch(function () {
           return caches.match(req, { ignoreSearch: true }).then(function (hit) {
             if (hit) return hit;
-            return caches.match(u.pathname.indexOf('splitguasa-v2') !== -1 ? BASE + 'splitguasa-v2.html' : BASE);
+            return caches.match(BASE);
           });
         })
     );
