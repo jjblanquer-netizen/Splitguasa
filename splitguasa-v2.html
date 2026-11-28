@@ -1716,22 +1716,6 @@ body.light .btn-google { border: 1px solid var(--border); }
     </div>
 
     <div class="sec-lbl" style="margin-top:18px">Grupos</div>
-    <div class="card" onclick="openNewGroup()" style="cursor:pointer;display:flex;align-items:center;gap:12px;margin-bottom:9px">
-      <div style="width:42px;height:42px;border-radius:12px;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc);font-size:22px;font-weight:700">+</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700;font-size:15px;color:var(--txt)">Crear nuevo grupo</div>
-        <div style="font-size:12px;color:var(--muted2);margin-top:1px">Empieza a compartir gastos</div>
-      </div>
-      <span style="color:var(--muted);font-size:20px;flex-shrink:0">›</span>
-    </div>
-    <div class="card" onclick="openJoin()" style="cursor:pointer;display:flex;align-items:center;gap:12px;margin-bottom:9px">
-      <div style="width:42px;height:42px;border-radius:12px;background:rgba(129,140,248,.14);border:1px solid rgba(129,140,248,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc4);font-size:19px">🔑</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700;font-size:15px;color:var(--txt)">Unirse con código</div>
-        <div style="font-size:12px;color:var(--muted2);margin-top:1px">Entra en el grupo de un amigo</div>
-      </div>
-      <span style="color:var(--muted);font-size:20px;flex-shrink:0">›</span>
-    </div>
     <div class="card" onclick="openHideGroups()" style="cursor:pointer;display:flex;align-items:center;gap:12px">
       <div style="width:42px;height:42px;border-radius:12px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc2)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
@@ -1932,7 +1916,7 @@ body.light .btn-google { border: 1px solid var(--border); }
   <div class="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" id="lnk-title">Nuevo vínculo</div>
-    <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px">Quienes comparten cartera en este grupo. Liquidan como uno solo.</p>
+    <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px">Un vínculo es una pareja, grupo de amigos o una familia que unifican sus gastos en un pagador.</p>
     <div class="sec-lbl" style="margin-top:0">Quiénes</div>
     <div id="lnk-people" class="chip-wrap" style="margin-bottom:6px"></div>
     <div id="lnk-warn" style="font-size:11.5px;color:var(--muted);margin-bottom:16px"></div>
@@ -2068,8 +2052,7 @@ body.light .btn-google { border: 1px solid var(--border); }
       </label>
       <div id="lnk-list" style="margin-bottom:6px"></div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:11.5px;color:var(--muted2);line-height:1.5">
-        <b style="color:var(--txt2)">Quienes comparten cartera en este grupo.</b>
-        Entre ellos no hay deudas, y liquidan como uno solo. Una pareja, o los del coche.
+        Un vínculo es una pareja, grupo de amigos o una familia que unifican sus gastos en un pagador.
       </div>
     </div>
     <div class="field">
@@ -2094,7 +2077,7 @@ body.light .btn-google { border: 1px solid var(--border); }
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120260157</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261305</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2745,11 +2728,12 @@ let ultimoHtmlHome = '', ultimoGidAnimado = null;
 function homeStyle() {
   let elegido = null; try { elegido = localStorage.getItem('sg_home'); } catch (e) {}
   if (elegido === 'avanzada' || elegido === 'clasica') return elegido;
-  return (visibleGroups().length === 1) ? 'avanzada' : 'clasica';
+  return 'avanzada';
 }
 function setHomeStyle(estilo) {
   const v = (estilo === 'avanzada') ? 'avanzada' : 'clasica';
   try { localStorage.setItem('sg_home', v); } catch (e) {}
+  resetFilters();
   updateHomeButtons(v); buildHomeGidSelect(); ultimoHtmlHome = ''; renderHome();
   toast(v === 'avanzada' ? '✨ Inicio avanzado' : '📋 Inicio clásico');
 }
@@ -2766,14 +2750,14 @@ function buildHomeGidSelect() {
   const act = homeGid();
   sel.innerHTML = vis.map(g => '<option value="' + g.id + '"' + (g.id === act ? ' selected' : '') + '>' + esc(g.emoji + ' ' + g.name) + '</option>').join('');
 }
-function setHomeGidFromSettings(gid) { try { localStorage.setItem('sg_home_gid', gid); } catch (e) {} ultimoHtmlHome = ''; toast('✅ Grupo de inicio cambiado'); }
+function setHomeGidFromSettings(gid) { resetFilters(); try { localStorage.setItem('sg_home_gid', gid); } catch (e) {} ultimoHtmlHome = ''; toast('✅ Grupo de inicio cambiado'); }
 function homeGid() {
   const vis = visibleGroups(); if (!vis.length) return null;
   let guardado = ''; try { guardado = localStorage.getItem('sg_home_gid') || ''; } catch (e) {}
   if (guardado && vis.some(g => g.id === guardado)) return guardado;
   return grupoMasReciente(vis).id;
 }
-function setHomeGid(gid) { try { localStorage.setItem('sg_home_gid', gid); } catch (e) {} closeModal('m-home-grp'); ultimoHtmlHome = ''; renderHome(); }
+function setHomeGid(gid) { resetFilters(); try { localStorage.setItem('sg_home_gid', gid); } catch (e) {} closeModal('m-home-grp'); ultimoHtmlHome = ''; renderHome(); }
 function grupoMasReciente(lista) {
   let mejor = lista[0], mejorT = -1;
   lista.forEach(g => g.expenses.forEach(e => { const t = e.addedMs || new Date(e.date || 0).getTime(); if (t > mejorT) { mejorT = t; mejor = g; } }));
@@ -2963,13 +2947,16 @@ function bloqueUltimos(g) {
   exps.forEach(e => { h += '<div class="hv-mov"><div class="hv-fico">' + catBy(e.category).e + '</div><div class="hv-ftxt"><div class="hv-fd">' + esc(e.desc || 'Sin descripción') + '</div><div class="hv-fs">Pagó ' + esc(e.paidBy || '?') + ' · ' + niceDate(e.date) + '</div></div><div class="hv-fe">' + fmt(Number(e.amount) || 0) + '</div></div>'; });
   return h + '</div></div>';
 }
+function bloqueAcciones() {
+  return '<div style="display:flex;gap:9px;padding:14px 16px 18px"><button class="btn-secondary" style="flex:1" onclick="openNewGroup()">+ Crear grupo</button><button class="btn-secondary" style="flex:1" onclick="openJoin()">🔑 Unirse con código</button></div>';
+}
 function renderHomeAvanzada() {
   const cont = $('home-avanzada'); if (!cont) return;
   const vis = visibleGroups();
   if (!vis.length) { const h0 = bloqueCabecera() + (allGroups().length ? '<div class="empty" style="padding:40px 20px"><div class="empty-icon">🙈</div><p>Tienes todos tus grupos ocultos.</p></div>' : emptyGroupsHtml()); if (h0 !== ultimoHtmlHome) { ultimoHtmlHome = h0; cont.innerHTML = h0; } return; }
   const gid = homeGid(), g = vis.find(x => x.id === gid) || vis[0];
   const animar = (g.id !== ultimoGidAnimado);
-  const h = bloqueCabecera() + bloqueHola() + bloqueBanner(g, vis.length, animar) + bloqueSaldo(g) + bloqueCifras(g) + bloqueCategorias(g) + bloquePodio(g) + bloqueUltimos(g) + '<div style="height:90px"></div>';
+  const h = bloqueCabecera() + bloqueHola() + bloqueBanner(g, vis.length, animar) + bloqueSaldo(g) + bloqueCifras(g) + bloqueCategorias(g) + bloquePodio(g) + bloqueUltimos(g) + bloqueAcciones() + '<div style="height:90px"></div>';
   if (h === ultimoHtmlHome && cont.innerHTML) return;
   ultimoHtmlHome = h; ultimoGidAnimado = g.id;
   cont.innerHTML = h;
@@ -2997,11 +2984,15 @@ function openHomeGrp() {
 // ════════════════════════════════════════════
 // FILTROS POR GRUPO (Actividad e Informe)
 // ════════════════════════════════════════════
-function getF(k) { let f = ''; try { f = localStorage.getItem(k) || ''; } catch (e) {} return (f && visibleGroups().some(g => g.id === f)) ? f : ''; }
-function setF(k, gid) { try { if (gid) localStorage.setItem(k, gid); else localStorage.removeItem(k); } catch (e) {} }
-const actFilter = () => getF('sg_act_grp'), repFilter = () => getF('sg_rep_grp');
-function setActFilter(gid) { setF('sg_act_grp', gid); closeModal('m-act-filter'); renderActivity(); }
-function setRepFilter(gid) { setF('sg_rep_grp', gid); closeModal('m-rep-filter'); renderReport(); }
+// Elección hecha en esta sesión: null = por defecto, 'all' = todos, o un id de grupo.
+// Por defecto: en Inicio avanzada, el grupo que estás viendo; en clásica, todos.
+let actSel = null, repSel = null;
+function defaultFilter() { return homeStyle() === 'avanzada' ? (homeGid() || '') : ''; }
+function resolveF(sel) { if (sel === 'all') return ''; if (sel && visibleGroups().some(g => g.id === sel)) return sel; return defaultFilter(); }
+function resetFilters() { actSel = null; repSel = null; }
+const actFilter = () => resolveF(actSel), repFilter = () => resolveF(repSel);
+function setActFilter(gid) { actSel = gid || 'all'; closeModal('m-act-filter'); renderActivity(); }
+function setRepFilter(gid) { repSel = gid || 'all'; closeModal('m-rep-filter'); renderReport(); }
 const actGroups = () => { const f = actFilter(), v = visibleGroups(); return f ? v.filter(g => g.id === f) : v; };
 const repGroups = () => { const f = repFilter(), v = visibleGroups(); return f ? v.filter(g => g.id === f) : v; };
 function filterListHtml(actual, icon, setter, subOf) {
