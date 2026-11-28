@@ -1670,6 +1670,31 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
   opacity:0;pointer-events:none;transform:translate(-30px,-50%) scale(.7);transition:background .12s,color .12s}
 .sw-back.ready{background:var(--acc);color:#0a0b0f;border-color:transparent}
 @media (prefers-reduced-motion:reduce){.sw-back{transition:none}}
+/* Sin barra de scroll visible (se sigue pudiendo desplazar) */
+#home-avanzada,#login,.sheet,.modal-bg,.sb{scrollbar-width:none;-ms-overflow-style:none}
+#home-avanzada::-webkit-scrollbar,#login::-webkit-scrollbar,.sheet::-webkit-scrollbar,.modal-bg::-webkit-scrollbar{display:none}
+
+/* Cabecera de Inicio: acceso a Ajustes */
+.hdr-gear{flex-shrink:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  background:var(--s2);border:1px solid var(--border);color:var(--txt2);cursor:pointer;transition:transform .12s,color .12s}
+.hdr-gear:active{transform:scale(.92)}
+.hdr-gear:hover{color:var(--acc)}
+/* Barra inferior: avatar del usuario (Perfil) */
+.nav-av{width:26px;height:26px;margin:-2px 0;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:var(--ff-head);font-weight:800;font-size:11px;color:#0a0b0f;background:var(--acc);box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.nav-me.on .nav-av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+/* Perfil: lista de grupos */
+.pf-grp{display:flex;align-items:center;gap:12px;padding:12px 13px;margin-bottom:8px;border-radius:16px;background:var(--surface);border:1px solid var(--border);cursor:pointer}
+.pf-grp:active{transform:scale(.985)}
+.pf-gico{width:44px;height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.pf-gmain{flex:1;min-width:0}
+.pf-gname{font-family:var(--ff-head);font-weight:800;font-size:15.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-gmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted2)}
+.pf-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:7px;background:var(--s2);border:1px solid var(--border);font-weight:700;font-size:10.5px;color:var(--txt2)}
+.pf-tag.own{color:var(--acc2);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.1)}
+.pf-bal{text-align:right;font-family:var(--ff-head);font-weight:800;font-size:15px;white-space:nowrap;flex-shrink:0}
+.pf-bal small{display:block;font-family:var(--ff-body);font-weight:500;font-size:10.5px;color:var(--muted);margin-top:1px}
+.pf-chev{color:var(--muted);font-size:20px;flex-shrink:0}
 
 </style>
 <script>
@@ -1765,7 +1790,7 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
 
   <!-- ══ HOME CLÁSICA ══ -->
   <div id="home-clasica">
-    <div class="home-hdr" style="display:flex;align-items:flex-start;justify-content:space-between"><div><h1>SplitGuasa 💸</h1><p>Un Lannister siempre paga sus deudas</p></div><span onclick="openModal('m-about')" style="font-family:var(--ff-head);font-size:11px;font-weight:700;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:4px 10px;border-radius:8px;cursor:pointer;margin-top:4px;flex-shrink:0;transition:color .15s;" onmouseover="this.style.color='var(--acc)'" onmouseout="this.style.color='var(--muted)'">v2.0</span></div>
+    <div class="home-hdr" style="display:flex;align-items:flex-start;justify-content:space-between"><div><h1>SplitGuasa 💸</h1><p>Un Lannister siempre paga sus deudas</p></div><button class="hdr-gear" onclick="goTab('settings')" aria-label="Ajustes" title="Ajustes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <div id="greeting" style="display:none;padding:0 16px 10px;">
       <div style="font-family:var(--ff-head);font-size:20px;font-weight:800;color:var(--txt)">Hola, <span id="greeting-name" style="color:var(--acc)"></span> 👋</div>
     </div>
@@ -1853,13 +1878,13 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
 </div>
 
 <!-- ══ AJUSTES ══ -->
-<div class="scr" id="scr-settings">
+<!-- ══ PERFIL ══ -->
+<div class="scr" id="scr-profile">
   <div class="topbar">
-    <button class="btn-back" onclick="goTab('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
-    <span class="topbar-title">Ajustes</span>
+    <span class="topbar-title" style="padding-left:4px">Mi perfil</span>
   </div>
   <div class="sb">
-    <div class="sec-lbl" style="margin-top:6px">Tu perfil</div>
+    <div class="sec-lbl" style="margin-top:6px">Tu cuenta</div>
     <div class="profile-card" id="settings-me-card">
       <div style="display:flex;align-items:center;gap:13px">
         <div id="settings-me-avatar" class="avatar" style="width:54px;height:54px;flex-shrink:0;font-size:21px"></div>
@@ -1880,7 +1905,32 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
       </div>
     </div>
 
-    <div class="sec-lbl" style="margin-top:18px">Sincronización</div>
+    <div id="pf-stats" class="stats-grid cols3" style="margin-top:12px"></div>
+    <div class="sec-lbl" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between"><span>Tus grupos</span><span id="pf-gcount" style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)"></span></div>
+    <div id="pf-groups"></div>
+    <div class="sec-lbl" style="margin-top:18px">Historial</div>
+    <div class="card" onclick="openHistory()" style="cursor:pointer;display:flex;align-items:center;gap:12px">
+      <div style="width:42px;height:42px;border-radius:12px;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;font-size:15px;color:var(--txt)">Mi actividad</div>
+        <div id="history-sub" style="font-size:12px;color:var(--muted2);margin-top:1px">Todo lo que has hecho en la app</div>
+      </div>
+      <span style="color:var(--muted);font-size:20px;flex-shrink:0">›</span>
+    </div>
+
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<div class="scr" id="scr-settings">
+  <div class="topbar">
+    <button class="btn-back" onclick="goBack()" aria-label="Volver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <span class="topbar-title">Ajustes</span>
+  </div>
+  <div class="sb">
+    <div class="sec-lbl" style="margin-top:6px">Sincronización</div>
     <div class="card" style="display:flex;align-items:center;gap:12px">
       <div class="sdot" id="sdot" style="flex-shrink:0"></div>
       <div style="flex:1;min-width:0">
@@ -1958,18 +2008,6 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
       </div>
     </div>
 
-    <div class="sec-lbl" style="margin-top:18px">Historial</div>
-    <div class="card" onclick="openHistory()" style="cursor:pointer;display:flex;align-items:center;gap:12px">
-      <div style="width:42px;height:42px;border-radius:12px;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      </div>
-      <div style="flex:1;min-width:0">
-        <div style="font-weight:700;font-size:15px;color:var(--txt)">Mi actividad</div>
-        <div id="history-sub" style="font-size:12px;color:var(--muted2);margin-top:1px">Todo lo que has hecho en la app</div>
-      </div>
-      <span style="color:var(--muted);font-size:20px;flex-shrink:0">›</span>
-    </div>
-
     <div class="sec-lbl" style="margin-top:18px">Compartir</div>
     <div class="card" onclick="shareApp()" style="cursor:pointer;display:flex;align-items:center;gap:12px;margin-bottom:9px">
       <div style="width:42px;height:42px;border-radius:12px;background:rgba(129,140,248,.14);border:1px solid rgba(129,140,248,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--acc4)">
@@ -2007,7 +2045,7 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
   <div class="nav-item on" data-tab="home" onclick="goTab('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></div>
   <div class="nav-item" data-tab="activity" onclick="goTab('activity')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Actividad</span></div>
   <div class="nav-item" data-tab="report" onclick="goTab('report')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Informe</span></div>
-  <div class="nav-item" data-tab="settings" onclick="goTab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></div>
+  <div class="nav-item nav-me" data-tab="profile" onclick="goTab('profile')"><span class="nav-av" id="nav-av" aria-hidden="true"></span><span>Perfil</span></div>
 </nav>
 
 </div><!-- /#app -->
@@ -2307,7 +2345,7 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261504</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261525</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2651,6 +2689,8 @@ function goTab(tab) {
   if (tab === 'activity') renderActivity();
   if (tab === 'report')   renderReport();
   if (tab === 'home')     { ultimoHtmlHome = ''; renderHome(); }
+  if (tab === 'profile')  renderProfile();
+  paintNavAvatar();
   if (tab === 'settings') { updateThemeButtons(curTheme()); renderSettingsMe(); paintSyncState(); updateHomeButtons(homeStyle()); buildHomeGidSelect(); paintHiddenCount(); paintOnbSetting(); }
 }
 function setActiveNav(tab) { document.querySelectorAll('.bnav .nav-item').forEach(el => el.classList.toggle('on', el.dataset.tab === tab)); }
@@ -2667,7 +2707,9 @@ function scheduleRender() {
     if (s === 'home') renderHome();
     else if (s === 'activity') renderActivity();
     else if (s === 'report') renderReport();
-    else if (s === 'settings') { renderSettingsMe(); paintHiddenCount(); }
+    else if (s === 'settings') { paintHiddenCount(); }
+    else if (s === 'profile') renderProfile();
+    paintNavAvatar();
     if ($('m-history') && $('m-history').classList.contains('on')) renderHistory();
     else if (s === 'grp') {
       if (!curGid || !RAW[curGid]) { toast('Ya no estás en ese grupo'); goTab('home'); return; }
@@ -2731,6 +2773,8 @@ const ICO = {
   receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
   trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  crown: '<path d="M2 18h20"/><path d="m3 15 2-9 5 5 2-6 2 6 5-5 2 9z"/>',
+  eyeoff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/>',
 };
 const ico = (k, s) => '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
 function statBox(icon, lbl, val) { return '<div class="stat-box sbx"><div class="stat-lbl">' + lbl + '</div><div class="sbx-row"><span class="sbx-ico">' + ico(icon, 18) + '</span><span class="stat-val">' + val + '</span></div></div>'; }
@@ -3153,7 +3197,7 @@ function saldoView() { try { return localStorage.getItem('sg_saldo') === 'yo' ? 
 function toggleSaldoView() { const v = (saldoView() === 'familia') ? 'yo' : 'familia'; try { localStorage.setItem('sg_saldo', v); } catch (e) {} ultimoHtmlHome = ''; renderHome(); }
 function bloqueCabecera() {
   return '<div class="home-hdr" style="display:flex;align-items:flex-start;justify-content:space-between"><div><h1>SplitGuasa 💸</h1><p>Un Lannister siempre paga sus deudas</p></div>' +
-    '<span onclick="openModal(\'m-about\')" style="font-family:var(--ff-head);font-size:11px;font-weight:700;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:4px 10px;border-radius:8px;cursor:pointer;margin-top:4px;flex-shrink:0">v2.0</span></div>';
+    '<button class="hdr-gear" onclick="goTab(\'settings\')" aria-label="Ajustes" title="Ajustes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>';
 }
 function bloqueHola() {
   if (!me) return '';
@@ -3541,6 +3585,38 @@ function updateThemeButtons(theme) {
   const dk = $('theme-dark-btn'), lt = $('theme-light-btn');
   if (dk) dk.className = 'theme-btn' + (theme === 'dark' ? ' on' : '');
   if (lt) lt.className = 'theme-btn' + (theme === 'light' ? ' on' : '');
+}
+// ── PERFIL: tu cuenta, tus grupos (creados / en los que estás) e historial ──
+function paintNavAvatar() {
+  const a = $('nav-av'); if (!a || !me) return;
+  const t = ini(me.displayName || '?');
+  if (a.textContent !== t) a.textContent = t;
+  if (a.style.background !== me.photoColor) a.style.background = me.photoColor || 'var(--acc)';
+}
+function renderProfile() {
+  if (!me) return;
+  renderSettingsMe(); paintNavAvatar();
+  const all = allGroups(), mios = all.filter(g => g.ownerUid === me.uid).length, ocultos = all.filter(g => isGroupHidden(g.id)).length;
+  $('pf-stats').innerHTML = statBox('users', 'Grupos', all.length) + statBox('crown', 'Creados', mios) + statBox('eyeoff', 'Ocultos', ocultos);
+  $('pf-gcount').textContent = all.length ? (mios + ' creado' + (mios === 1 ? '' : 's') + ' por ti') : '';
+  const c = $('pf-groups');
+  if (!all.length) { c.innerHTML = '<div class="card" style="text-align:center;color:var(--muted2);font-size:13.5px;padding:18px">Aún no estás en ningún grupo.<div style="display:flex;gap:8px;margin-top:12px"><button class="btn-primary" style="flex:1" onclick="openNewGroup()">+ Crear grupo</button><button class="btn-secondary bt2" style="flex:1" onclick="openJoin()">🔑 Unirse</button></div></div>'; return; }
+  const orden = all.slice().sort((a, b) => (b.ownerUid === me.uid) - (a.ownerUid === me.uid) || tsOf(a.raw.createdAt) - tsOf(b.raw.createdAt));
+  let h = '';
+  orden.forEach(g => {
+    const owner = g.ownerUid === me.uid, hid = isGroupHidden(g.id), u = myUnit(g);
+    const b = u ? computeBals(g).find(x => x.key === u.key) : null, net = b ? b.net : 0;
+    const bal = Math.abs(net) < 0.005 ? '<div class="pf-bal" style="color:var(--muted2)">En paz</div>'
+      : '<div class="pf-bal" style="color:' + (net > 0 ? 'var(--acc)' : 'var(--acc3)') + '">' + (net > 0 ? '+' : '-') + fmt(Math.abs(net)) + '<small>' + (net > 0 ? (u.isFam ? 'os deben' : 'te deben') : (u.isFam ? 'debéis' : 'debes')) + '</small></div>';
+    h += '<div class="pf-grp" role="button" tabindex="0" onclick="openGroup(\'' + g.id + '\',\'gastos\')">' +
+      '<div class="pf-gico">' + esc(g.emoji) + '</div>' +
+      '<div class="pf-gmain"><div class="pf-gname">' + esc(g.name) + '</div><div class="pf-gmeta">' +
+        (owner ? '<span class="pf-tag own">' + ico('crown', 12) + 'Creador</span>' : '<span class="pf-tag">Miembro</span>') +
+        (hid ? '<span class="pf-tag">' + ico('eyeoff', 12) + 'Oculto</span>' : '') +
+        '<span>' + g.uids.length + ' persona' + (g.uids.length === 1 ? '' : 's') + '</span></div></div>' +
+      bal + '<span class="pf-chev">›</span></div>';
+  });
+  c.innerHTML = h;
 }
 function renderSettingsMe() {
   if (!me) return;
@@ -4067,7 +4143,7 @@ function stopAll() {
 //  Orden al volver: cierra la ventana abierta → sale del grupo → pantalla anterior → Inicio.
 // ════════════════════════════════════════════
 let NAV = [], navBack = false, backArmed = false;
-const SCREENS = ['home', 'activity', 'report', 'settings', 'grp'];
+const SCREENS = ['home', 'activity', 'report', 'profile', 'settings', 'grp'];
 function navKey() { const s = curScreen(); return s === 'grp' ? (curGid ? 'grp:' + curGid : '') : s; }
 function navPush(k) {
   if (navBack || !k || !document.querySelector('.scr.on') || $('app').style.display === 'none') return;
@@ -4202,7 +4278,7 @@ function firstReady() { waitingFirst = false; showOnly('app'); NAV = []; navBack
 // Arranque
 // ════════════════════════════════════════════
 setTheme(curTheme());
-Object.assign(window, { moreExps,
+Object.assign(window, { moreExps, goBack,
   goTab, closeGroup, openGroup, switchTab, openModal, closeModal, closeOut,
   openAddExpense, openEditExpense, saveExpense, askDel, confirmDel,
   setHomeStyle, setHomeGidFromSettings, setHomeGid, openHomeGrp, addExpenseHome, toggleSaldoView,
