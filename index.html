@@ -1805,6 +1805,85 @@ body.light .bnav{background:rgba(255,255,255,.72)}
 .ord-btn:disabled{opacity:.3;cursor:default}
 .av-mini.av-more{background:var(--s3);color:var(--txt2);font-size:10.5px}.group-card .group-total{white-space:nowrap}
 
+/* ── MODO MARINO (azul marino, como MoneyGuasa) ── */
+body.marino {
+  --bg:      #0b1523;
+  --surface: #111f30;
+  --s2:      #172840;
+  --s3:      #1e324d;
+  --border:  #263b56;
+  --txt:     #eef3f9;
+  --txt2:    #c3cfdd;
+  --muted:   #6f84a0;
+  --muted2:  #97a9c0;
+}
+html.pre-marino body { background: #0b1523; }
+body.marino .banner { background: linear-gradient(135deg, #0f2a3a 0%, #13284a 100%); }
+body.marino .profile-card { background: linear-gradient(135deg, #12324a 0%, #1a3563 100%); }
+body.marino .inst-marca { background: radial-gradient(120% 90% at 50% 0%, rgba(94,234,212,.16) 0%, rgba(94,234,212,0) 62%), linear-gradient(180deg, #16283f 0%, var(--surface) 100%); }
+body.marino .bnav { background: rgba(13,26,44,.74); }
+@supports (background:color-mix(in srgb,red 50%,transparent)){ body.marino .bnav{ background: color-mix(in srgb, var(--surface) 74%, transparent); } }
+body.marino .ban-item + .ban-item { border-left-color: rgba(255,255,255,.08); }
+
+/* ── Inicio clásico: cabecera de grupos ── */
+.gh-row{display:flex;align-items:center;gap:8px;margin:6px 0 12px}
+.gh-t{flex:1;margin:0;font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt)}
+.gh-filter select{appearance:none;-webkit-appearance:none;height:38px;padding:0 32px 0 14px;border-radius:19px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--txt);font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.gh-view{display:flex;padding:3px;gap:2px;border-radius:19px;border:1px solid var(--border);background:var(--surface)}
+.gh-view button{width:38px;height:32px;border-radius:15px;border:0;background:transparent;color:var(--muted2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gh-view button.on{background:rgba(94,234,212,.16);color:var(--acc)}
+/* ── Tarjeta común ── */
+.g-item{font-family:inherit;color:var(--txt);text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.g-item:active{transform:scale(.985)}
+body.light .g-item{box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.g-img{position:relative;display:block;background:var(--s3) center/cover no-repeat;overflow:hidden}
+.g-img.g-noimg{background:linear-gradient(135deg,var(--s3),var(--s2))}
+.g-emo{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.g-name{display:block;font-family:var(--ff-head);font-weight:800;font-size:16.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-meta{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted2);margin-top:3px;white-space:nowrap;overflow:hidden}
+.g-meta svg{flex-shrink:0}
+.g-tag{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:7px;background:var(--s2);border:1px solid var(--border);font-weight:700;font-size:10.5px;color:var(--muted2)}
+.gp-bal{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:16px;font-family:var(--ff-head);font-weight:800;font-size:15px;white-space:nowrap}
+.gp-bal.neg{background:rgba(251,113,133,.16);color:var(--acc3)}
+.gp-bal.pos{background:rgba(94,234,212,.14);color:var(--acc)}
+.gp-bal.zero{background:rgba(94,234,212,.08);color:var(--acc)}
+.g-chev{width:30px;height:30px;border-radius:50%;background:var(--s2);color:var(--muted2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gl-avs{display:flex;margin-top:7px}
+.gl-av{width:26px;height:26px;border-radius:50%;margin-left:-6px;border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--ff-head);font-weight:800;font-size:10px;color:#0a0b0f}
+.gl-av:first-child{margin-left:0}
+.gl-av-more{background:var(--s3);color:var(--txt2)}
+/* ── Vista lista ── */
+#grp-list.g-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.gl-item{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;width:100%}
+.gl-item .g-img{width:clamp(84px,27vw,120px);aspect-ratio:4/3;border-radius:14px;flex-shrink:0}
+.gl-item .g-emo{left:7px;bottom:7px;width:32px;height:32px;border-radius:10px;font-size:18px}
+.gl-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.gl-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+/* ── Vista retícula ── */
+#grp-list.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.gg-item{display:flex;flex-direction:column;overflow:hidden;width:100%}
+.gg-item .g-img{width:100%;aspect-ratio:5/4}
+.gg-item .g-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.66) 100%)}
+.gg-item .g-emo{top:10px;bottom:auto;z-index:1}
+.gg-cap{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;color:#fff}
+.gg-cap .g-name{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.gg-cap .g-meta{color:rgba(255,255,255,.9)}
+.gg-item .g-noimg .gg-cap .g-name{text-shadow:none}
+.gg-foot{display:flex;align-items:center;gap:6px;padding:9px 9px 9px 10px}
+.gg-foot .g-chev{margin-left:auto}
+.gg-foot .gp-bal{height:30px;padding:0 10px;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gg-new{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:16px;border-style:dashed;background:transparent;text-align:center}
+.gg-new-ico{width:50px;height:50px;border-radius:15px;background:rgba(94,234,212,.14);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.gg-new-t{font-family:var(--ff-head);font-weight:800;font-size:16px}
+.gg-new-s{font-size:12.5px;color:var(--muted2)}
+@media (max-width:380px){
+  .gl-item{gap:10px}
+  .gl-right{gap:5px}
+  .gl-item .gp-bal{height:30px;padding:0 9px;font-size:14px}
+  .gl-item .g-chev{width:26px;height:26px}
+}
+#home-actions .bt2{min-width:0;padding-left:6px;padding-right:6px;font-size:clamp(13px,3.9vw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 </style>
 <script>
 // Se ejecuta ANTES de dibujar nada: evita el destello oscuro→claro.
@@ -1812,6 +1891,9 @@ body.light .bnav{background:rgba(255,255,255,.72)}
   try {
     var t = localStorage.getItem('sg_theme') || 'dark';
     if (t === 'light') document.documentElement.classList.add('pre-light');
+    if (t === 'marino') document.documentElement.classList.add('pre-marino');
+    if (t === 'marino') document.documentElement.classList.add('pre-marino');
+    if (t === 'marino') document.documentElement.classList.add('pre-marino');
   } catch (e) {}
 })();
 </script>
@@ -1909,11 +1991,15 @@ body.light .bnav{background:rgba(255,255,255,.72)}
       <div class="ban-item"><div class="ban-lbl">Grupos</div><div class="ban-row"><span class="ban-ico" style="color:var(--muted2)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="ban-val" id="b-grp">0</div></div></div>
     </div>
     <div class="sb">
-      <div class="sec-lbl sec-lbl-home">Grupos activos</div>
+      <div class="gh-row">
+        <h2 class="gh-t">Grupos</h2>
+        <label class="gh-filter"><span class="sr-only">Qué grupos ver</span><select id="home-filter" onchange="setHomeFilter(this.value)"></select></label>
+        <div class="gh-view" role="group" aria-label="Vista"><button type="button" data-v="grid" aria-label="Ver en retícula" onclick="setHomeView('grid')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button><button type="button" data-v="list" aria-label="Ver en lista" onclick="setHomeView('list')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+      </div>
       <div id="grp-list"></div>
       <div id="home-actions" style="display:flex;gap:9px;margin:4px 0 18px">
-        <button class="btn-secondary bt2" style="flex:1" onclick="openNewGroup()">+ Crear grupo</button>
-        <button class="btn-secondary bt2" style="flex:1" onclick="openJoin()">🔑 Unirse con código</button>
+        <button class="btn-secondary bt2" id="ha-new" style="flex:1" onclick="openNewGroup()">+ Crear grupo</button>
+        <button class="btn-secondary bt2" style="flex:1" onclick="openJoin()" aria-label="Unirse a un grupo con código">🔑 Tengo un código</button>
       </div>
     </div>
   </div>
@@ -2076,6 +2162,10 @@ body.light .bnav{background:rgba(255,255,255,.72)}
     <div class="sec-lbl" style="margin-top:18px">Apariencia</div>
     <div class="card" style="padding:5px">
       <div style="display:flex;gap:6px">
+        <button id="theme-marino-btn" onclick="setTheme('marino')" class="theme-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 12c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg>
+          <span>Marino</span>
+        </button>
         <button id="theme-dark-btn" onclick="setTheme('dark')" class="theme-btn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span>Oscuro</span>
@@ -2522,7 +2612,7 @@ body.light .bnav{background:rgba(255,255,255,.72)}
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261641</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261843</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2962,6 +3052,7 @@ const ICO = {
   trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
   arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
   crown: '<path d="M2 18h20"/><path d="m3 15 2-9 5 5 2-6 2 6 5-5 2 9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
   up: '<path d="m18 15-6-6-6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
@@ -3581,53 +3672,59 @@ function emptyGroupsHtml() {
     '<button class="btn-primary" onclick="openNewGroup()" style="margin-top:14px;width:auto;padding:15px 28px">+ Crear primer grupo</button>' +
     '<p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">¿Te han invitado? <a onclick="openJoin()" style="color:var(--acc);cursor:pointer;font-weight:700">Únete con el código</a></p></div>';
 }
+// ── Inicio clásico: grupos en lista o en retícula, con filtro Activos / Ocultos / Cerrados ──
+function homeView() { try { return localStorage.getItem('sg_home_view') === 'grid' ? 'grid' : 'list'; } catch (e) { return 'list'; } }
+function setHomeView(v) { try { localStorage.setItem('sg_home_view', v === 'grid' ? 'grid' : 'list'); } catch (e) {} renderHomeClasica(); }
+let homeFilter = 'activos';
+function setHomeFilter(v) { homeFilter = v; renderHomeClasica(); }
+function homeLists() {
+  const all = allGroups();
+  return { activos: all.filter(g => !isClosed(g) && !isGroupHidden(g.id)), ocultos: all.filter(g => !isClosed(g) && isGroupHidden(g.id)), cerrados: all.filter(isClosed) };
+}
+function myNetOf(g) { const u = myUnit(g), b = u ? computeBals(g).find(x => x.key === u.key) : null; return { net: b ? b.net : 0, fam: !!(u && u.isFam) }; }
+function balPill(g) {
+  const { net, fam } = myNetOf(g), pos = net > 0.005, neg = net < -0.005;
+  const txt = pos ? '+' + fmt(net) : neg ? '-' + fmt(-net) : fmt(0);
+  const lbl = pos ? (fam ? 'Os deben ' : 'Te deben ') + fmt(net) : neg ? (fam ? 'Debéis ' : 'Debes ') + fmt(-net) : 'En paz';
+  return '<span class="gp-bal ' + (pos ? 'pos' : neg ? 'neg' : 'zero') + '" title="' + lbl + '">' + txt + '</span>';
+}
+function gAvs(g) {
+  const MAX = 4, shown = g.uids.length > MAX ? g.uids.slice(0, MAX - 1) : g.uids.slice(), extra = g.uids.length - shown.length;
+  return '<span class="gl-avs" role="img" aria-label="' + esc(g.members.join(', ')) + '">' + shown.map(u => '<span class="gl-av" style="background:' + g.colOf(u) + '">' + esc(ini(g.nameOf[u])) + '</span>').join('') +
+    (extra > 0 ? '<span class="gl-av gl-av-more">+' + extra + '</span>' : '') + '</span>';
+}
+const nPers = g => g.uids.length + ' persona' + (g.uids.length === 1 ? '' : 's');
+const G_CHEV = '<span class="g-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
+function groupItemHtml(g, view) {
+  const img = '<span class="g-img' + (g.bg ? '' : ' g-noimg') + '" data-gbg="' + g.id + '"><span class="g-emo">' + esc(g.emoji) + '</span>' +
+    (view === 'grid' ? '<span class="gg-cap"><span class="g-name">' + esc(g.name) + '</span><span class="g-meta">' + ico('users', 14) + nPers(g) + '</span></span>' : '') + '</span>';
+  const tag = isClosed(g) ? '<span class="g-tag">' + ico('lock', 11) + 'Cerrado</span>' : (isGroupHidden(g.id) ? '<span class="g-tag">' + ico('eyeoff', 11) + 'Oculto</span>' : '');
+  if (view === 'grid') return '<button type="button" class="g-item gg-item" onclick="openGroup(\'' + g.id + '\')">' + img + '<span class="gg-foot">' + balPill(g) + tag + G_CHEV + '</span></button>';
+  return '<button type="button" class="g-item gl-item" onclick="openGroup(\'' + g.id + '\')">' + img +
+    '<span class="gl-main"><span class="g-name">' + esc(g.name) + '</span><span class="g-meta">' + ico('users', 14) + nPers(g) + tag + '</span>' + gAvs(g) + '</span>' +
+    '<span class="gl-right">' + balPill(g) + G_CHEV + '</span></button>';
+}
 function renderHomeClasica() {
   renderBanner();
-  const c = $('grp-list');
-  const visibles = visibleGroups();
-  $('home-actions').style.display = visibles.length ? 'flex' : 'none';
-  if (!allGroups().length) { c.innerHTML = emptyGroupsHtml(); return; }
-  if (!visibles.length) { c.innerHTML = '<div class="empty"><div class="empty-icon">🙈</div><p>Tienes todos tus grupos ocultos.</p><button class="btn-secondary bt2" onclick="openHideGroups()" style="margin-top:14px;width:auto;padding:13px 22px">Ver grupos ocultos</button></div>'; $('home-actions').style.display = 'flex'; return; }
-  c.innerHTML = '';
-  visibles.forEach(g => {
-    const tot = groupTotal(g);
-    const miU = myUnit(g);
-    const myb = miU ? computeBals(g).find(b => b.key === miU.key) : null;
-    let balHtml = '';
-    if (myb && Math.abs(myb.net) > 0.005) {
-      balHtml = myb.net > 0
-        ? '<div style="text-align:right"><div class="group-total">+' + fmt(myb.net) + '</div><div class="group-total-sub">' + (myb.isFam ? 'os deben' : 'te deben') + '</div></div>'
-        : '<div style="text-align:right"><div class="group-total" style="color:var(--acc3)">-' + fmt(Math.abs(myb.net)) + '</div><div class="group-total-sub">' + (myb.isFam ? 'debéis' : 'debes') + '</div></div>';
-    }
-    // Solo avatares (el nombre sale al pulsar): hasta 4 y "+n" si hay más
-    const MAXAV = 4, shown = g.uids.length > MAXAV ? g.uids.slice(0, MAXAV - 1) : g.uids.slice();
-    let avHtml = '';
-    shown.forEach(u => avHtml += '<div class="av-mini" title="' + esc(g.nameOf[u]) + '" style="background:' + g.colOf(u) + '">' + esc(ini(g.nameOf[u])) + '</div>');
-    const extra = g.uids.length - shown.length;
-    if (extra > 0) avHtml += '<div class="av-mini av-more">+' + extra + '</div>';
-    const hasBg = !!g.bg;
-    const d = document.createElement('div');
-    d.className = 'group-card' + (hasBg ? ' has-bg' : '');
-    d.innerHTML = (hasBg ? '<div class="group-card-bg"></div><div class="group-card-overlay"></div>' : '') +
-      '<div class="group-arrow">›</div>' +
-      '<div class="group-body">' +
-        '<div class="group-head">' +
-          '<div class="group-icon">' + esc(g.emoji) + '</div>' +
-          '<div style="flex:1;min-width:0">' +
-            '<div class="group-name">' + esc(g.name) + '</div>' +
-            '<div class="group-meta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' +
-              g.uids.length + ' persona' + (g.uids.length === 1 ? '' : 's') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="group-footer">' +
-          '<div style="display:flex;align-items:center;min-width:0"><div class="group-avatars" role="img" aria-label="' + esc(g.members.join(', ')) + '">' + avHtml + '</div></div>' +
-          (balHtml || '<div class="group-total">' + fmt(tot) + '</div>') +
-        '</div>' +
-      '</div>';
-    d.addEventListener('click', () => openGroup(g.id));
-    c.appendChild(d);
-    if (hasBg) applyBgWithRetry(d.querySelector('.group-card-bg'), g.bg);
-  });
+  const c = $('grp-list'), L = homeLists(), view = homeView();
+  if (!L[homeFilter] || (homeFilter !== 'activos' && !L[homeFilter].length)) homeFilter = 'activos';
+  const sel = $('home-filter');
+  const opts = [['activos', 'Activos'], ['ocultos', 'Ocultos'], ['cerrados', 'Cerrados']].filter(([k]) => k === 'activos' || L[k].length);
+  sel.innerHTML = opts.map(([k, n]) => '<option value="' + k + '"' + (k === homeFilter ? ' selected' : '') + '>' + n + (k === 'activos' ? '' : ' (' + L[k].length + ')') + '</option>').join('');
+  sel.parentNode.style.display = opts.length > 1 ? '' : 'none';
+  document.querySelectorAll('.gh-view button').forEach(x => { const on = x.dataset.v === view; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const hayGrupos = allGroups().length > 0;
+  $('home-actions').style.display = hayGrupos ? 'flex' : 'none';
+  $('ha-new').style.display = (view === 'grid' && homeFilter === 'activos') ? 'none' : '';
+  document.querySelector('.gh-row').style.display = hayGrupos ? '' : 'none';
+  if (!hayGrupos) { c.className = ''; c.innerHTML = emptyGroupsHtml(); return; }
+  const list = L[homeFilter];
+  c.className = 'g-' + view;
+  if (!list.length) { c.className = ''; c.innerHTML = '<div class="empty" style="padding:30px 10px"><div class="empty-icon">🙈</div><p>Tienes todos tus grupos ocultos o cerrados.<br>Cámbialo arriba, en <b>Activos</b>.</p></div>'; return; }
+  let h = list.map(g => groupItemHtml(g, view)).join('');
+  if (view === 'grid' && homeFilter === 'activos') h += '<button type="button" class="g-item gg-new" onclick="openNewGroup()"><span class="gg-new-ico">' + ico('plus', 26) + '</span><span class="gg-new-t">Crear grupo</span><span class="gg-new-s">Viajes, casa, eventos…</span></button>';
+  c.innerHTML = h;
+  list.forEach(g => { if (g.bg) applyBgWithRetry(c.querySelector('[data-gbg="' + g.id + '"]'), g.bg); });
 }
 function renderBanner() {
   let deb = 0, ted = 0, enFamilia = false;
@@ -3639,8 +3736,8 @@ function renderBanner() {
     else if (b.net > 0.005) { ted += b.net; if (u.isFam) enFamilia = true; }
   });
   $('b-deb').textContent = fmt(deb); $('b-ted').textContent = fmt(ted); $('b-grp').textContent = vis.length;
-  $('b-deb-lbl').textContent = enFamilia ? 'Debéis' : 'Debes';
-  $('b-ted-lbl').textContent = enFamilia ? 'Os deben' : 'Te deben';
+  $('b-deb-lbl').textContent = 'Debes';      // resumen personal: siempre en singular
+  $('b-ted-lbl').textContent = 'Te deben';
   if (me) { $('greeting-name').textContent = me.displayName; $('greeting').style.display = 'block'; }
 }
 
@@ -4026,17 +4123,18 @@ function renderDailyChart() {
 // AJUSTES
 // ════════════════════════════════════════════
 function curTheme() { try { return localStorage.getItem('sg_theme') || 'dark'; } catch (e) { return 'dark'; } }
+const THEMES = { dark: '#0e0f14', light: '#f4f6fa', marino: '#0b1523' };
 function setTheme(theme) {
-  try { if (theme === 'light') document.documentElement.classList.add('pre-light'); else document.documentElement.classList.remove('pre-light'); } catch (e) {}
+  if (!THEMES[theme]) theme = 'dark';
+  try { const h = document.documentElement.classList; h.toggle('pre-light', theme === 'light'); h.toggle('pre-marino', theme === 'marino'); } catch (e) {}
   document.body.classList.toggle('light', theme === 'light');
+  document.body.classList.toggle('marino', theme === 'marino');
   try { localStorage.setItem('sg_theme', theme); } catch (e) {}
   updateThemeButtons(theme);
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = theme === 'light' ? '#f4f6fa' : '#0e0f14';
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = THEMES[theme];
 }
 function updateThemeButtons(theme) {
-  const dk = $('theme-dark-btn'), lt = $('theme-light-btn');
-  if (dk) dk.className = 'theme-btn' + (theme === 'dark' ? ' on' : '');
-  if (lt) lt.className = 'theme-btn' + (theme === 'light' ? ' on' : '');
+  [['theme-marino-btn', 'marino'], ['theme-dark-btn', 'dark'], ['theme-light-btn', 'light']].forEach(([id, t]) => { const b = $(id); if (b) b.className = 'theme-btn' + (theme === t ? ' on' : ''); });
 }
 // ── PERFIL: tu cuenta, tus grupos (creados / en los que estás) e historial ──
 function paintNavAvatar() {
@@ -4898,7 +4996,7 @@ function firstReady() { waitingFirst = false; showOnly('app'); NAV = []; navBack
 // Arranque
 // ════════════════════════════════════════════
 setTheme(curTheme());
-Object.assign(window, { maybeAskInstall, toggleOrdering, moveGroup, askInstallLater, askInstallGo, installApp, askCloseGrp, confirmCloseGrp, reopenGrp, moreExps, goBack, setSplitMode, toggleRep, setRepFreq, paintRep, saveRecScope, openRec, editRec, stopRec,
+Object.assign(window, { setHomeView, setHomeFilter, maybeAskInstall, toggleOrdering, moveGroup, askInstallLater, askInstallGo, installApp, askCloseGrp, confirmCloseGrp, reopenGrp, moreExps, goBack, setSplitMode, toggleRep, setRepFreq, paintRep, saveRecScope, openRec, editRec, stopRec,
   goTab, closeGroup, openGroup, switchTab, openModal, closeModal, closeOut,
   openAddExpense, openEditExpense, saveExpense, askDel, confirmDel,
   setHomeStyle, setHomeGidFromSettings, setHomeGid, openHomeGrp, addExpenseHome, toggleSaldoView,
