@@ -1634,6 +1634,12 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
 .xc-r1 .xc-amt { flex: 1; min-width: 0; }
 .xc-r1 .xc-total { font-size: 17px; }
 .xc-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; }
+/* ── Carga bajo demanda / paginación ── */
+.sg-loading{padding:46px 20px}
+.sg-spin{width:28px;height:28px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--bdr,rgba(255,255,255,.12));border-top-color:var(--acc);animation:sgspin .8s linear infinite}
+@keyframes sgspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sg-spin{animation-duration:2.4s}}
+.more-btn{display:block;width:100%;margin:6px 0 14px}
 
 </style>
 <script>
@@ -2272,7 +2278,7 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261350</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261412</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2289,7 +2295,7 @@ body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, useDeviceLanguage, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, terminate, clearIndexedDbPersistence, doc, getDoc, getDocs, getDocsFromCache, writeBatch, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, arrayUnion, arrayRemove, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjFiDmGvGoIxizDZEAz-IgHsDN__OHtjI",
@@ -2302,7 +2308,11 @@ const firebaseConfig = {
 };
 const fbApp = initializeApp(firebaseConfig);
 const auth = getAuth(fbApp); useDeviceLanguage(auth);
-const db = getFirestore(fbApp);
+// Caché en el dispositivo: la app abre al instante con lo último que vio y funciona sin conexión.
+// Los cambios hechos sin red se guardan y se suben solos al volver la conexión.
+let db, CACHE_ON = false;
+try { db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); CACHE_ON = true; }
+catch (e) { console.warn('Caché no disponible, sigo sin ella', e); db = getFirestore(fbApp); }
 
 // ════════════════════════════════════════════
 // HELPERS (idénticos a la versión anterior)
@@ -2502,19 +2512,24 @@ function G(gid) {
   const nameOf = {}, used = {};
   const uniq = base => { let n = (base || 'Sin nombre').trim() || 'Sin nombre'; const k = n.toLowerCase(); if (!used[k]) { used[k] = 1; return n; } used[k]++; return n + ' (' + used[k] + ')'; };
   uids.forEach(u => nameOf[u] = uniq(mm[u] && mm[u].name));
+  const loaded = isLoaded(gid), fromSum = !loaded && sumValid(g);
   const exps = (EXPS[gid] || []);
   exps.forEach(e => { if (e && e.paidByUid && !nameOf[e.paidByUid]) nameOf[e.paidByUid] = uniq('Antiguo miembro'); });
+  if (fromSum) (g.sum.units || []).forEach(x => (x.m || []).forEach(u => { if (u && !nameOf[u]) nameOf[u] = uniq('Antiguo miembro'); }));
   const colOf = u => (mm[u] && mm[u].color) || avcHash(nameOf[u] || u);
   const obj = {
     id: gid, raw: g, name: g.name || 'Grupo', emoji: g.emoji || '📁', bg: bgToUrl(g.bg), bgId: g.bg || '',
     ownerUid: g.ownerUid, uids, nameOf, colOf, members: uids.map(u => nameOf[u]),
-    links: (g.links || []), exps, settles: (SETS[gid] || []),
+    links: (g.links || []), exps, settles: (SETS[gid] || []), loaded, fromSum, sum: fromSum ? g.sum : null,
     expenses: exps.map(e => ({ ...e, paidBy: nameOf[e.paidByUid] || '', splitNames: (e.splitAmongUids || []).filter(u => uids.includes(u)).map(u => nameOf[u]), addedMs: (e.addedAt && e.addedAt.toMillis) ? e.addedAt.toMillis() : 0 })),
   };
   // Unidades (persona suelta o vínculo) con nombre visible único
   const usedU = {};
   const uniqU = base => { let n = base; const k = n.toLowerCase(); if (!usedU[k]) { usedU[k] = 1; return n; } usedU[k]++; return n + ' (' + usedU[k] + ')'; };
-  const rawUnits = unitsInGroup(uids, obj.links, exps);
+  const rawUnits = fromSum
+    ? (g.sum.units || []).map(x => { const isL = String(x.k).indexOf('lnk:') === 0, l = isL ? obj.links.find(y => y.id === x.k.slice(4)) : null;
+        return { key: x.k, memberUids: (x.m || []).slice(), isLink: isL, id: isL ? x.k.slice(4) : undefined, name: l ? l.name : (isL ? 'Vínculo' : undefined) }; })
+    : unitsInGroup(uids, obj.links, exps);
   const U = {};
   rawUnits.forEach(u => {
     const name = uniqU(u.isLink ? (u.name || 'Vínculo') : (nameOf[u.memberUids[0]] || '¿?'));
@@ -2533,6 +2548,7 @@ function unitByKey(g, key) {
 }
 function computeBals(g) {
   if (g._bals) return g._bals;
+  if (g.fromSum) { g._bals = (g.sum.units || []).map(x => ({ ...g.U[x.k], paid: x.p || 0, owes: x.o || 0, net: x.n || 0 })); return g._bals; }
   g._bals = computeUnitBals(g.uids, g.links, g.exps, g.settles).map(b => ({ ...g.U[b.key], paid: b.paid, owes: b.owes, net: b.net }));
   return g._bals;
 }
@@ -2545,6 +2561,7 @@ function computeDebts(g) {
   return g._debts;
 }
 function computeBalsRaw(g) {   // por PERSONA, solo gastos (sin pagos ni vínculos)
+  if (g.fromSum) return (g.sum.ppl || []).map(p => ({ uid: p.u, name: g.nameOf[p.u] || '?', col: g.colOf(p.u), paid: p.p || 0, owes: p.o || 0, net: p.n || 0 }));
   return unitBalsRaw(g.uids, [], g.exps).map(b => { const u = b.memberUids[0]; return { uid: u, name: g.nameOf[u] || '?', col: g.colOf(u), paid: b.paid, owes: b.owes, net: b.net }; });
 }
 function settledList(g) {
@@ -2558,12 +2575,15 @@ const myUnit = g => (me && g) ? (g.units.find(u => u.memberUids.includes(me.uid)
 const hasFamilies = g => g.units.some(u => u.isFam);
 const linkUnitOf = (g, uid) => g.units.find(u => u.isFam && u.memberUids.includes(uid)) || null;
 function aportaciones(g) {
+  if (g.fromSum) { const t = {}; g.uids.forEach(u => t[u] = 0); (g.sum.ppl || []).forEach(p => t[p.u] = p.p || 0);
+    return Object.keys(t).map(u => ({ uid: u, name: g.nameOf[u] || '?', col: g.colOf(u), total: t[u] })).sort((a, b) => b.total - a.total); }
   const tot = {}; g.uids.forEach(u => tot[u] = 0);
   g.exps.forEach(e => { if (gastoValido(e)) tot[e.paidByUid] = (tot[e.paidByUid] || 0) + e.amount; });
   return Object.keys(tot).map(u => ({ uid: u, name: g.nameOf[u] || '?', col: g.colOf(u), total: tot[u] })).sort((a, b) => b.total - a.total);
 }
 const validExps = g => g.expenses.filter(gastoValido);
-const groupTotal = g => validExps(g).reduce((a, e) => a + e.amount, 0);
+const groupTotal = g => g.fromSum ? (g.sum.tot || 0) : validExps(g).reduce((a, e) => a + e.amount, 0);
+const expCount = g => g.fromSum ? (g.sum.n || 0) : validExps(g).length;
 
 // Avatares de una unidad (uno si va suelta, solapados si es vínculo)
 function unitAvatars(u, size) {
@@ -2615,6 +2635,7 @@ function scheduleRender() {
     else if (s === 'activity') renderActivity();
     else if (s === 'report') renderReport();
     else if (s === 'settings') { renderSettingsMe(); paintHiddenCount(); }
+    if ($('m-history') && $('m-history').classList.contains('on')) renderHistory();
     else if (s === 'grp') {
       if (!curGid || !RAW[curGid]) { toast('Ya no estás en ese grupo'); goTab('home'); return; }
       paintGroupHeader(); renderGTab();
@@ -2631,6 +2652,7 @@ function openGroup(id, tab, from) {
   if (!RAW[id]) return;
   grpFrom = (from === 'activity') ? 'activity' : 'home';
   curGid = id; curTab = (tab === 'balances' || tab === 'deudas') ? tab : 'gastos';
+  ensureLoaded(id); expPage = EXP_PAGE;
   paintGroupHeader();
   document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
   $('scr-grp').classList.add('on');
@@ -2684,6 +2706,7 @@ function avStack(g, uids, size, max) {
     (more > 0 ? '<span class="xc-av xc-more" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .36) + 'px">+' + more + '</span>' : '') + '</span>';
 }
 function renderGastos(g) {
+  if (!g.loaded) return loadingHtml('Cargando gastos…');
   if (!g.expenses.length) return '<div class="empty"><div class="empty-icon">💸</div><p>Sin gastos todavía.<br>Pulsa <strong>+</strong> para añadir uno.</p></div>';
   const sorted = [...g.expenses].sort((a, b) => {
     if (expSort === 'big') return b.amount - a.amount;
@@ -2695,7 +2718,7 @@ function renderGastos(g) {
   let h = '<div class="stats-grid cols3">' + statBox('coins', 'Total grupo', fmt(total)) + statBox('users', 'Media/persona', fmt(total / nMem)) + statBox('receipt', 'Nº gastos', g.expenses.length) + '</div>';
   h += '<div class="xc-head"><span class="xc-h">Historial de gastos</span><label class="xc-sort"><span class="sr-only">Ordenar</span><select onchange="setExpSort(this.value)">' +
     [['recent', 'Más recientes'], ['old', 'Más antiguos'], ['big', 'Mayor importe'], ['small', 'Menor importe']].map(o => '<option value="' + o[0] + '"' + (expSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
-  sorted.forEach(e => {
+  sorted.slice(0, expPage).forEach(e => {
     const sa = (e.splitAmongUids || []).filter(u => g.uids.includes(u)), among = sa.length ? sa : g.uids;
     const pp = e.amount / (among.length || 1);
     h += '<div class="xc" onclick="openEditExpense(\'' + e.id + '\')">' +
@@ -2708,8 +2731,13 @@ function renderGastos(g) {
       '<div class="xc-r2"><div class="xc-lbl">Se reparte entre</div><div class="xc-who">' + avStack(g, among, 25, 4) + '<span class="xc-n" title="' + among.length + ' personas">(' + among.length + ')</span></div></div>' +
       '</div>';
   });
+  if (sorted.length > expPage) h += '<button class="btn-secondary bt2 more-btn" onclick="moreExps()">Ver más gastos (' + (sorted.length - expPage) + ')</button>';
   return h;
 }
+const EXP_PAGE = 40;
+let expPage = EXP_PAGE;
+function moreExps() { expPage += EXP_PAGE; renderGTab(); }
+function loadingHtml(t) { return '<div class="empty sg-loading"><div class="sg-spin" aria-hidden="true"></div><p>' + esc(t || 'Cargando…') + '</p></div>'; }
 
 // ─── BALANCES ───
 function buildPaidDonut(bals) {
@@ -2829,14 +2857,18 @@ document.addEventListener('click', ev => {
 async function addSettlement(fromKey, toKey, amount, btn) {
   const g = grp(); if (!g || !(amount > 0)) return;
   if (btn) btn.disabled = true;
-  try { await addDoc(collection(db, 'groups', g.id, 'settlements'), { fromKey, toKey, amount: Math.round(amount * 100) / 100, date: tod(), addedAt: serverTimestamp(), createdByUid: me.uid }); toast('✅ Marcado como pagado'); }
-  catch (e) { toast('⚠️ No se pudo registrar el pago'); console.error(e); if (btn) btn.disabled = false; }
+  const data = { fromKey, toKey, amount: Math.round(amount * 100) / 100, date: tod() };
+  const ref = doc(collection(db, 'groups', g.id, 'settlements'));
+  fireWrite(g.id, 's', ref.id, { ...data, createdByUid: me.uid, addedAt: nowTs() },
+    () => setDoc(ref, { ...data, addedAt: serverTimestamp(), createdByUid: me.uid, upd: serverTimestamp() }), 'No se pudo registrar el pago');
+  toast('✅ Marcado como pagado');
 }
 async function undoSettlement(id, btn) {
   const g = grp(); if (!g) return;
   if (btn) btn.disabled = true;
-  try { await deleteDoc(doc(db, 'groups', g.id, 'settlements', id)); toast('↩️ Marcado como pendiente'); }
-  catch (e) { toast('⚠️ No se pudo deshacer'); console.error(e); if (btn) btn.disabled = false; }
+  const ref = doc(db, 'groups', g.id, 'settlements', id);
+  fireWrite(g.id, 's', id, { del: true }, () => softDelete(ref), 'No se pudo deshacer');
+  toast('↩️ Marcado como pendiente');
 }
 function claimDebt(fromKey, toKey) {
   const g = grp(); if (!g) return;
@@ -2937,19 +2969,24 @@ async function saveExpense() {
   if (!payer) { setMsg('ae-msg', '¿Quién lo pagó?', 'err'); return; }
   if (!among.length) { setMsg('ae-msg', 'Marca entre quién se divide.', 'err'); return; }
   const data = { amount: Math.round(amt * 100) / 100, desc: $('ae-desc').value.trim() || 'Gasto', category: selCat, paidByUid: payer, splitAmongUids: among, date: $('ae-date').value || tod() };
-  const btn = $('ae-save-btn'); btn.disabled = true; setMsg('ae-msg', 'Guardando…');
+  const btn = $('ae-save-btn'); btn.disabled = true;
   try {
-    if (editExpenseId) await updateDoc(doc(db, 'groups', g.id, 'expenses', editExpenseId), data);
-    else await addDoc(collection(db, 'groups', g.id, 'expenses'), { ...data, addedAt: serverTimestamp(), createdByUid: me.uid });
-    closeModal('m-exp'); toast(editExpenseId ? '✏️ Gasto actualizado' : '✅ Gasto añadido');
+    const edit = editExpenseId;
+    const ref = edit ? doc(db, 'groups', g.id, 'expenses', edit) : doc(collection(db, 'groups', g.id, 'expenses'));
+    // Se pinta al momento (también sin cobertura); Firestore lo sube en cuanto pueda
+    fireWrite(g.id, 'e', ref.id, edit ? data : { ...data, createdByUid: me.uid, addedAt: nowTs() },
+      () => edit ? updateDoc(ref, { ...data, upd: serverTimestamp() }) : setDoc(ref, { ...data, addedAt: serverTimestamp(), createdByUid: me.uid, upd: serverTimestamp() }),
+      'No se pudo guardar el gasto');
+    closeModal('m-exp'); toast(edit ? '✏️ Gasto actualizado' : '✅ Gasto añadido');
   } catch (e) { setMsg('ae-msg', 'No se pudo guardar: ' + (e.code || e.message), 'err'); }
   finally { btn.disabled = false; }
 }
 function askDel(id) { pDelId = id; openModal('m-del'); }
 async function confirmDel() {
   const g = grp(); if (!g || !pDelId) return;
-  try { await deleteDoc(doc(db, 'groups', g.id, 'expenses', pDelId)); closeModal('m-del'); toast('🗑️ Gasto eliminado'); }
-  catch (e) { toast('⚠️ No se pudo eliminar'); console.error(e); }
+  const ref = doc(db, 'groups', g.id, 'expenses', pDelId);
+  fireWrite(g.id, 'e', pDelId, { del: true }, () => softDelete(ref), 'No se pudo eliminar el gasto');
+  closeModal('m-del'); toast('🗑️ Gasto eliminado');
   pDelId = null;
 }
 
@@ -2992,7 +3029,8 @@ function homeGid() {
 function setHomeGid(gid) { resetFilters(); try { localStorage.setItem('sg_home_gid', gid); } catch (e) {} closeModal('m-home-grp'); ultimoHtmlHome = ''; renderHome(); }
 function grupoMasReciente(lista) {
   let mejor = lista[0], mejorT = -1;
-  lista.forEach(g => g.expenses.forEach(e => { const t = e.addedMs || new Date(e.date || 0).getTime(); if (t > mejorT) { mejorT = t; mejor = g; } }));
+  lista.forEach(g => { if (g.fromSum) { const t = g.sum.lastMs || 0; if (t > mejorT) { mejorT = t; mejor = g; } return; }
+    g.expenses.forEach(e => { const t = e.addedMs || new Date(e.date || 0).getTime(); if (t > mejorT) { mejorT = t; mejor = g; } }); });
   return mejor;
 }
 function renderHome() {
@@ -3187,6 +3225,7 @@ function renderHomeAvanzada() {
   const vis = visibleGroups();
   if (!vis.length) { const h0 = bloqueCabecera() + (allGroups().length ? '<div class="empty" style="padding:40px 20px"><div class="empty-icon">🙈</div><p>Tienes todos tus grupos ocultos.</p></div>' : emptyGroupsHtml()); if (h0 !== ultimoHtmlHome) { ultimoHtmlHome = h0; cont.innerHTML = h0; } return; }
   const gid = homeGid(), g = vis.find(x => x.id === gid) || vis[0];
+  ensureLoaded(g.id);   // solo el grupo de Inicio baja sus gastos; el resto usa su resumen
   const animar = (g.id !== ultimoGidAnimado);
   const h = bloqueCabecera() + bloqueHola() + bloqueBanner(g, vis.length, animar) + bloqueSaldo(g) + bloqueCifras(g) + bloqueCategorias(g) + bloquePodio(g) + bloqueUltimos(g) + bloqueAcciones() + '<div style="height:90px"></div>';
   if (h === ultimoHtmlHome && cont.innerHTML) return;
@@ -3233,7 +3272,7 @@ function filterListHtml(actual, icon, setter, subOf) {
   vis.forEach(g => { h += '<div class="hv-gitem' + (g.id === actual ? ' on' : '') + '" onclick="' + setter + '(\'' + g.id + '\')"><div class="hv-gem">' + esc(g.emoji) + '</div><div class="hv-gt"><div class="hv-gn">' + esc(g.name) + '</div><div class="hv-gs">' + subOf(g) + '</div></div>' + (g.id === actual ? '<span style="color:var(--acc);font-size:15px">✓</span>' : '') + '</div>'; });
   return h;
 }
-function openActFilter() { if (!visibleGroups().length) { toast('No estás en ningún grupo'); return; } $('act-filter-list').innerHTML = filterListHtml(actFilter(), '📋', 'setActFilter', g => { const n = validExps(g).length; return n + ' gasto' + (n === 1 ? '' : 's'); }); openModal('m-act-filter'); }
+function openActFilter() { if (!visibleGroups().length) { toast('No estás en ningún grupo'); return; } $('act-filter-list').innerHTML = filterListHtml(actFilter(), '📋', 'setActFilter', g => { const n = expCount(g); return n + ' gasto' + (n === 1 ? '' : 's'); }); openModal('m-act-filter'); }
 function openRepFilter() { if (!visibleGroups().length) { toast('No estás en ningún grupo'); return; } $('rep-filter-list').innerHTML = filterListHtml(repFilter(), '📊', 'setRepFilter', g => fmt(groupTotal(g))); openModal('m-rep-filter'); }
 function pintaFiltro(f, dotId, chipId, setter) {
   const dot = $(dotId), chip = $(chipId);
@@ -3255,6 +3294,7 @@ const ACT_CHEV = '<svg class="act-chev" width="16" height="16" viewBox="0 0 24 2
 function renderActivity() {
   const c = $('act-list');
   pintaFiltro(actFilter(), 'act-filter-dot', 'act-chip', 'setActFilter');
+  if (!loadGroups(actGroups())) { c.innerHTML = loadingHtml('Cargando actividad…'); return; }
   const all = [];
   actGroups().forEach(g => {
     validExps(g).forEach(e => all.push({ type: 'expense', id: e.id, gid: g.id, date: e.date, ms: e.addedMs, desc: e.desc, category: e.category, payerName: e.paidBy || '?', payerCol: g.colOf(e.paidByUid), amount: e.amount, gn: g.name, ge: g.emoji }));
@@ -3313,6 +3353,7 @@ function renderReport() {
   pintaFiltro(repFilter(), 'rep-filter-dot', 'rep-chip', 'setRepFilter');
   const vis = repGroups();
   if (!vis.length) { c.innerHTML = '<div class="empty"><div class="empty-icon">📊</div><p>Crea grupos y añade gastos para ver el informe.</p></div>'; return; }
+  if (!loadGroups(vis)) { c.innerHTML = loadingHtml('Cargando informe…'); return; }
   let h = ''; const bgPend = [];
   vis.forEach(g => {
     const exps = validExps(g), tot = groupTotal(g), nMiem = g.uids.length || 1;
@@ -3520,7 +3561,12 @@ async function saveProfile() {
   finally { btn.disabled = false; }
 }
 function askLogout() { openModal('m-logout'); }
-function doLogout() { closeModal('m-logout'); signOut(auth); }
+async function doLogout() {
+  closeModal('m-logout');
+  try { await signOut(auth); } catch (e) { console.error(e); }
+  // Borra la caché local para que en un móvil compartido no queden datos de esta cuenta
+  if (CACHE_ON) { try { await terminate(db); await clearIndexedDbPersistence(db); } catch (e) { console.warn('No se pudo limpiar la caché', e); } location.reload(); }
+}
 
 // ── Ocultar grupos ──
 function openHideGroups() { renderHideGroupsList(); openModal('m-hide-groups'); }
@@ -3565,7 +3611,7 @@ function logWhen(ts) {
   const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   return d.getDate() + ' ' + meses[d.getMonth()] + ' ' + hh;
 }
-function openHistory() { logShowAll = false; logType = 'all'; buildLogTypeSelect(); renderHistory(); openModal('m-history'); }
+function openHistory() { loadGroups(allGroups()); logShowAll = false; logType = 'all'; buildLogTypeSelect(); renderHistory(); openModal('m-history'); }
 function scopeEntries() { const all = allLogEntries(); return logShowAll ? all : all.filter(e => e.w.uid === me.uid); }
 function buildLogTypeSelect() {
   const base = scopeEntries();
@@ -3783,7 +3829,7 @@ async function confirmLeaveGrp() {
 }
 function askDelGrp() {
   const g = grp(); if (!g) return;
-  const n = g.expenses.length;
+  const n = g.loaded ? g.expenses.length : expCount(g);
   $('del-grp-txt').innerHTML = '¿Seguro que quieres eliminar <strong>' + esc(g.emoji + ' ' + g.name) + '</strong>?';
   $('del-grp-count').textContent = n ? (n + ' gasto' + (n === 1 ? '' : 's')) : 'todos los gastos';
   openModal('m-del-grp');
@@ -3802,17 +3848,174 @@ async function confirmDelGrp() {
 }
 
 // ════════════════════════════════════════════
-// DATOS EN TIEMPO REAL (todos tus grupos, como en la versión anterior)
+// DATOS ESCALABLES
+//  · Cada grupo guarda un RESUMEN (saldos ya calculados, totales, nº de gastos).
+//    Inicio y la lista de grupos leen solo ese documento → 1 lectura por grupo.
+//  · Los gastos y pagos de un grupo solo se bajan cuando hacen falta
+//    (abrir el grupo, el grupo de Inicio, Actividad/Informe filtrados).
+//  · Sincronización incremental: cada documento lleva "upd" (hora del servidor)
+//    y los borrados son lógicos (del:true). Al volver se lee la caché del móvil
+//    (gratis) y del servidor solo lo cambiado desde la última vez.
+//  · El resumen lo recalcula con el motor de siempre cualquier miembro que tenga
+//    el grupo completo, y solo lo escribe si ha cambiado (sin bucles).
 // ════════════════════════════════════════════
+const SUM_V = 1;
+let LOADED = {}, EMAP = {}, SMAP = {}, SUMT = {}, SUMFAIL = {}, BACKFILLED = {}, PENDW = {};
+function isLoaded(gid) { const L = LOADED[gid]; return !!(L && L.e && L.s); }
+function sigOf(g) {
+  const mu = (g.memberUids || []).slice().sort();
+  const ls = (g.links || []).filter(l => l && l.id).map(l => l.id + ':' + (l.memberUids || []).slice().sort().join(',')).sort();
+  return mu.join(',') + '|' + ls.join(';');
+}
+function sumValid(g) { const s = g && g.sum; return !!(s && s.v === SUM_V && s.sig === sigOf(g) && Array.isArray(s.units) && Array.isArray(s.ppl)); }
+function canon(o) {
+  if (Array.isArray(o)) return '[' + o.map(canon).join(',') + ']';
+  if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + canon(o[k])).join(',') + '}';
+  return JSON.stringify(o === undefined ? null : o);
+}
+const r2 = x => Math.round((x || 0) * 100) / 100;
+function buildSum(gid) {
+  const g = G(gid); if (!g || !g.loaded) return null;
+  const bals = computeUnitBals(g.uids, g.links, g.exps, g.settles), ppl = unitBalsRaw(g.uids, [], g.exps), v = validExps(g);
+  let lastMs = 0; v.forEach(e => { const t = e.addedMs || new Date(e.date || 0).getTime() || 0; if (t > lastMs) lastMs = t; });
+  return { v: SUM_V, sig: sigOf(g.raw), n: v.length, na: g.exps.length, ns: g.settles.length, tot: r2(v.reduce((a, e) => a + e.amount, 0)), lastMs,
+    units: bals.map(b => ({ k: b.key, m: b.memberUids.slice(), p: r2(b.paid), o: r2(b.owes), n: r2(b.net) })),
+    ppl: ppl.map(b => ({ u: b.memberUids[0], p: r2(b.paid), o: r2(b.owes), n: r2(b.net) })) };
+}
+const sumBody = s => { if (!s) return null; const { at, by, ...r } = s; return r; };
+function queueSum(gid) { clearTimeout(SUMT[gid]); SUMT[gid] = setTimeout(() => writeSum(gid), 1200); }
+async function writeSum(gid) {
+  const L = LOADED[gid], g = RAW[gid];
+  if (!me || !g || !L || !isLoaded(gid) || !L.verified || SUMFAIL[gid]) return;
+  if (!L.fresh.e || !L.fresh.s || L.pend.e || L.pend.s || PENDW[gid] > 0) return;          // solo con datos confirmados por el servidor
+  if (!(g.memberUids || []).includes(me.uid)) return;
+  const s = buildSum(gid); if (!s) return;
+  if (canon(sumBody(g.sum)) === canon(s)) return;                         // ya está bien → no se escribe
+  try { await updateDoc(doc(db, 'groups', gid), { sum: { ...s, at: serverTimestamp(), by: me.uid } }); }
+  catch (e) { SUMFAIL[gid] = true; console.warn('No se pudo guardar el resumen de ' + gid, e); }
+}
+// Escritura optimista: se ve al instante (también sin red) y se deshace si el servidor la rechaza
+const nowTs = () => { const t = Date.now(); return { toMillis: () => t, local: true }; };
+function fireWrite(gid, k, id, localPatch, run, errTxt) {
+  const MAP = (k === 'e' ? EMAP : SMAP)[gid];
+  const prev = MAP ? MAP.get(id) : undefined;
+  if (MAP) { MAP.set(id, { ...(prev || {}), ...localPatch, id }); publish(gid, k, MAP); bump(); }
+  PENDW[gid] = (PENDW[gid] || 0) + 1;
+  Promise.resolve().then(run).then(() => { PENDW[gid]--; queueSum(gid); }, e => {
+    PENDW[gid]--; queueSum(gid);
+    console.error(e); toast('⚠️ ' + (errTxt || 'No se pudo guardar') + (e && e.code === 'permission-denied' ? ' (sin permiso)' : ''));
+    const M2 = (k === 'e' ? EMAP : SMAP)[gid];
+    if (M2 && M2 === MAP) { if (prev) M2.set(id, prev); else M2.delete(id); publish(gid, k, M2); bump(); }
+  });
+}
+// Borrado lógico (para que los demás móviles se enteren con la sincronización incremental)
+async function softDelete(ref) {
+  try { await updateDoc(ref, { del: true, upd: serverTimestamp() }); }
+  catch (e) { if (e && e.code === 'not-found') return; await deleteDoc(ref); }
+}
+// Pide los datos de varios grupos; devuelve true si ya están todos
+function loadGroups(list) { let all = true; (list || []).forEach(g => { if (!g) return; ensureLoaded(g.id); if (!isLoaded(g.id)) all = false; }); return all; }
+function ensureLoaded(gid) {
+  if (!gid || !RAW[gid] || SUBS[gid]) return;
+  LOADED[gid] = { e: false, s: false, fresh: { e: false, s: false }, pend: { e: false, s: false }, full: { e: false, s: false }, verified: false, checked: false };
+  EMAP[gid] = new Map(); SMAP[gid] = new Map(); SUBS[gid] = [null, null];
+  startColl(gid, 'expenses', 'e', 0, false);
+  startColl(gid, 'settlements', 's', 1, false);
+}
+async function startColl(gid, name, k, idx, forceFull) {
+  const col = collection(db, 'groups', gid, name), MAP = (k === 'e' ? EMAP : SMAP)[gid];
+  let since = null;
+  if (!forceFull) {
+    try {
+      const c = await getDocsFromCache(col);
+      if (!SUBS[gid] || (k === 'e' ? EMAP : SMAP)[gid] !== MAP) return;   // se paró mientras tanto
+      let usable = c.docs.length > 0;
+      c.docs.forEach(d => { const x = d.data() || {}; MAP.set(d.id, { id: d.id, ...x });
+        if (!x.upd || typeof x.upd.toMillis !== 'function') usable = false;
+        else if (!since || x.upd.toMillis() > since.toMillis()) since = x.upd; });
+      if (!usable) since = null;
+      else { LOADED[gid][k] = true; publish(gid, k, MAP); bump(); }   // se pinta ya con lo del móvil
+    } catch (e) { since = null; }
+  }
+  if (!SUBS[gid]) return;
+  if (!since) MAP.clear();
+  const L = LOADED[gid]; L.full[k] = !since;
+  const q = since ? query(col, where('upd', '>', since)) : col;
+  const un = onSnapshot(q, { includeMetadataChanges: true }, s => applySnap(gid, k, MAP, s, !since),
+    e => { console.error(e); const L2 = LOADED[gid]; if (L2 && (k === 'e' ? EMAP : SMAP)[gid] === MAP) { L2[k] = true; publish(gid, k, MAP); bump(); } });
+  if (!SUBS[gid] || (k === 'e' ? EMAP : SMAP)[gid] !== MAP) { un(); return; }
+  SUBS[gid][idx] = un;
+}
+function publish(gid, k, MAP) { const arr = [...MAP.values()].filter(x => x && !x.del); if (k === 'e') EXPS[gid] = arr; else SETS[gid] = arr; }
+function applySnap(gid, k, MAP, s, full) {
+  const L = LOADED[gid]; if (!L || (k === 'e' ? EMAP : SMAP)[gid] !== MAP) return;
+  if (typeof s.docChanges === 'function') s.docChanges().forEach(ch => { if (ch.type === 'removed') MAP.delete(ch.doc.id); else MAP.set(ch.doc.id, { id: ch.doc.id, ...ch.doc.data() }); });
+  else if (full) { MAP.clear(); (s.docs || []).forEach(d => MAP.set(d.id, { id: d.id, ...d.data() })); }
+  else (s.docs || []).forEach(d => MAP.set(d.id, { id: d.id, ...d.data() }));
+  const md = s.metadata || {};
+  L[k] = true; if (!md.fromCache) L.fresh[k] = true; L.pend[k] = !!md.hasPendingWrites;
+  publish(gid, k, MAP);
+  if (full && L.fresh[k] && !L.pend[k]) backfillUpd(gid, k, MAP);
+  if (L.fresh.e && L.fresh.s && !L.pend.e && !L.pend.s) { verify(gid); queueSum(gid); }
+  bump();
+}
+// Con caché + incremental hay que comprobar que no falta nada: se cuadra con el
+// recuento del resumen. Si no cuadra (caché borrada a medias, borrado antiguo…) → carga completa.
+function verify(gid) {
+  const L = LOADED[gid], g = RAW[gid]; if (!L || L.verified || L.checked || !g) return;
+  L.checked = true;
+  if (L.full.e && L.full.s) { L.verified = true; return; }
+  if (sumValid(g) && g.sum.na === aliveAt(EMAP[gid], g.sum.at) && g.sum.ns === aliveAt(SMAP[gid], g.sum.at)) { L.verified = true; return; }
+  resyncFull(gid);
+}
+// Cuántos documentos estaban vivos cuando se calculó el resumen (los posteriores no cuentan:
+// así un gasto recién llegado de otro miembro no provoca una recarga completa)
+function aliveAt(MAP, at) {
+  const atMs = (at && typeof at.toMillis === 'function') ? at.toMillis() : Infinity;
+  const ms = x => (x && typeof x.toMillis === 'function') ? x.toMillis() : 0;
+  let n = 0; (MAP ? [...MAP.values()] : []).forEach(x => { if (!x) return;
+    if (ms(x.addedAt) > atMs) return;                 // creado después del resumen
+    if (x.del && ms(x.upd) <= atMs) return;            // ya estaba borrado
+    n++; });
+  return n;
+}
+function resyncFull(gid) {
+  (SUBS[gid] || []).forEach(u => u && u());
+  LOADED[gid] = { e: false, s: false, fresh: { e: false, s: false }, pend: { e: false, s: false }, full: { e: true, s: true }, verified: true, checked: true };
+  EMAP[gid] = new Map(); SMAP[gid] = new Map(); SUBS[gid] = [null, null];
+  startColl(gid, 'expenses', 'e', 0, true); startColl(gid, 'settlements', 's', 1, true);
+}
+// Documentos de antes de esta versión: se les pone "upd" una vez para que entren en la sincronización incremental
+async function backfillUpd(gid, k, MAP) {
+  const key = gid + ':' + k; if (BACKFILLED[key]) return;
+  const falta = [...MAP.values()].filter(x => x && !(x.upd && typeof x.upd.toMillis === 'function'));
+  if (!falta.length) { BACKFILLED[key] = 1; return; }
+  BACKFILLED[key] = 1;
+  try {
+    for (let i = 0; i < falta.length; i += 400) {
+      const b = writeBatch(db);
+      falta.slice(i, i + 400).forEach(x => b.update(doc(db, 'groups', gid, k === 'e' ? 'expenses' : 'settlements', x.id), { upd: serverTimestamp() }));
+      await b.commit();
+    }
+  } catch (e) { console.warn('backfill upd', e); }
+}
+function dropGroup(gid) {
+  (SUBS[gid] || []).forEach(u => u && u());
+  delete SUBS[gid]; delete EXPS[gid]; delete SETS[gid]; delete LOADED[gid]; delete EMAP[gid]; delete SMAP[gid]; clearTimeout(SUMT[gid]); delete SUMT[gid];
+}
+
 function bump() { VER++; scheduleRender(); }
 function watchGroups() {
   if (unsubGroups) unsubGroups();
   const q = query(collection(db, 'groups'), where('memberUids', 'array-contains', me.uid));
   unsubGroups = onSnapshot(q, { includeMetadataChanges: true }, snap => {
     const next = {}; snap.forEach(d => next[d.id] = { id: d.id, ...d.data() });
-    Object.keys(SUBS).forEach(gid => { if (!next[gid]) { SUBS[gid].forEach(u => u && u()); delete SUBS[gid]; delete EXPS[gid]; delete SETS[gid]; } });
+    Object.keys(SUBS).forEach(gid => { if (!next[gid]) dropGroup(gid); });
     RAW = next;
-    Object.keys(RAW).forEach(gid => { if (!SUBS[gid]) subscribeGroup(gid); });
+    Object.keys(RAW).forEach(gid => {
+      if (isLoaded(gid)) queueSum(gid);                  // cambió el grupo (miembros, vínculos…) → revisar resumen
+      else if (!sumValid(RAW[gid])) ensureLoaded(gid);  // sin resumen válido → se baja para crearlo
+    });
     if (!navigator.onLine) setSync('err', 'Sin conexión · se guardará al volver');
     else if (snap.metadata.hasPendingWrites) setSync('syn', 'Guardando…');
     else if (snap.metadata.fromCache) setSync('syn', 'Sincronizando…');
@@ -3821,15 +4024,11 @@ function watchGroups() {
     if (waitingFirst && (!snap.metadata.fromCache || snap.size)) firstReady();
   }, e => { console.error(e); setSync('err', 'Error de conexión'); });
 }
-function subscribeGroup(gid) {
-  const ue = onSnapshot(collection(db, 'groups', gid, 'expenses'), s => { EXPS[gid] = s.docs.map(d => ({ id: d.id, ...d.data() })); bump(); }, e => console.error(e));
-  const us = onSnapshot(collection(db, 'groups', gid, 'settlements'), s => { SETS[gid] = s.docs.map(d => ({ id: d.id, ...d.data() })); bump(); }, e => console.error(e));
-  SUBS[gid] = [ue, us];
-}
 function stopAll() {
   if (unsubGroups) { unsubGroups(); unsubGroups = null; }
-  Object.keys(SUBS).forEach(gid => SUBS[gid].forEach(u => u && u()));
-  SUBS = {}; RAW = {}; EXPS = {}; SETS = {}; VER++;
+  Object.keys(SUBS).forEach(dropGroup);
+  Object.keys(SUMT).forEach(k => clearTimeout(SUMT[k]));
+  SUBS = {}; RAW = {}; EXPS = {}; SETS = {}; LOADED = {}; EMAP = {}; SMAP = {}; SUMT = {}; SUMFAIL = {}; BACKFILLED = {}; PENDW = {}; VER++;
 }
 
 // ════════════════════════════════════════════
@@ -3877,7 +4076,7 @@ function firstReady() { waitingFirst = false; showOnly('app'); goTab('home'); ma
 // Arranque
 // ════════════════════════════════════════════
 setTheme(curTheme());
-Object.assign(window, {
+Object.assign(window, { moreExps,
   goTab, closeGroup, openGroup, switchTab, openModal, closeModal, closeOut,
   openAddExpense, openEditExpense, saveExpense, askDel, confirmDel,
   setHomeStyle, setHomeGidFromSettings, setHomeGid, openHomeGrp, addExpenseHome, toggleSaldoView,
