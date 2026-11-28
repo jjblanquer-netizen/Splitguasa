@@ -1548,6 +1548,68 @@ body.light .btn-google { border: 1px solid var(--border); }
 @keyframes actFlash { 0%,100% { box-shadow: none; } 30%,70% { box-shadow: 0 0 0 2px var(--acc), 0 0 18px rgba(94,234,212,.35); } }
 .act-flash { animation: actFlash 1.8s ease; }
 
+/* ═════════ GRUPO: rediseño (pestañas con icono, cifras, tarjeta de gasto) ═════════ */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cat-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.g-tab { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 0 !important; font-weight: 700 !important; }
+.g-avs { display: flex; align-items: center; flex-shrink: 0; align-self: flex-end; background: rgba(10,11,15,.45); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 3px 9px 3px 4px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.g-av { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--ff-head); font-weight: 800; font-size: 11px; color: #0a0b0f; box-shadow: 0 0 0 2px rgba(10,11,15,.55); }
+.g-av + .g-av { margin-left: -7px; }
+.g-more { font-family: var(--ff-head); font-weight: 700; font-size: 12px; color: #fff; margin-left: 6px; }
+body.light .grp-hero:not(.has-bg) .g-avs { background: var(--s2); border-color: var(--border); }
+body.light .grp-hero:not(.has-bg) .g-more { color: var(--txt2); }
+.sbx { display: flex; align-items: center; gap: 8px; text-align: left !important; padding: 11px 9px !important; }
+.sbx-ico { color: var(--muted2); flex-shrink: 0; display: flex; }
+.sbx-t { min-width: 0; }
+.sbx .stat-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbx .stat-val { white-space: nowrap; }
+.xc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 11px; }
+.xc-h { font-family: var(--ff-head); font-weight: 800; font-size: 18px; color: var(--txt); }
+.xc-sort select { appearance: none; -webkit-appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--border); border-radius: 11px; padding: 8px 32px 8px 12px; color: var(--txt2); font-family: var(--ff-body); font-size: 13px; cursor: pointer; }
+.xc { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 13px 12px 12px 13px; margin-bottom: 10px; cursor: pointer; transition: border-color .15s; }
+.xc:active { border-color: var(--acc); }
+.xc-top { display: flex; align-items: flex-start; gap: 12px; }
+.xc-main { flex: 1; min-width: 0; padding-top: 2px; }
+.xc-title { font-family: var(--ff-head); font-weight: 700; font-size: 16.5px; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xc-sub { font-size: 12.5px; color: var(--muted2); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xc-amt { text-align: right; flex-shrink: 0; padding-left: 12px; border-left: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.xc-total { font-family: var(--ff-head); font-weight: 800; font-size: 18px; color: var(--txt); white-space: nowrap; }
+.xc-pp { font-size: 11.5px; color: var(--txt2); background: var(--s2); border-radius: 20px; padding: 3px 9px; white-space: nowrap; }
+.xc-del { background: none; border: none; color: var(--muted); padding: 4px 2px 4px 4px; margin: -2px -2px 0 -4px; cursor: pointer; flex-shrink: 0; min-width: 32px; min-height: 36px; display: flex; justify-content: center; }
+.xc-del:active { color: var(--acc3); }
+.xc-bot { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.xc-col { min-width: 0; }
+.xc-col:first-child { flex: 0 1 auto; max-width: 46%; }
+.xc-col2 { flex: 1 1 auto; }
+.xc-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted2); margin: 0 0 5px 4px; }
+.xc-col:first-child .xc-lbl { color: var(--txt2); }
+.xc-chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; background: var(--s2); border-radius: 20px; padding: 3px 12px 3px 3px; box-sizing: border-box; }
+.xc-chip-n { font-weight: 600; font-size: 13.5px; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xc-arrow { color: var(--muted2); flex-shrink: 0; display: flex; padding-bottom: 6px; }
+.xc-who { display: flex; align-items: center; gap: 7px; padding-left: 2px; min-height: 30px; }
+.xc-avs { display: inline-flex; }
+.xc-av { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #0a0b0f; font-family: var(--ff-head); font-weight: 800; box-shadow: 0 0 0 2px var(--surface); }
+.xc-avs .xc-av + .xc-av { margin-left: -6px; }
+.xc-more { background: var(--s3); color: var(--txt2) !important; }
+.xc-n { font-size: 12.5px; color: var(--muted2); white-space: nowrap; }
+/* Cuadrícula de categorías con iconos */
+.cat-opt .cat-ico { margin-bottom: 1px; }
+.cat-opt.sel .cat-ico { box-shadow: 0 0 0 1.5px currentColor; }
+/* Últimos gastos (Inicio avanzada) con icono de categoría */
+.hv-mov > .cat-ico { margin-right: 0; }
+.stats-grid.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.sbx { gap: 7px; padding: 11px 8px !important; min-width: 0; }
+.sbx-ico svg { width: 20px; height: 20px; }
+.sbx .stat-val { font-size: 15px; }
+.xc-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
+.grp-members-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbx { display: block !important; padding: 10px 10px !important; }
+.sbx .stat-lbl { margin-bottom: 5px; }
+.sbx-row { display: flex; align-items: center; gap: 6px; }
+.sbx-ico svg { width: 18px; height: 18px; }
+@media (max-width: 340px) { .sbx-ico { display: none; } }
+.sbx .stat-lbl { letter-spacing: .1px !important; font-size: 9.5px; }
+
 </style>
 <script>
 // Se ejecuta ANTES de dibujar nada: evita el destello oscuro→claro.
@@ -1716,13 +1778,14 @@ body.light .btn-google { border: 1px solid var(--border); }
           <div class="grp-title" id="g-name">Grupo</div>
           <div class="grp-members-line" id="g-mems" style="margin-top:2px"></div>
         </div>
+        <div class="g-avs" id="g-avs"></div>
       </div>
     </div>
   </div>
   <div class="grp-tabs">
-    <button class="btn-secondary" id="tab-gastos"   onclick="switchTab('gastos')">Gastos</button>
-    <button class="btn-secondary" id="tab-balances" onclick="switchTab('balances')">Balances</button>
-    <button class="btn-secondary" id="tab-deudas"   onclick="switchTab('deudas')">Deudas</button>
+    <button class="btn-secondary g-tab" id="tab-gastos" onclick="switchTab('gastos')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>Gastos</span></button>
+    <button class="btn-secondary g-tab" id="tab-balances" onclick="switchTab('balances')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><span>Balances</span></button>
+    <button class="btn-secondary g-tab" id="tab-deudas" onclick="switchTab('deudas')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span>Deudas</span></button>
   </div>
   <div class="sb" id="gtab-cont" style="padding-bottom:calc(140px + var(--sab))"></div>
   <button class="fab" onclick="openAddExpense()">+</button>
@@ -2184,7 +2247,7 @@ body.light .btn-google { border: 1px solid var(--border); }
       <img src="data:image/webp;base64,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" alt="SG" style="width:88px;height:88px;border-radius:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
       <div style="font-family:var(--ff-head);font-weight:800;font-size:22px;color:var(--txt);margin-bottom:4px">SplitGuasa</div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Versión 2.0</div>
-      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261330</div>
+      <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);opacity:.7;margin-bottom:20px" id="build-stamp">281120261338</div>
       <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px">
         <div style="font-size:15px;color:var(--txt2);line-height:1.7">Divide gastos con amigos<br>sin drama y sin excusas 💸</div>
       </div>
@@ -2232,21 +2295,38 @@ const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:6},()=>ALPHABET[Math.floor(Math.random()*ALPHABET.length)]).join('');
 
 const CATS = [
-  {id:'comida',  e:'🍽️',n:'Comida'},  {id:'bebidas', e:'🍺',n:'Bebidas'},
-  {id:'alojam',  e:'🏠',n:'Alojam.'}, {id:'hotel',   e:'🏨',n:'Hotel'},
-  {id:'transp',  e:'🚗',n:'Transp.'}, {id:'taxi',    e:'🚕',n:'Taxi'},
-  {id:'vuelos',  e:'✈️',n:'Vuelos'},  {id:'gasolina',e:'⛽',n:'Gasolina'},
-  {id:'compras', e:'🛒',n:'Compras'}, {id:'ocio',    e:'🎉',n:'Ocio'},
-  {id:'deporte', e:'⚽',n:'Deporte'}, {id:'cine',    e:'🎬',n:'Cine'},
-  {id:'farmacia',e:'💊',n:'Farmacia'},{id:'servicios',e:'📱',n:'Servicios'},
-  {id:'facturas',e:'💡',n:'Facturas'},{id:'regalos', e:'🎁',n:'Regalos'},
-  {id:'manten',  e:'🔧',n:'Mantenim.'},{id:'seguro', e:'🛡️',n:'Seguro'},
-  {id:'musica',  e:'🎵',n:'Música'},  {id:'otros',   e:'💰',n:'Otros'},
+  {id:'comida',   e:'🍽️', n:'Comida',    l:'Comida',        c:'#22c55e', p:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'},
+  {id:'bebidas',  e:'🍺', n:'Bebidas',   l:'Bebidas',       c:'#f59e0b', p:'<path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>'},
+  {id:'alojam',   e:'🏠', n:'Alojam.',   l:'Alojamiento',   c:'#a78bfa', p:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'},
+  {id:'hotel',    e:'🏨', n:'Hotel',     l:'Hotel',         c:'#818cf8', p:'<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>'},
+  {id:'transp',   e:'🚗', n:'Transp.',   l:'Transporte',    c:'#f43f5e', p:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>'},
+  {id:'taxi',     e:'🚕', n:'Taxi',      l:'Taxi',          c:'#eab308', p:'<path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.65 5H8.4a2 2 0 0 0-1.9 1.26L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>'},
+  {id:'vuelos',   e:'✈️', n:'Vuelos',    l:'Vuelos',        c:'#3b82f6', p:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'},
+  {id:'gasolina', e:'⛽', n:'Gasolina',  l:'Gasolina',      c:'#ef4444', p:'<line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>'},
+  {id:'compras',  e:'🛒', n:'Compras',   l:'Compras',       c:'#f97316', p:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>'},
+  {id:'ocio',     e:'🎉', n:'Ocio',      l:'Ocio',          c:'#ec4899', p:'<path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>'},
+  {id:'deporte',  e:'⚽', n:'Deporte',   l:'Deporte',       c:'#10b981', p:'<path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>'},
+  {id:'cine',     e:'🎬', n:'Cine',      l:'Cine',          c:'#8b5cf6', p:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>'},
+  {id:'farmacia', e:'💊', n:'Farmacia',  l:'Farmacia',      c:'#06b6d4', p:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>'},
+  {id:'servicios',e:'📱', n:'Servicios', l:'Servicios',     c:'#38bdf8', p:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>'},
+  {id:'facturas', e:'💡', n:'Facturas',  l:'Facturas',      c:'#eab308', p:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>'},
+  {id:'regalos',  e:'🎁', n:'Regalos',   l:'Regalos',       c:'#f43f5e', p:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>'},
+  {id:'manten',   e:'🔧', n:'Mantenim.', l:'Mantenimiento', c:'#94a3b8', p:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'},
+  {id:'seguro',   e:'🛡️', n:'Seguro',    l:'Seguro',        c:'#14b8a6', p:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'},
+  {id:'musica',   e:'🎵', n:'Música',    l:'Música',        c:'#d946ef', p:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'},
+  {id:'otros',    e:'💰', n:'Otros',     l:'Otros',         c:'#14b8a6', p:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>'},
 ];
 // Categorías que usó la v2 provisional → equivalente de la lista de siempre
 const LEGACY_CAT = {restaurante:'comida',cafe:'bebidas',super:'compras',transporte:'transp',viaje:'vuelos',cultura:'cine',salud:'farmacia',regalo:'regalos',casa:'alojam',ropa:'compras',fiesta:'ocio'};
 const catId = id => CATS.some(c=>c.id===id) ? id : (LEGACY_CAT[id] || 'otros');
-const catBy = id => CATS.find(c=>c.id===catId(id)) || {e:'💰',n:'Otros'};
+const catBy = id => CATS.find(c=>c.id===catId(id)) || CATS[CATS.length-1];
+const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+// Icono de categoría: cuadrado con fondo tintado y dibujo en línea del color de la categoría
+function catIcon(id, size) {
+  const c = catBy(id), s = size || 42, r = Math.round(s * 0.28), ic = Math.round(s * 0.5);
+  return '<span class="cat-ico" title="' + c.l + '" style="width:' + s + 'px;height:' + s + 'px;border-radius:' + r + 'px;background:' + hexA(c.c, .15) + ';color:' + c.c + '">' +
+    '<svg width="' + ic + '" height="' + ic + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.p + '</svg></span>';
+}
 const EMOJIS = ['🏖️','🏔️','🍕','🍺','🏠','🚗','✈️','🎉','🛒','🎮','🤝','🌍','🎸','⚽','🐶','🎂','💼','🏋️','🎨','🏕️'];
 const PALETTE = AVC;
 
@@ -2470,7 +2550,7 @@ function unitAvatars(u, size) {
   });
   return h + '</div>';
 }
-function catBadge(cid) { const c = catBy(cid); return `<div class="exp-cat"><span>${c.e}</span><span class="exp-cat-lbl">${c.n}</span></div>`; }
+function catBadge(cid) { return catIcon(cid, 42); }
 
 // ── Grupos ocultos (preferencia personal, en este móvil) ──
 function hiddenGroups() { try { return JSON.parse(localStorage.getItem('sg_hidden_' + (me && me.uid)) || '[]'); } catch (e) { return []; } }
@@ -2535,6 +2615,9 @@ function paintGroupHeader() {
   $('g-emoji').textContent = g.emoji;
   $('g-name').textContent = g.name;
   $('g-mems').textContent = g.members.join(' · ');
+  const sh = g.uids.slice(0, 4), more = g.uids.length - sh.length;
+  $('g-avs').innerHTML = g.uids.length > 1 ? (sh.map(u => '<span class="g-av" style="background:' + g.colOf(u) + '">' + esc(ini(g.nameOf[u])) + '</span>').join('') + (more > 0 ? '<span class="g-more">+' + more + '</span>' : '')) : '';
+  $('g-avs').style.display = g.uids.length > 1 ? 'flex' : 'none';
   $('g-del-btn').style.display = (me && g.ownerUid === me.uid) ? '' : 'none';
   const hero = $('g-hero'), bgEl = $('g-hdr-bg');
   if (g.bg) { hero.classList.add('has-bg'); applyBgWithRetry(bgEl, g.bg); }
@@ -2558,32 +2641,48 @@ function renderGTab() {
 }
 
 // ─── GASTOS ───
+let expSort = (() => { try { return localStorage.getItem('sg_exp_sort') || 'recent'; } catch (e) { return 'recent'; } })();
+function setExpSort(v) { expSort = v; try { localStorage.setItem('sg_exp_sort', v); } catch (e) {} renderGTab(); }
+const ICO = {
+  coins: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>',
+  arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+};
+const ico = (k, s) => '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>';
+function statBox(icon, lbl, val) { return '<div class="stat-box sbx"><div class="stat-lbl">' + lbl + '</div><div class="sbx-row"><span class="sbx-ico">' + ico(icon, 18) + '</span><span class="stat-val">' + val + '</span></div></div>'; }
+function avStack(g, uids, size, max) {
+  const sh = uids.slice(0, max || 4), more = uids.length - sh.length;
+  return '<span class="xc-avs">' + sh.map(u => '<span class="xc-av" title="' + esc(g.nameOf[u] || '?') + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .42) + 'px;background:' + g.colOf(u) + '">' + esc(ini(g.nameOf[u] || '?')) + '</span>').join('') +
+    (more > 0 ? '<span class="xc-av xc-more" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * .36) + 'px">+' + more + '</span>' : '') + '</span>';
+}
 function renderGastos(g) {
   if (!g.expenses.length) return '<div class="empty"><div class="empty-icon">💸</div><p>Sin gastos todavía.<br>Pulsa <strong>+</strong> para añadir uno.</p></div>';
-  const sorted = [...g.expenses].sort((a, b) => { const fd = String(b.date || '').localeCompare(String(a.date || '')); if (fd !== 0) return fd; return b.addedMs - a.addedMs; });
-  const total = groupTotal(g);
-  const nMem = g.uids.length || 1;
-  let h = '<div class="stats-grid cols3">' +
-    '<div class="stat-box"><div class="stat-lbl">Total grupo</div><div class="stat-val">' + fmt(total) + '</div></div>' +
-    '<div class="stat-box"><div class="stat-lbl">Media/persona</div><div class="stat-val">' + fmt(total / nMem) + '</div></div>' +
-    '<div class="stat-box"><div class="stat-lbl">Nº gastos</div><div class="stat-val">' + g.expenses.length + '</div></div>' +
-  '</div><div class="sec-lbl">Historial</div>';
+  const sorted = [...g.expenses].sort((a, b) => {
+    if (expSort === 'big') return b.amount - a.amount;
+    if (expSort === 'small') return a.amount - b.amount;
+    const fd = String(b.date || '').localeCompare(String(a.date || '')) || (b.addedMs - a.addedMs);
+    return expSort === 'old' ? -fd : fd;
+  });
+  const total = groupTotal(g), nMem = g.uids.length || 1;
+  let h = '<div class="stats-grid cols3">' + statBox('coins', 'Total grupo', fmt(total)) + statBox('users', 'Media/persona', fmt(total / nMem)) + statBox('receipt', 'Nº gastos', g.expenses.length) + '</div>';
+  h += '<div class="xc-head"><span class="xc-h">Historial de gastos</span><label class="xc-sort"><span class="sr-only">Ordenar</span><select onchange="setExpSort(this.value)">' +
+    [['recent', 'Más recientes'], ['old', 'Más antiguos'], ['big', 'Mayor importe'], ['small', 'Menor importe']].map(o => '<option value="' + o[0] + '"' + (expSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>';
   sorted.forEach(e => {
-    const among = e.splitNames.length ? e.splitNames : g.members;
-    const pp = e.amount / (among.length || 1);
-    h += `<div class="exp-item" onclick="openEditExpense('${e.id}')" style="cursor:pointer;">
-      ${catBadge(e.category)}
-      <div class="exp-info">
-        <div class="exp-desc">${esc(e.desc || 'Sin descripción')}</div>
-        <div class="exp-meta">Pagó <strong>${esc(e.paidBy || '?')}</strong> · ${dlbl(e.date)}</div>
-        <div class="exp-meta">${among.map(esc).join(', ')}</div>
-      </div>
-      <div class="exp-amt">
-        <div class="exp-total">${fmt(e.amount)}</div>
-        <div class="exp-share">${fmt(pp)}/pers.</div>
-      </div>
-      <button class="btn-del" onclick="event.stopPropagation();askDel('${e.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
-    </div>`;
+    const sa = (e.splitAmongUids || []).filter(u => g.uids.includes(u)), among = sa.length ? sa : g.uids;
+    const pp = e.amount / (among.length || 1), cat = catBy(e.category);
+    h += '<div class="xc" onclick="openEditExpense(\'' + e.id + '\')">' +
+      '<div class="xc-top">' + catIcon(e.category, 50) +
+        '<div class="xc-main"><div class="xc-title">' + esc(e.desc || 'Sin descripción') + '</div><div class="xc-sub">' + esc(dlbl(e.date)) + ' · ' + esc(cat.l) + '</div></div>' +
+        '<div class="xc-amt"><div class="xc-total">' + fmt(e.amount) + '</div><div class="xc-pp">' + fmt(pp) + '/pers.</div></div>' +
+        '<button class="xc-del" aria-label="Eliminar gasto" onclick="event.stopPropagation();askDel(\'' + e.id + '\')">' + ico('trash', 19) + '</button>' +
+      '</div>' +
+      '<div class="xc-bot">' +
+        '<div class="xc-col"><div class="xc-lbl">Pagó</div><div class="xc-chip"><span class="xc-av" style="width:24px;height:24px;font-size:10px;background:' + g.colOf(e.paidByUid) + '">' + esc(ini(e.paidBy || '?')) + '</span><span class="xc-chip-n">' + esc(e.paidBy || '?') + '</span></div></div>' +
+        '<span class="xc-arrow">' + ico('arrow', 18) + '</span>' +
+        '<div class="xc-col xc-col2"><div class="xc-lbl">Se reparte entre</div><div class="xc-who">' + avStack(g, among, 26, 4) + '<span class="xc-n">(' + among.length + ' pers.)</span></div></div>' +
+      '</div></div>';
   });
   return h;
 }
@@ -2745,7 +2844,7 @@ function buildCatGrid() {
   const cg = $('cat-grid'); cg.innerHTML = '';
   CATS.forEach(cat => {
     const d = document.createElement('div'); d.className = 'cat-opt' + (cat.id === selCat ? ' sel' : '');
-    d.innerHTML = `<span class="cat-em">${cat.e}</span><span class="cat-nm">${cat.n}</span>`;
+    d.innerHTML = `${catIcon(cat.id, 34)}<span class="cat-nm">${cat.n}</span>`;
     d.addEventListener('click', () => { selCat = cat.id; document.querySelectorAll('.cat-opt').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); });
     cg.appendChild(d);
   });
@@ -3038,7 +3137,7 @@ function bloqueCategorias(g) {
   const exps = validExps(g); if (!exps.length) return '';
   const porCat = {}; exps.forEach(e => { const id = catId(e.category); porCat[id] = (porCat[id] || 0) + (Number(e.amount) || 0); });
   const total = Object.keys(porCat).reduce((a, k) => a + porCat[k], 0); if (total < 0.01) return '';
-  const lista = Object.keys(porCat).map(k => { const c = catBy(k); return { id: k, e: c.e, n: c.n, v: porCat[k] }; }).sort((a, b) => b.v - a.v).slice(0, 4);
+  const lista = Object.keys(porCat).map(k => { const c = catBy(k); return { id: k, e: c.e, n: c.l, v: porCat[k] }; }).sort((a, b) => b.v - a.v).slice(0, 4);
   const COL = ['#5eead4', '#fbbf24', '#818cf8', '#fb7185'], R = 15.9, CIRC = 2 * Math.PI * R;
   let h = '<div class="hv-sec"><div class="hv-sec-h"><div class="hv-sec-t">En qué se va el dinero</div></div><div class="hv-podio" style="padding:18px;display:flex;align-items:center;gap:18px">';
   h += '<svg width="108" height="108" viewBox="0 0 42 42" style="flex-shrink:0"><circle cx="21" cy="21" r="' + R + '" fill="none" stroke="var(--s2)" stroke-width="5.5"/>';
@@ -3046,14 +3145,14 @@ function bloqueCategorias(g) {
   lista.forEach((c, i) => { const dash = (c.v / total) * CIRC; h += '<circle cx="21" cy="21" r="' + R + '" fill="none" stroke="' + COL[i] + '" stroke-width="5.5" stroke-dasharray="' + dash.toFixed(2) + ' ' + (CIRC - dash).toFixed(2) + '" stroke-dashoffset="' + (CIRC * 0.25 - acum).toFixed(2) + '" stroke-linecap="butt"/>'; acum += dash; });
   h += '<text x="21" y="20" text-anchor="middle" font-size="5" font-weight="800" fill="var(--txt)" font-family="Outfit">' + Math.round(total) + '€</text><text x="21" y="25" text-anchor="middle" font-size="2.9" fill="var(--muted)" font-family="Inter">total</text></svg>';
   h += '<div style="flex:1;display:flex;flex-direction:column;gap:9px;min-width:0">';
-  lista.forEach((c, i) => { h += '<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="width:9px;height:9px;border-radius:50%;flex-shrink:0;background:' + COL[i] + '"></span><span style="flex:1;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + c.e + ' ' + esc(c.n) + '</span><span style="font-family:var(--ff-head);font-weight:700;color:var(--muted2);font-size:12px">' + Math.round((c.v / total) * 100) + '%</span></div>'; });
+  lista.forEach((c, i) => { h += '<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="width:9px;height:9px;border-radius:50%;flex-shrink:0;background:' + COL[i] + '"></span>' + catIcon(c.id, 22) + '<span style="flex:1;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(c.n) + '</span><span style="font-family:var(--ff-head);font-weight:700;color:var(--muted2);font-size:12px">' + Math.round((c.v / total) * 100) + '%</span></div>'; });
   return h + '</div></div></div>';
 }
 function bloqueUltimos(g) {
   const exps = validExps(g).slice().sort((a, b) => (b.addedMs || new Date(b.date || 0).getTime()) - (a.addedMs || new Date(a.date || 0).getTime())).slice(0, 3);
   if (!exps.length) return '';
   let h = '<div class="hv-sec"><div class="hv-sec-h"><div class="hv-sec-t">Últimos gastos</div><div class="hv-sec-m" onclick="openGroup(\'' + g.id + '\',\'gastos\')">Ver todo →</div></div><div class="hv-podio" style="padding:4px 14px">';
-  exps.forEach(e => { h += '<div class="hv-mov"><div class="hv-fico">' + catBy(e.category).e + '</div><div class="hv-ftxt"><div class="hv-fd">' + esc(e.desc || 'Sin descripción') + '</div><div class="hv-fs">Pagó ' + esc(e.paidBy || '?') + ' · ' + niceDate(e.date) + '</div></div><div class="hv-fe">' + fmt(Number(e.amount) || 0) + '</div></div>'; });
+  exps.forEach(e => { h += '<div class="hv-mov">' + catIcon(e.category, 34) + '<div class="hv-ftxt"><div class="hv-fd">' + esc(e.desc || 'Sin descripción') + '</div><div class="hv-fs">Pagó ' + esc(e.paidBy || '?') + ' · ' + niceDate(e.date) + '</div></div><div class="hv-fe">' + fmt(Number(e.amount) || 0) + '</div></div>'; });
   return h + '</div></div>';
 }
 function bloqueAcciones() {
@@ -3255,7 +3354,7 @@ function renderCategoryCard() {
   else {
     cats.forEach(([cid, amt]) => {
       const cat = catBy(cid), pct = total > 0 ? Math.round(amt / total * 100) : 0;
-      h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font-size:18px;width:24px;text-align:center">' + cat.e + '</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;color:var(--txt2)"><span>' + cat.n + '</span><span><strong style="color:var(--txt)">' + fmt(amt) + '</strong> <span style="color:var(--muted)">(' + pct + '%)</span></span></div><div style="background:var(--s3);border-radius:4px;height:5px"><div style="background:var(--acc);width:' + pct + '%;height:100%;border-radius:4px"></div></div></div></div>';
+      h += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' + catIcon(cid, 30) + '<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;color:var(--txt2)"><span>' + cat.l + '</span><span><strong style="color:var(--txt)">' + fmt(amt) + '</strong> <span style="color:var(--muted)">(' + pct + '%)</span></span></div><div style="background:var(--s3);border-radius:4px;height:5px"><div style="background:var(--acc);width:' + pct + '%;height:100%;border-radius:4px"></div></div></div></div>';
     });
     h += '<hr><div style="display:flex;justify-content:space-between;font-family:var(--ff-head);font-weight:700;font-size:15px;color:var(--txt)"><span>Total del periodo</span><span style="color:var(--acc)">' + fmt(total) + '</span></div>';
   }
@@ -3764,7 +3863,7 @@ Object.assign(window, {
   openNewGroup, createGroup, openJoin, joinGroup, openInvite, shareInvite,
   openEditGroup, saveGroupEdit, openLink, toggleLinkPerson, saveLink, deleteLink,
   askLeaveGrp, confirmLeaveGrp, askDelGrp, confirmDelGrp,
-  openActivity,
+  openActivity, setExpSort,
   openOnboarding, onbGo, onbNext, onbSkip, onbToggleCheck, toggleOnbSetting,
 });
 window.__engine = { gastoValido, unitsInGroup, unitBalsRaw, computeUnitBals, computeDebtsRaw };
