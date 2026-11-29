@@ -1,10 +1,10 @@
 {
-  "id": "/Splitguasa/",
+  "id": "/",
   "name": "SplitGuasa",
   "short_name": "SplitGuasa",
   "description": "Divide los gastos de viajes, pisos compartidos y grupos sin líos",
-  "start_url": "/Splitguasa/",
-  "scope": "/Splitguasa/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0a0b0f",
   "theme_color": "#0a0b0f",
@@ -18,25 +18,25 @@
   ],
   "icons": [
     {
-      "src": "/Splitguasa/icon-192.png",
+      "src": "/icon-192-v2.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Splitguasa/icon-512.png",
+      "src": "/icon-512-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Splitguasa/icon-maskable-192.png",
+      "src": "/icon-maskable-192-v2.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/Splitguasa/icon-maskable-512.png",
+      "src": "/icon-maskable-512-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

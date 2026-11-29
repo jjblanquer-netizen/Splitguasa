@@ -1,15 +1,16 @@
 // SplitGuasa Service Worker — app nueva en index.html; la antigua queda en v1.html
 // Regla de oro: NUNCA tocar Firebase (Firestore, Auth, Google). Solo se cachean
 // los archivos propios de la app, las fuentes y el SDK de Firebase (versión fija).
-const CACHE = 'splitguasa-v98';
-const BASE = '/Splitguasa/';
+const CACHE = 'splitguasa-v100';
+// Ruta base según dónde esté instalado: '/' en splitguasa.app, '/Splitguasa/' en GitHub Pages
+const BASE = new URL(self.registration.scope).pathname;
 const PRECACHE = [
   BASE,
   BASE + 'index.html',
   BASE + 'manifest-v2.json',
-  BASE + 'icon-192.png',
-  BASE + 'icon-512.png',
-  BASE + 'apple-touch-icon.png'
+  BASE + 'icon-192-v2.png',
+  BASE + 'icon-512-v2.png',
+  BASE + 'apple-touch-icon-v2.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -73,11 +74,11 @@ self.addEventListener('fetch', function (e) {
   // Fondos: caché primero (son grandes y no cambian)
   if (u.pathname.indexOf('/backgrounds/') !== -1) { e.respondWith(cacheFirst(req)); return; }
 
-  // Abrir la app: SIEMPRE la versión más nueva de la red (saltándose la caché del navegador);
+  // Abrir la app: SIEMPRE la versión más nueva de la red (revalidando con el servidor);
   // sin conexión, la última guardada
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req, { cache: 'reload' })
+      fetch(req, { cache: 'no-cache' })   // pregunta al servidor si hay versión nueva: si no, responde "sin cambios" (pocos bytes)
         .then(function (res) { return guardar(req, res); })
         .catch(function () {
           return caches.match(req, { ignoreSearch: true }).then(function (hit) {
